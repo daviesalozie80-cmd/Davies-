@@ -1,0 +1,6 @@
+# Python 3.10+ and ffmpeg (on PATH) are also required.
+Pillow>=10
+numpy>=1.24
+scipy>=1.10
+# Optional: word-accurate voice sync instead of pause detection
+# faster-whisper>=1.0

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# rendered output and large media stay out of git
+projects/*/output/
+projects/*/*.mp3
+projects/*/*.wav
+projects/*/*.m4a
+projects/*/media/
+*.mp4
