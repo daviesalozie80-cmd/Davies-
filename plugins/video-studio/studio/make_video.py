@@ -93,7 +93,7 @@ def cmd_prompts(a):
     chars = plan.get("characters", {})
     style = (plan.get("character_style") or "3d").lower()
     is3d = style == "3d"
-    look = "3D animated" if is3d else "realistic"
+    look = "3D (Unreal Engine cinematic)" if is3d else "realistic live-action"
     scenes = renderer.prepare(plan)
     sents = tl.get("sentences", [])
 
@@ -133,9 +133,9 @@ def cmd_prompts(a):
         for k, desc in chars.items():
             where = ", ".join(appears.get(k, [])) or "not used yet"
             ref = (f"Character design sheet, full body and close-up of the face, {desc}. "
-                   + ("Stylized 3D animated character, 3D animated feature-film look, smooth rounded features, "
-                      "slightly exaggerated proportions, big expressive eyes, soft studio lighting, "
-                      "plain light-grey background, high-quality 3D render, not photorealistic."
+                   + ("Realistic 3D CGI character model, Unreal Engine 5 cinematic, high-end video-game cutscene look, "
+                      "realistic human proportions and skin shading, front view and three-quarter view, "
+                      "soft studio lighting, plain light-grey background, clearly a 3D render, not live action."
                       if is3d else
                       "Neutral background, soft natural light, photorealistic, documentary style."))
             lines += [f"### Character: {k}", f"Used in: {where}", "", "```", ref, "```", ""]

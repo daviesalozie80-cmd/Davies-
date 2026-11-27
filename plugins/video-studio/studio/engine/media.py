@@ -166,11 +166,11 @@ class FlashScene:
 
 
 STYLES = {
-    "3d": ("Stylized 3D animated character, 3D animated feature-film look, smooth rounded features, "
-           "slightly exaggerated proportions, big expressive eyes, soft stylized skin and fabric, "
-           "detailed stylized 3D environment, soft cinematic lighting, warm muted colour palette, "
-           "high-quality 3D render, not photorealistic, not a real person, 16:9, "
-           "no text, no logos, no subtitles, no watermark."),
+    "3d": ("Realistic 3D CGI animation, Unreal Engine 5 cinematic, high-end video-game cutscene look, "
+           "detailed 3D character model with realistic human proportions and skin shading, "
+           "fully 3D-rendered environment, soft natural lighting that matches the setting, gentle volumetric light, cinematic camera, "
+           "shallow depth of field, slightly muted natural colours, clearly a 3D render, not live action, "
+           "16:9, no text, no logos, no subtitles, no watermark."),
     "realistic": ("Cinematic documentary shot, photorealistic, natural light, muted desaturated colours, "
                   "subtle 35mm film grain, shallow depth of field, slow camera movement, 16:9, "
                   "no text, no logos, no subtitles, no watermark."),

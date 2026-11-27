@@ -59,8 +59,8 @@
    "type": "character",
    "from": 4,
    "character": "banker",
-   "shot": "Medium close-up, slow push-in",
-   "action": "sits at the head of a long polished boardroom table, fingers steepled, looks up at camera",
+   "shot": "Low-angle shot, slow dolly forward along the table",
+   "action": "sits alone at the head of a long polished boardroom table, fingers steepled, slowly raises his eyes to camera",
    "setting": "dim wood-panelled boardroom high above a city at night"
   },
   {
@@ -308,7 +308,7 @@
    "from": 14,
    "offset": 2.2,
    "character": "saver",
-   "shot": "Close-up, slow push-in",
+   "shot": "Close-up over her shoulder onto the paper, slow push-in, then rack focus to her face",
    "action": "reads a pension statement at a kitchen table, pauses, a small curious frown",
    "setting": "small warm kitchen at dusk, mug of tea, lamp light"
   },
@@ -342,15 +342,15 @@
    "type": "character",
    "from": 18,
    "character": "lender",
-   "shot": "Wide shot, slow push-in",
-   "action": "stands at a low bamboo fence talking with his neighbour",
+   "shot": "Aerial drone shot, slow glide forward",
+   "action": "stands at a low bamboo fence talking with his neighbour, both small in the frame among the rice fields",
    "setting": "small rice-farming village, golden early morning, green paddies behind"
   },
   {
    "type": "character",
    "from": 19,
    "character": "lender",
-   "shot": "Close-up, slow tilt down",
+   "shot": "Close-up on his hands, slow tilt down",
    "action": "pats a full spare sack of rice in a wooden storehouse",
    "setting": "dim wooden rice storehouse, dust in shafts of light"
   },
@@ -358,7 +358,7 @@
    "type": "character",
    "from": 20,
    "character": "borrower",
-   "shot": "Medium shot, slow push-in",
+   "shot": "Over-the-shoulder shot from behind the older farmer, slow push-in",
    "action": "holds up two fingers and nods earnestly, making a promise",
    "setting": "same village fence, golden morning, paddies behind"
   },
@@ -375,7 +375,7 @@
    "from": 22,
    "character": "lender",
    "shot": "Medium close-up, slow push-in",
-   "action": "watches his neighbour carry the rice away, then smiles quietly",
+   "action": "watches his neighbour carry the rice sack away down the path, then smiles quietly",
    "setting": "same village fence, golden morning"
   },
   {
