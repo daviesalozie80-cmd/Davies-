@@ -165,12 +165,24 @@ class FlashScene:
                 sc.close()
 
 
-STYLE_SUFFIX = ("Cinematic documentary shot, photorealistic, natural light, muted desaturated colours, "
-                "subtle 35mm film grain, shallow depth of field, slow camera movement, 16:9, "
-                "no text, no logos, no subtitles, no watermark.")
+STYLES = {
+    "3d": ("Stylized 3D animated character, 3D animated feature-film look, smooth rounded features, "
+           "slightly exaggerated proportions, big expressive eyes, soft stylized skin and fabric, "
+           "detailed stylized 3D environment, soft cinematic lighting, warm muted colour palette, "
+           "high-quality 3D render, not photorealistic, not a real person, 16:9, "
+           "no text, no logos, no subtitles, no watermark."),
+    "realistic": ("Cinematic documentary shot, photorealistic, natural light, muted desaturated colours, "
+                  "subtle 35mm film grain, shallow depth of field, slow camera movement, 16:9, "
+                  "no text, no logos, no subtitles, no watermark."),
+}
+STYLE_SUFFIX = STYLES["3d"]
 
 
-def character_prompt(spec, characters):
+def style_suffix(style=None):
+    return STYLES.get((style or "3d").lower(), STYLES["3d"])
+
+
+def character_prompt(spec, characters, style=None, still=False):
     """Build the AI-video prompt for a character shot. Re-uses the exact
     character description every time so the person stays consistent."""
     who = spec.get("character")
@@ -178,14 +190,20 @@ def character_prompt(spec, characters):
     parts = []
     cap = lambda x: x[:1].upper() + x[1:] if x else x
     if spec.get("shot"):
-        parts.append(spec["shot"].rstrip(".") + ".")
+        shot = spec["shot"].rstrip(".")
+        if still:   # a single frame: keep the framing, drop the camera move
+            shot = shot.split(",")[0]
+        parts.append(shot + ".")
     if desc:
         parts.append(cap(desc.rstrip(".")) + ".")
     if spec.get("action"):
-        parts.append("They " + spec["action"].rstrip(".") + "." if not spec["action"][:1].isupper() else spec["action"].rstrip(".") + ".")
+        parts.append("The character " + spec["action"].rstrip(".") + "." if not spec["action"][:1].isupper() else spec["action"].rstrip(".") + ".")
     if spec.get("setting"):
         parts.append("Setting: " + spec["setting"].rstrip(".") + ".")
-    parts.append(STYLE_SUFFIX)
+    suffix = style_suffix(style)
+    if still:
+        suffix = suffix.replace("16:9,", "16:9 still image,")
+    parts.append(suffix)
     return " ".join(parts)
 
 

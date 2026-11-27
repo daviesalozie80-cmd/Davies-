@@ -75,7 +75,7 @@ match what was actually said and re-run.
 |---|---|---|
 | `globe` | **3D Earth** that turns and zooms to the story's country. Best cold open or "where in the world" moment. 4-8 s. | `target` (country/place), `start` (where it turns from), `highlight`, `routes` (great-circle arcs), `markers` (glowing pins with labels), `zoom` (default 2.4), `title`. |
 | `map` | Any country, region, route, trade flow, chokepoint. **The signature shot; use often.** 3D desk camera: tilts and swings between stops; highlighted countries are raised off the paper. | `highlight`: `["Iran", {"country":"Egypt","color":"sand"}]` (red, sand, amber, green, blue, grey). `routes`: `[{"path":["persian gulf","strait of hormuz",[60,22],"suez canal"],"arrow":true}]` (add `[lon,lat]` waypoints so sea routes stay at sea). `markers`: `[{"at":"strait of hormuz","label":"Strait of Hormuz","image":"photo.jpg"}]` (numbered automatically; camera visits in order). `pillars`: `[{"at":"China","value":18.5,"label":"$18.5T","name":"China"}]` (**3D bars rising from the map**; use for comparing countries). `region`: `"world"` or `[lon_min,lat_min,lon_max,lat_max]`. `labels`: `"highlighted"`/`"all"`. `camera`: `"3d"` (default) or `"flat"`. `zoom`, `pitch`, `pitch_close`. |
-| `character` | **A person in the story** (worker, trader, captain, official, family). Realistic AI clip the user generates. | `character` (key in `characters`), `shot` (e.g. "Close-up, slow push-in"), `action`, `setting`, `archive` (B&W). The user saves the clip as `media/shot_NN.mp4`; until then a storyboard card renders in its place. |
+| `character` | **A person in the story** (worker, trader, captain, official, family). **3D animated character** clip the user generates (plan field `character_style`: `"3d"` default, `"realistic"` only if the user asks). | `character` (key in `characters`), `shot` (e.g. "Close-up, slow push-in"), `action`, `setting`, `archive` (B&W). The user saves the clip as `media/shot_NN.mp4`; until then a storyboard card renders in its place. |
 | `media` | User photo/clip. | `file`, `move` (in, out, left, right, up, down), `archive` (B&W archive look), `start` (s into clip), `parallax: true` (**2.5D**: near part of a photo moves more than the far part; best on landscapes, streets, ports), `depth` (0.5-1.5), `foreground` (PNG cut-out with transparency that floats in front). |
 | `number` | One striking statistic, counts up. | `value` ("82%", "$1.2 trillion", "1 in 5"), `label`, `sub`, `tone` (danger, neutral, positive). |
 | `chart` | Trend or comparison over time. | `kind` (line, bar), `title`, `sub`, `labels`, `values`, `unit`, `tone`, `source`, `highlight`. |
@@ -120,8 +120,10 @@ match what was actually said and re-run.
 python3 STUDIO prompts projects/<slug>
 ```
 
-Writes `output/ai_prompts.md`: one reference-portrait prompt per character
-and one video prompt per shot, with the file name to save it as
+Writes `output/ai_prompts.md`: one 3D character-sheet prompt per character, then
+scene by scene (scene number as on the contact sheet, time, the narration
+over the shot, what comes before/after) an **image prompt** (start frame) and a
+**video prompt**, with the file name to save it as
 (`media/shot_01.mp4` ...) and the clip length to generate. Send this file to
 the user and explain: make the portrait first in an image tool, then use it
 as the start image (image-to-video) in Kling / Google Veo / Runway for each

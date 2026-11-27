@@ -43,7 +43,7 @@ def prepare(plan):
         if sc.get("type") == "character":
             shot += 1
             sc["_shot"] = shot
-            sc["_prompt"] = character_prompt(sc, chars)
+            sc["_prompt"] = character_prompt(sc, chars, plan.get("character_style"))
         out.append(sc)
     return out
 DISSOLVE_FRAMES = 6
