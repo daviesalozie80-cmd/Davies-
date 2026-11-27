@@ -4,14 +4,36 @@
  "intro_caption": "Based on real shipping data",
  "scenes": [
   {
-   "type": "document",
+   "type": "globe",
    "from": 0,
+   "target": "Iran",
+   "start": "Atlantic",
+   "highlight": [
+    "Iran"
+   ],
+   "routes": [
+    {
+     "path": [
+      "strait of hormuz",
+      "bab-el-mandeb"
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "at": "strait of hormuz",
+     "label": "Strait of Hormuz"
+    }
+   ]
+  },
+  {
+   "type": "document",
+   "from": 1,
    "style": "newspaper",
-   "masthead": "THE WORLD ECONOMIC REVIEW",
-   "kicker": "Energy  \u00b7  Tuesday",
-   "headline": "One fifth of the world's oil squeezes through a 33 km gap",
-   "highlight": "33 km",
-   "sub": "Shipping insurers raise premiums as tensions rise"
+   "kicker": "Energy \u00b7 Tuesday",
+   "headline": "Most people have never heard of this strait",
+   "highlight": "never heard",
+   "stamp": "URGENT"
   },
   {
    "type": "flash",
@@ -19,21 +41,17 @@
    "each": 0.6,
    "items": [
     {
-     "type": "map",
-     "region": [
-      40,
-      15,
-      65,
-      32
-     ],
+     "type": "globe",
+     "target": "Iran",
      "highlight": [
       "Iran"
-     ]
+     ],
+     "zoom": 1.6
     },
     {
      "type": "number",
-     "value": "+82%",
-     "label": "Fertiliser prices",
+     "value": "+37%",
+     "label": "Tanker insurance",
      "tone": "danger"
     },
     {
@@ -72,6 +90,15 @@
    "from": 5,
    "number": 1,
    "title": "Follow the Tanker"
+  },
+  {
+   "type": "character",
+   "from": 5,
+   "offset": 1.4,
+   "character": "captain",
+   "shot": "Close-up, slow push-in",
+   "action": "stands on the bridge of an oil tanker, looking out at a narrow strait",
+   "setting": "dusk, calm sea, distant coastline"
   },
   {
    "type": "map",
@@ -120,7 +147,8 @@
      "label": "Suez Canal"
     }
    ],
-   "caption": "Map: main tanker route to Europe"
+   "caption": "Map: main tanker route to Europe",
+   "camera": "3d"
   },
   {
    "type": "versus",
@@ -165,5 +193,8 @@
    "source": "Demo data"
   }
  ],
- "_note": "Demo plan for the sample script. Figures marked illustrative are not real data."
+ "characters": {
+  "captain": "a weathered tanker captain in his 50s, grey beard, navy work jacket, tired eyes"
+ },
+ "_note": "Example plan for the sample script. Figures marked illustrative are not real data. The character shot expects media/shot_01.mp4 (a storyboard card renders until it exists)."
 }

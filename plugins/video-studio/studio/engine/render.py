@@ -20,14 +20,32 @@ from .cards import (ChapterScene, DocumentScene, EndScene, NumberScene, QuoteSce
                     VersusScene)
 from .chart import ChartScene
 from .mapscene import MapScene
-from .media import FlashScene, MediaScene
+from .globe import GlobeScene
+from .media import CharacterScene, FlashScene, MediaScene, character_prompt
 from .style import FPS, OFFWHITE, Grader, blur_reveal, clamp, font, reveal_curve
 
 TYPES = {
     "map": MapScene, "number": NumberScene, "chart": ChartScene, "document": DocumentScene,
     "chapter": ChapterScene, "text": TextScene, "quote": QuoteScene, "versus": VersusScene,
     "title": TitleScene, "end": EndScene, "media": MediaScene, "flash": FlashScene,
+    "globe": GlobeScene, "character": CharacterScene,
 }
+
+
+def prepare(plan):
+    """Give every scene its index and build AI prompts for character shots."""
+    chars = plan.get("characters", {})
+    out = []
+    shot = 0
+    for i, sc in enumerate(plan["scenes"]):
+        sc = dict(sc)
+        sc["_index"] = i
+        if sc.get("type") == "character":
+            shot += 1
+            sc["_shot"] = shot
+            sc["_prompt"] = character_prompt(sc, chars)
+        out.append(sc)
+    return out
 DISSOLVE_FRAMES = 6
 
 
@@ -154,7 +172,7 @@ def render(plan, timeline, voice, out_path, media_dir=".", quality="final", work
     slots, total = schedule(plan, timeline)
     total_frames = slots[-1][0] + slots[-1][1]
     tmp = tempfile.mkdtemp(prefix="studio_")
-    scenes = plan["scenes"]
+    scenes = prepare(plan)
     jobs = []
     for i, (f0, n) in enumerate(slots):
         prev_spec = scenes[i - 1] if i > 0 else None
@@ -198,7 +216,7 @@ def stills(plan, timeline, out_path, media_dir=".", per_scene=2):
     slots, _ = schedule(plan, timeline)
     grader = Grader(W, H)
     thumbs = []
-    for i, (spec, (f0, n)) in enumerate(zip(plan["scenes"], slots)):
+    for i, (spec, (f0, n)) in enumerate(zip(prepare(plan), slots)):
         dur = n / FPS
         sc = build(spec, dur, W, H, media_dir)
         for k in range(per_scene):

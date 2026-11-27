@@ -3,9 +3,22 @@
 Turns **title + script + voiceover** into a finished YouTube video in the
 channel's documentary editing style.
 
-## How to use it (in Claude Code)
+## Install (once)
 
-1. Start a Claude Code session on this repository.
+In any Claude Code session:
+
+```
+/plugin marketplace add daviesalozie80-cmd/Davies-#ccr-28eb77df-vb6kab
+/plugin install video-studio@davies-studio
+```
+
+(When this branch is merged into the repository's default branch, the
+`#ccr-28eb77df-vb6kab` part can be dropped.) Sessions opened on this
+repository can also use it without installing.
+
+## How to use it
+
+1. Start a Claude Code session.
 2. Type `/make-video` and give Claude:
    - the **title**
    - the **script** (paste it or upload a .txt)
@@ -18,6 +31,8 @@ channel's documentary editing style.
 
 | From the reference video | How the studio does it |
 |---|---|
+| 3D world (the reference's cinematic 3D) | `globe`: Earth turns and zooms to the country; maps use a true 3D camera that tilts over the desk; raised countries; `pillars` = 3D bars rising from the map; `parallax` photos (2.5D) |
+| 3D characters | `character` scenes: the plugin writes AI-video prompts (Kling / Veo / Runway) with a fixed description per character, you generate the clips, it places and grades them |
 | Cold open with a scene, "Based on…" caption | Document-on-desk or map opener; caption blurs in at 0.8 s |
 | Vintage desk map, yellow route, hexagon markers 1-2-3, pinned photos and handwritten notes | `map` scene: route draws itself, markers pop in, camera glides overview → 1 → 2 → 3 with easing, slight desk tilt |
 | The "letter on the table" close-up | `document` scene: newspaper / report / letter, lamp light on dark wood, highlighter sweep, red stamp |
@@ -36,21 +51,24 @@ room for YouTube end-screen elements.
 ## Manual commands
 
 ```bash
-pip install -r studio/requirements.txt          # also needs ffmpeg
-python3 studio/make_video.py align   projects/my-video
-python3 studio/make_video.py stills  projects/my-video
-python3 studio/make_video.py render  projects/my-video --draft   # 540p preview
-python3 studio/make_video.py render  projects/my-video           # 1080p final
+S=plugins/video-studio/studio
+pip install -r $S/requirements.txt              # also needs ffmpeg
+python3 $S/make_video.py align   projects/my-video
+python3 $S/make_video.py prompts projects/my-video   # AI character prompts
+python3 $S/make_video.py stills  projects/my-video
+python3 $S/make_video.py render  projects/my-video --draft   # 540p preview
+python3 $S/make_video.py render  projects/my-video           # 1080p final
 ```
 
 A project folder holds `script.txt`, `voiceover.mp3`, optional `media/` and
 `music.mp3`, and the `plan.json` scene list (see
-`.claude/skills/make-video/SKILL.md` for the format and
+`plugins/video-studio/skills/make-video/SKILL.md` for the format and
 `studio/examples/hormuz-demo/` for an example).
 
 ## Limits
 
-- No 3D characters or Unreal-style scenes; those need real 3D work.
+- Realistic 3D characters come from an AI video tool you use (the plugin
+  writes the prompts and places the clips); it does not render people itself.
 - Stock footage isn't downloaded automatically. Put clips/photos you own
   or license in `media/` and Claude will place them.
 - Numbers on charts and stat cards come only from your script, so check

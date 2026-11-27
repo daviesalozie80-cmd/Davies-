@@ -1,0 +1,13 @@
+{
+  "name": "davies-studio",
+  "description": "Davies' YouTube production tools",
+  "owner": { "name": "Davies" },
+  "plugins": [
+    {
+      "name": "video-studio",
+      "source": "./plugins/video-studio",
+      "description": "Title + script + voiceover -> finished documentary-style video in the channel's editing style.",
+      "version": "2.0.0"
+    }
+  ]
+}

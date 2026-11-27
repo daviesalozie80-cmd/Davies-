@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from . import geo
-from .style import (BORDER, COAST, HEX_EDGE, HEX_FILL, HIGHLIGHT, INK, LAND, LAND_FOCUS, OCEAN,
+from .style import (BORDER, COAST, HEX_EDGE, HEX_FILL, HIGHLIGHT, INK, LAND, LAND_FOCUS, OCEAN, OFFWHITE,
                     PIN_ORDER, PINS, ROUTE, ROUTE_EDGE, clamp, cover, ease_io, ease_out, font,
                     hexagon, lerp, noise, smooth)
 
@@ -64,22 +64,16 @@ class MapScene:
     def __init__(self, spec, dur, W, H, media_dir="."):
         self.spec, self.dur, self.W, self.H = spec, dur, W, H
         self.media_dir = media_dir
-        self.tilt = spec.get("tilt", True)
-        self.pad = 1.07 if self.tilt else 1.0          # render a bit wider, then warp
-        self.FW, self.FH = int(W * self.pad), int(H * self.pad)
-        self.CW = int(W * spec.get("detail", 2.6))
+        self.flat = spec.get("camera", "3d") == "flat"
+        self.M = 1.0 if self.flat else 1.7          # extra paper around the view for 3D camera angles
+        self.CW = int(W * spec.get("detail", 2.2) * self.M)
+        self.f = W * 1.25                            # lens focal length (px)
         self.sfx = [(0.0, "whoosh")]
         self._resolve()
         self._layout()
         self._render_base()
         self._render_overlay()
         self._plan_camera()
-        if self.tilt:
-            sx, sy = self.FW, self.FH
-            inset = 0.035 * sx
-            src = [(0, 0), (sx, 0), (sx - inset, sy), (inset, sy)]   # far edge smaller = desk tilt
-            dst = [(0, 0), (W, 0), (W, H), (0, H)]
-            self.coeffs = _perspective_coeffs(src, dst)
 
     # ------------------------------------------------------------ inputs
     def _resolve(self):
@@ -102,6 +96,7 @@ class MapScene:
                 "pin": m.get("pin", PIN_ORDER[i % len(PIN_ORDER)]), "number": m.get("number", i + 1),
                 "side": m.get("side", "left" if i % 2 == 0 else "right"),
             })
+        self.pillars_spec = s.get("pillars", [])
         self.routes = []
         for r in s.get("routes", []):
             if isinstance(r, dict):
@@ -124,6 +119,7 @@ class MapScene:
                 b = geo.main_bbox(f)
                 pts += [(b[0], b[1]), (b[2], b[3])]
             pts += [m["lonlat"] for m in self.markers]
+            pts += [geo.resolve_point(pl["at"]) for pl in self.pillars_spec]
             for path, _ in self.routes:
                 pts += path
             xs = [p[0] for p in pts]
@@ -141,6 +137,8 @@ class MapScene:
             w = h * aspect
         else:
             h = w / aspect
+        self.view_w = self.CW / self.M                 # canvas px covered by the overview shot
+        w, h = w * self.M, h * self.M
         self.px0, self.py1 = cx - w / 2, cy + h / 2
         self.pw, self.ph = w, h
         self.CH = int(self.CW * h / w)
@@ -162,7 +160,9 @@ class MapScene:
     def _render_base(self):
         CW, CH = self.CW, self.CH
         feats, _ = geo.countries()
-        u = CW / 1920.0                                     # unit: 1 "screen px" at overview
+        u = self.view_w / 1920.0                            # unit: 1 "screen px" at overview (1080p)
+        vx0 = (CW - self.view_w) / 2
+        vy0 = (CH - self.view_w * self.H / self.W) / 2
         # ocean
         ocean = np.ones((CH, CW, 3), np.float32) * np.array(OCEAN, np.float32)
         ocean += (noise(CH, CW, 11, 30) * 18 + noise(CH, CW, 12, 4) * 8)[..., None]
@@ -200,7 +200,24 @@ class MapScene:
         # land
         hl = {id(f): c for f, c, _ in self.highlights}
         for f, pts in polys:
-            d.polygon(pts, fill=hl.get(id(f), LAND))
+            if id(f) not in hl:
+                d.polygon(pts, fill=LAND)
+        # highlighted countries are raised off the paper: soft shadow + side wall + top
+        if self.highlights:
+            sh = Image.new("L", (CW, CH), 0)
+            sd = ImageDraw.Draw(sh)
+            for f, pts in polys:
+                if id(f) in hl:
+                    sd.polygon([(x + 7 * u, y + 12 * u) for x, y in pts], fill=150)
+            sh = sh.filter(ImageFilter.GaussianBlur(9 * u))
+            base = Image.composite(Image.new("RGB", (CW, CH), (20, 18, 14)), base, sh)
+            d = ImageDraw.Draw(base)
+            for f, pts in polys:
+                if id(f) in hl:
+                    side = tuple(int(v * 0.62) for v in hl[id(f)])
+                    for k in range(1, int(7 * u) + 1, max(1, int(u))):
+                        d.polygon([(x, y + k) for x, y in pts], fill=side)
+                    d.polygon(pts, fill=hl[id(f)])
         # land texture
         arr = np.asarray(base, np.float32)
         landm = np.asarray(mask.resize((CW, CH), Image.BILINEAR), np.float32)[..., None] / 255.0
@@ -246,8 +263,8 @@ class MapScene:
                 d.text((x, ly - size * 0.6), ch, font=fnt, fill=col)
                 x += fnt.getlength(ch) + sp
         # compass + scale bar (fixed on the paper, like the reference)
-        self._compass(d, 130 * u, 150 * u, 48 * u)
-        self._scalebar(d, u)
+        self._compass(d, vx0 + 130 * u, vy0 + 150 * u, 48 * u)
+        self._scalebar(d, u, vx0, vy0)
         # paper ageing: stains + edge burn
         arr = np.asarray(base, np.float32)
         stain = noise(CH, CW, 31, 140) * 26
@@ -262,7 +279,7 @@ class MapScene:
         f = font("serif", r * 0.6, 700)
         d.text((x, y - r * 1.15), "N", font=f, fill=col, anchor="ms")
 
-    def _scalebar(self, d, u):
+    def _scalebar(self, d, u, vx0=0, vy0=0):
         lat_mid = 0.0
         km_per_px = (40075.0 / (2 * math.pi)) / self.k * math.cos(math.radians(lat_mid))
         target = 260 * u * km_per_px
@@ -272,9 +289,9 @@ class MapScene:
                 nice *= m
                 break
         length = nice / km_per_px
-        x1 = self.CW - 150 * u
+        x1 = self.CW - vx0 - 150 * u
         x0 = x1 - length
-        y = self.CH - 130 * u
+        y = self.CH - vy0 - 130 * u
         h = 7 * u
         seg = length / 4
         for i in range(4):
@@ -360,7 +377,7 @@ class MapScene:
         return sh
 
     def _render_overlay(self):
-        u = self.CW / 1920.0
+        u = self.view_w / 1920.0
         self.route_px = []
         for path, arrow in self.routes:
             pts = [self.to_px(*p) for p in path]
@@ -379,33 +396,44 @@ class MapScene:
                 card = self._card_sprite(m, u * 0.85)
                 pin = self._pin_sprite(PINS.get(m["pin"], PINS["red"]), 7 * u)
                 dx = (-0.55 if m["side"] == "left" else 0.55) * card.width
-                cx, cy = x + dx, y - hex_r * 1.6 - card.height * 0.42
-                item.update(card=card, card_xy=(cx, cy), pin=pin)
+                item.update(card=card, card_off=(dx, -hex_r * 1.6 - card.height * 0.42), pin=pin)
             self.sprites.append(item)
         self.hex_r = hex_r
         self.u = u
+        self.pillars = []
+        vals = [abs(float(p.get("value", 1))) for p in self.pillars_spec] or [1]
+        top = max(vals)
+        for i, p in enumerate(self.pillars_spec):
+            x, y = self.to_px(*geo.resolve_point(p["at"]))
+            v = abs(float(p.get("value", 1)))
+            colr = HIGHLIGHT.get(p.get("color", ""), None) or ((222, 170, 84) if v == top else (186, 176, 152))
+            self.pillars.append({"xy": (x, y), "h": (v / top) * self.spec.get("pillar_height", 380) * u,
+                                 "label": p.get("label", ""), "name": p.get("name", ""), "color": colr})
 
     # ------------------------------------------------------------ camera
     def _plan_camera(self):
+        """Keyframes: (cx, cy, zoom, pitch°, yaw°). Overview -> marker 1 -> 2 -> ...
+        The 3D camera tilts down over the desk and swings slightly between stops."""
         dur = self.dur
         zoom_in = self.spec.get("zoom", 2.1)
+        flat = self.flat
+        p_over, p_close = (0, 0) if flat else (self.spec.get("pitch", 24), self.spec.get("pitch_close", 40))
         keys = []
         if self.markers:
             t_over = clamp(dur * 0.22, 1.2, 4.0)
-            keys.append((0.0, (0.5, 0.5, 1.0)))
-            keys.append((t_over, (0.5, 0.5, 1.04)))
+            keys.append((0.0, (0.5, 0.5, 0.92, p_over * 0.6, 0)))
+            keys.append((t_over, (0.5, 0.5, 1.0, p_over, 0)))
             per = (dur - t_over) / len(self.markers)
-            for i, s in enumerate(self.sprites):
-                x, y = s["xy"]
+            for i, sp in enumerate(self.sprites):
+                x, y = sp["xy"]
                 fx, fy = x / self.CW, y / self.CH
-                if s["card"] is not None:
-                    fy -= 0.08 / zoom_in
+                yaw = 0 if flat else (7 if i % 2 == 0 else -7)
                 t_arrive = t_over + per * (i + 0.42)
                 t_leave = t_over + per * (i + 1)
-                keys.append((t_arrive, (fx, fy, zoom_in)))
-                keys.append((t_leave, (fx + 0.01 / zoom_in, fy, zoom_in * 1.045)))
+                keys.append((t_arrive, (fx, fy - 0.02 / zoom_in, zoom_in, p_close, yaw)))
+                keys.append((t_leave, (fx + 0.008 / zoom_in, fy - 0.02 / zoom_in, zoom_in * 1.05, p_close + 3, yaw * 1.3)))
             self.reveal_end = min(t_over, 1.6)
-        elif self.highlights:
+        elif self.highlights or self.pillars:
             xs, ys = [], []
             for f, _, _ in self.highlights:
                 b = geo.main_bbox(f)
@@ -413,13 +441,19 @@ class MapScene:
                     px, py = self.to_px(lon, lat)
                     xs.append(px / self.CW)
                     ys.append(py / self.CH)
+            for pl in self.pillars:
+                xs.append(pl["xy"][0] / self.CW)
+                ys.append(pl["xy"][1] / self.CH)
             cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
-            span = max(max(xs) - min(xs), (max(ys) - min(ys)) * self.W / self.H)
+            span = max(max(xs) - min(xs), (max(ys) - min(ys)) * self.W / self.H) * self.M
             z = clamp(0.62 / max(span, 0.05), 1.0, self.spec.get("zoom", 1.9))
-            keys = [(0.0, (0.5, 0.5, 1.0)), (dur * 0.15, (0.5, 0.5, 1.02)), (dur, (cx, cy, z))]
+            if self.pillars:
+                z = min(z, 1.3)
+            keys = [(0.0, (0.5, 0.5, 0.95, p_over * 0.5, 0)), (dur * 0.15, (0.5, 0.5, 1.0, p_over, 0)),
+                    (dur, (cx, cy, z, p_close if not self.pillars else min(p_close, 34), 0 if flat else -6))]
             self.reveal_end = min(1.6, dur * 0.3)
         else:
-            keys = [(0.0, (0.5, 0.5, 1.0)), (dur, (0.52, 0.5, 1.12))]
+            keys = [(0.0, (0.5, 0.5, 1.0, p_over * 0.5, 0)), (dur, (0.52, 0.5, 1.12, p_over, 0 if flat else 5))]
             self.reveal_end = min(1.6, dur * 0.3)
         if self.routes and not self.markers:
             self.reveal_end = min(2.2, dur * 0.45)
@@ -434,37 +468,59 @@ class MapScene:
                 p = (t - t0) / max(1e-6, t1 - t0)
                 moving = (abs(a[0] - b[0]) + abs(a[1] - b[1]) + abs(a[2] - b[2]) / max(a[2], 1)) > 0.08
                 e = ease_io(p) if moving else p
-                return tuple(lerp(a[i], b[i], e) for i in range(3))
-        # keep drifting after the last key (dissolves / overrun)
+                return tuple(lerp(a[i], b[i], e) for i in range(5))
         (t0, a), (t1, b) = ks[-2], ks[-1]
         extra = (t - t1) / max(1e-6, t1 - t0)
-        return (b[0] + (b[0] - a[0]) * extra * 0.3, b[1] + (b[1] - a[1]) * extra * 0.3, b[2] * (1 + 0.02 * extra))
+        return (b[0] + (b[0] - a[0]) * extra * 0.3, b[1] + (b[1] - a[1]) * extra * 0.3,
+                b[2] * (1 + 0.02 * extra), b[3], b[4])
 
-    # ------------------------------------------------------------ frame
+    def _view(self, t):
+        """Pinhole camera looking at the paper plane. Returns helpers to map
+        screen <-> canvas and project 3D points (canvas px, z up)."""
+        cx, cy, zoom, pitch, yaw = self.camera(t)
+        W, H, f = self.W, self.H, self.f
+        T = np.array([cx * self.CW, cy * self.CH, 0.0])
+        Vw = self.view_w / zoom
+        D = Vw * f / W
+        th, ph = math.radians(pitch), math.radians(yaw)
+        fwd_plane = np.array([math.sin(ph), -math.cos(ph), 0.0])
+        C = T - fwd_plane * D * math.sin(th) + np.array([0, 0, D * math.cos(th)])
+        F = (T - C) / np.linalg.norm(T - C)
+        R = np.array([math.cos(ph), math.sin(ph), 0.0])
+        Dn = np.cross(R, F)
+        Dn /= np.linalg.norm(Dn)
+
+        def to_canvas(u, v):
+            d = F * f + R * (u - W / 2) + Dn * (v - H / 2)
+            s_ = -C[2] / d[2] if d[2] < -1e-9 else 1e9
+            pnt = C + d * s_
+            return pnt[0], pnt[1]
+
+        def project(x, y, z=0.0):
+            v = np.array([x, y, z]) - C
+            depth = float(v @ F)
+            if depth <= 1:
+                return None
+            return W / 2 + f * float(v @ R) / depth, H / 2 + f * float(v @ Dn) / depth, f / depth
+
+        corners = [(0, 0), (W, 0), (W, H), (0, H)]
+        src = [to_canvas(u, v) for u, v in corners]
+        coeffs = _perspective_coeffs(src, corners)
+        return coeffs, project
+
     def _settle_time(self):
-        last = 0.25 + max(0, len(self.sprites) - 1) * 0.22 + 0.6 if self.sprites else 0
-        return max(self.reveal_end + 0.05 if self.route_px else 0, last)
+        return self.reveal_end + 0.05 if self.route_px else 0.0
 
     def _bake(self):
-        """Once the route has drawn and all markers landed, paint them onto the
-        base map so later frames are just a camera move (much faster)."""
+        """Once the route has drawn itself, paint it onto the paper so later
+        frames are just a camera move."""
         base = self.base.convert("RGBA")
-        if self.route_px:
-            layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-            d = ImageDraw.Draw(layer)
-            w = max(3, int(5.5 * self.u))
-            for dense, seg, arrow in self.route_px:
-                self._draw_route(d, dense, w, arrow)
-            base.alpha_composite(layer.filter(ImageFilter.GaussianBlur(0.9)))
-        for sp in self.sprites:
-            if sp["card"] is not None:
-                card, (cx, cy) = sp["card"], sp["card_xy"]
-                base.alpha_composite(card, (int(cx - card.width / 2), int(cy - card.height / 2)))
-                pin = sp["pin"]
-                base.alpha_composite(pin, (int(cx - pin.width / 2), int(cy - card.height / 2 - pin.width * 0.05)))
-            hx = sp["hex"]
-            x, y = sp["xy"]
-            base.alpha_composite(hx, (int(x - hx.width / 2), int(y - hx.height / 2)))
+        layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        w = max(3, int(5.5 * self.u))
+        for dense, seg, arrow in self.route_px:
+            self._draw_route(d, dense, w, arrow)
+        base.alpha_composite(layer.filter(ImageFilter.GaussianBlur(0.9)))
         self.baked = base.convert("RGB")
 
     def _draw_route(self, d, pts, w, arrow):
@@ -479,86 +535,124 @@ class MapScene:
                    (bx + math.cos(ang - 2.5) * al, by + math.sin(ang - 2.5) * al)]
             d.polygon(tri, fill=ROUTE + (255,), outline=ROUTE_EDGE + (255,))
 
+    # ------------------------------------------------------------ 3D pillars
+    def _draw_pillars(self, img, t, project):
+        if not self.pillars:
+            return
+        L = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(L)
+        u = self.u
+        order = []
+        for i, pl in enumerate(self.pillars):
+            x, y = pl["xy"]
+            pr = project(x, y)
+            if pr:
+                order.append((-pr[2], i, pl))
+        order.sort()                                 # far (small scale) first
+        for _, i, pl in order:
+            g = ease_out((t - 0.5 - i * 0.18) / 0.9)
+            if g <= 0:
+                continue
+            x, y = pl["xy"]
+            h = pl["h"] * g
+            b = 30 * u
+            col = pl["color"]
+            bot = [(x - b, y - b), (x + b, y - b), (x + b, y + b), (x - b, y + b)]
+            sh = [project(px + 10 * u, py + 14 * u) for px, py in bot]
+            if all(sh):
+                d.polygon([(p[0], p[1]) for p in sh], fill=(0, 0, 0, 90))
+            faces = []
+            shades = [0.78, 0.62, 0.9, 0.7]          # north, east, south, west
+            for k in range(4):
+                p0, p1 = bot[k], bot[(k + 1) % 4]
+                quad = [project(p0[0], p0[1]), project(p1[0], p1[1]), project(p1[0], p1[1], h), project(p0[0], p0[1], h)]
+                if all(quad):
+                    depth = (quad[0][2] + quad[1][2]) / 2
+                    faces.append((depth, quad, shades[k]))
+            faces.sort(key=lambda z: z[0])
+            for depth, quad, shd in faces:
+                d.polygon([(q[0], q[1]) for q in quad], fill=tuple(int(c * shd) for c in col) + (255,))
+            top = [project(px, py, h) for px, py in bot]
+            if all(top):
+                d.polygon([(q[0], q[1]) for q in top], fill=tuple(min(255, int(c * 1.08)) for c in col) + (255,))
+                if g > 0.95 and pl["label"]:
+                    tx = sum(q[0] for q in top) / 4
+                    ty = min(q[1] for q in top)
+                    sc = top[0][2] * u
+                    fl2 = font("sans", max(12, 40 * sc), 800)
+                    fs2 = font("sans", max(10, 24 * sc), 600)
+                    d.text((tx, ty - 44 * sc), pl["label"], font=fl2, fill=OFFWHITE + (255,), anchor="ms",
+                           stroke_width=max(1, int(3 * sc)), stroke_fill=(20, 18, 16, 200))
+                    if pl["name"]:
+                        d.text((tx, ty - 12 * sc), pl["name"], font=fs2, fill=(230, 220, 196, 255), anchor="ms",
+                               stroke_width=max(1, int(2 * sc)), stroke_fill=(20, 18, 16, 200))
+        img.alpha_composite(L)
+
+    # ------------------------------------------------------------ frame
     def frame(self, t):
-        if t >= self._settle_time():
-            if not hasattr(self, "baked"):
-                self._bake()
-            return self._frame_fast(t)
-        return self._frame_full(t)
-
-    def _crop(self, src, t):
-        cx, cy, z = self.camera(t)
-        FW, FH = self.FW, self.FH
-        sw, sh = self.CW, self.CH
-        vw = sw / z
-        vh = vw * FH / FW
-        x0 = clamp(cx * sw - vw / 2, 0, sw - vw)
-        y0 = clamp(cy * sh - vh / 2, 0, sh - vh)
-        img = src.resize((FW, FH), Image.BILINEAR, box=(x0, y0, x0 + vw, y0 + vh))
-        return img, x0, y0, vw / FW
-
-    def _finish(self, img):
-        if self.tilt:
-            img = img.transform((self.W, self.H), Image.PERSPECTIVE, self.coeffs, Image.BILINEAR)
-        return img
-
-    def _frame_fast(self, t):
-        img, _, _, _ = self._crop(self.baked, t)
-        return self._finish(img)
-
-    def _frame_full(self, t):
-        cx, cy, z = self.camera(t)
-        FW, FH = self.FW, self.FH
-        sw, sh = self.CW, self.CH
-        vw = sw / z
-        vh = vw * FH / FW
-        x0 = clamp(cx * sw - vw / 2, 0, sw - vw)
-        y0 = clamp(cy * sh - vh / 2, 0, sh - vh)
-        s = vw / FW
-        img = self.base.resize((FW, FH), Image.BILINEAR, box=(x0, y0, x0 + vw, y0 + vh)).convert("RGBA")
-        tr = lambda p: ((p[0] - x0) / s, (p[1] - y0) / s)
-        # route (draws itself during the reveal)
-        if self.route_px:
-            layer = Image.new("RGBA", (FW, FH), (0, 0, 0, 0))
+        settled = t >= self._settle_time()
+        if settled and self.route_px and not hasattr(self, "baked"):
+            self._bake()
+        src = self.baked if (settled and self.route_px) else self.base
+        coeffs, project = self._view(t)
+        img = src.transform((self.W, self.H), Image.PERSPECTIVE, coeffs, Image.BILINEAR,
+                            fillcolor=(30, 25, 20)).convert("RGBA")
+        # route draws itself during the reveal
+        if self.route_px and not settled:
+            layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
             d = ImageDraw.Draw(layer)
             prog = ease_out(t / max(0.3, self.reveal_end))
-            w = max(3, int(5.5 * self.u / s))
             for dense, seg, arrow in self.route_px:
                 L = seg[-1] * prog
-                pts = [tr(p) for p, l in zip(dense, seg) if l <= L]
+                pts = []
+                scs = []
+                for p, l in zip(dense, seg):
+                    if l > L:
+                        break
+                    pr = project(*p)
+                    if pr:
+                        pts.append((pr[0], pr[1]))
+                        scs.append(pr[2])
                 if len(pts) > 1:
+                    w = max(3, int(5.5 * self.u * sum(scs) / len(scs)))
                     self._draw_route(d, pts, w, arrow and prog > 0.98)
-            layer = layer.filter(ImageFilter.GaussianBlur(0.7))
-            img.alpha_composite(layer)
-        # markers pop in one after another, cards drop onto the paper
+            img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(0.7)))
+        self._draw_pillars(img, t, project)
+        # markers + pinned cards stand on the desk (billboards), popping in one by one
         for i, sp in enumerate(self.sprites):
-            appear = 0.25 + i * 0.22 if self.reveal_end > 0 else 0
+            appear = 0.25 + i * 0.22
             p = ease_out((t - appear) / 0.35)
             if p <= 0:
                 continue
+            x, y = sp["xy"]
+            pr = project(x, y)
+            if not pr:
+                continue
+            hx_, hy_, sc0 = pr
             if sp["card"] is not None:
                 cp = ease_out((t - appear - 0.12) / 0.4)
                 if cp > 0:
                     card = sp["card"]
-                    sc = (1 / s) * (1.12 - 0.12 * cp)
+                    sc = sc0 * (1.12 - 0.12 * cp)
                     cw, ch = max(2, int(card.width * sc)), max(2, int(card.height * sc))
-                    cxy = tr(sp["card_xy"])
-                    c2 = card.resize((cw, ch), Image.BILINEAR)
-                    if cp < 1:
-                        c2.putalpha(c2.getchannel("A").point(lambda v, cp=cp: int(v * cp)))
-                    img.alpha_composite(c2, (int(cxy[0] - cw / 2), int(cxy[1] - ch / 2)))
-                    pin = sp["pin"]
-                    pw = max(2, int(pin.width / s))
-                    p2 = pin.resize((pw, pw), Image.BILINEAR)
-                    if cp < 1:
-                        p2.putalpha(p2.getchannel("A").point(lambda v, cp=cp: int(v * cp)))
-                    img.alpha_composite(p2, (int(cxy[0] - pw / 2), int(cxy[1] - ch / 2 - pw * 0.05)))
+                    ox, oy = sp["card_off"]
+                    ccx, ccy = hx_ + ox * sc0, hy_ + oy * sc0
+                    if cw < self.W * 2:
+                        c2 = card.resize((cw, ch), Image.BILINEAR)
+                        if cp < 1:
+                            c2.putalpha(c2.getchannel("A").point(lambda v, cp=cp: int(v * cp)))
+                        img.alpha_composite(c2, (int(ccx - cw / 2), int(ccy - ch / 2)))
+                        pin = sp["pin"]
+                        pw = max(2, int(pin.width * sc0))
+                        p2 = pin.resize((pw, pw), Image.BILINEAR)
+                        if cp < 1:
+                            p2.putalpha(p2.getchannel("A").point(lambda v, cp=cp: int(v * cp)))
+                        img.alpha_composite(p2, (int(ccx - pw / 2), int(ccy - ch / 2 - pw * 0.05)))
             hx = sp["hex"]
-            sc = (1 / s) * (0.6 + 0.4 * p) * (1 + 0.15 * math.sin(math.pi * clamp(p)))
+            sc = sc0 * (0.6 + 0.4 * p) * (1 + 0.15 * math.sin(math.pi * clamp(p)))
             hw = max(2, int(hx.width * sc))
             h2 = hx.resize((hw, hw), Image.BILINEAR)
             if p < 1:
                 h2.putalpha(h2.getchannel("A").point(lambda v, p=p: int(v * p)))
-            hxy = tr(sp["xy"])
-            img.alpha_composite(h2, (int(hxy[0] - hw / 2), int(hxy[1] - hw / 2)))
-        return self._finish(img.convert("RGB"))
+            img.alpha_composite(h2, (int(hx_ - hw / 2), int(hy_ - hw / 2)))
+        return img.convert("RGB")

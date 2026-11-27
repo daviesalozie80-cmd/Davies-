@@ -83,6 +83,47 @@ def cmd_render(a):
                     music=a.music or find_music(a.project))
 
 
+def cmd_prompts(a):
+    """Write output/ai_prompts.md: what to generate in Kling / Veo / Runway."""
+    from engine.media import character_prompt, shot_filename
+    plan = renderer.load_json(os.path.join(a.project, "plan.json"))
+    tl = renderer.load_json(os.path.join(a.project, "timeline.json"))
+    slots, _ = renderer.schedule(plan, tl)
+    chars = plan.get("characters", {})
+    scenes = renderer.prepare(plan)
+    lines = [f"# AI shots for: {plan.get('title', '')}", "",
+             "Generate each clip in your AI video tool (Kling, Google Veo, Runway...), 16:9, "
+             "then save it in the project's `media/` folder with the exact file name shown.", ""]
+    if chars:
+        lines += ["## 1. Character reference images (make these first)", "",
+                  "Create one portrait per character in an image tool and use it as the start image "
+                  "(image-to-video) for every shot of that character, so they look the same every time.", ""]
+        for k, desc in chars.items():
+            lines += [f"**{k}**", "", "```", f"Portrait photo, {desc}. Neutral background, soft natural light, "
+                      "photorealistic, documentary style, 16:9.", "```", ""]
+    lines += ["## 2. Video shots", ""]
+    n = 0
+    for sc, (f0, fr) in zip(scenes, slots):
+        if sc.get("type") != "character":
+            continue
+        n += 1
+        dur = fr / 30
+        need = 5 if dur <= 5 else 10
+        lines += [f"### Shot {n}: save as `media/{shot_filename(sc)}`",
+                  f"At {f0 / 30:.1f}s in the video, on screen {dur:.1f}s (generate a {need}-second clip)."
+                  + (f" Character: **{sc.get('character')}**." if sc.get("character") else ""), "",
+                  "```", character_prompt(sc, chars), "```", ""]
+    if n == 0:
+        lines.append("This plan has no AI character shots.")
+    lines += ["", "When you upload realistic AI people to YouTube, tick **Altered or synthetic content** in "
+              "YouTube Studio."]
+    out = os.path.join(a.project, "output", "ai_prompts.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print(f"{n} AI shots -> {out}")
+
+
 def cmd_schedule(a):
     plan = renderer.load_json(os.path.join(a.project, "plan.json"))
     tl = renderer.load_json(os.path.join(a.project, "timeline.json"))
@@ -102,6 +143,9 @@ def main():
     s = sub.add_parser("schedule", help="print when each scene starts")
     s.add_argument("project")
     s.set_defaults(fn=cmd_schedule)
+    s = sub.add_parser("prompts", help="write the AI character-shot prompts")
+    s.add_argument("project")
+    s.set_defaults(fn=cmd_prompts)
     s = sub.add_parser("stills", help="contact sheet of every scene")
     s.add_argument("project")
     s.add_argument("--out")
