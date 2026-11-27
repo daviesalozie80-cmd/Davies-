@@ -1,0 +1,7 @@
+{
+  "name": "video-studio",
+  "version": "2.0.0",
+  "description": "Turn a title, script and voiceover into a finished documentary-style YouTube video: 3D globe, 3D desk maps with routes and numbered markers, 3D pillars, count-up stats, charts, newspaper close-ups, 2.5D photos, AI character shots, cinematic grade, generated music and effects at -14 LUFS.",
+  "author": { "name": "Davies" },
+  "keywords": ["youtube", "video", "editing", "documentary", "maps", "economics"]
+}
