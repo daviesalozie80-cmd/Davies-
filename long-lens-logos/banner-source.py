@@ -25,7 +25,13 @@ for a,b in routes:
 dots="".join(f'<circle cx="{P(*v)[0]:.0f}" cy="{P(*v)[1]:.0f}" r="9"/>' for v in hubs.values())
 glow="".join(f'<circle cx="{P(*v)[0]:.0f}" cy="{P(*v)[1]:.0f}" r="26"/>' for v in hubs.values())
 def L(x,y,w,h,t): return f"M{x},{y} h{t} v{h-t} h{w-t} v{t} h{-w} Z"
-logo=f'<svg viewBox="180 285 640 430" class="mark"><circle cx="395" cy="500" r="205" fill="#111"/><circle cx="605" cy="500" r="205" fill="#111"/><path d="{L(312,380,150,240,64)}" fill="#F5B700"/><path d="{L(538,380,150,240,64)}" fill="#F5B700"/></svg>'
+logo="""<svg viewBox="0 0 200 172" class="mark"><g fill="#111">
+<rect x="32" y="4" width="40" height="34" rx="7"/><rect x="128" y="4" width="40" height="34" rx="7"/>
+<rect x="22" y="30" width="60" height="96" rx="14"/><rect x="118" y="30" width="60" height="96" rx="14"/>
+<circle cx="52" cy="124" r="46"/><circle cx="148" cy="124" r="46"/>
+<rect x="76" y="46" width="48" height="52" rx="8"/><rect x="88" y="20" width="24" height="34" rx="11"/></g>
+<g fill="none" stroke="#F5B700" stroke-width="5"><circle cx="52" cy="124" r="30"/><circle cx="148" cy="124" r="30"/></g>
+<g stroke="#F5B700" stroke-width="3" stroke-linecap="round"><line x1="94" y1="28" x2="106" y2="28"/><line x1="94" y1="37" x2="106" y2="37"/><line x1="94" y1="46" x2="106" y2="46"/></g></svg>"""
 html=f'''<html><head><style>
 body{{margin:0;width:{W}px;height:{H}px;background:#0A0A0A;overflow:hidden;font-family:"Inter Display","Inter";}}
 .bg{{position:absolute;inset:0}}
@@ -47,7 +53,6 @@ body{{margin:0;width:{W}px;height:{H}px;background:#0A0A0A;overflow:hidden;font-
 <g fill="#F5B700">{dots}</g>
 <rect width="{W}" height="{H}" fill="url(#vig)"/>
 </svg>
-<div class="lock"><div class="bar"><span class="name">LONG LENS</span>{logo}</div>
-<div class="tag">THE STORY <b>BEHIND</b> THE HEADLINES</div></div>
+<div class="lock"><div class="bar"><span class="name">LONG LENS</span>{logo}</div></div>
 </body></html>'''
 open(S+"/banner.html","w").write(html)
