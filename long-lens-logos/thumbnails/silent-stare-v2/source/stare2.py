@@ -88,7 +88,7 @@ add("04-whos-buying", bg(glow(outline_path({"CHN"}, (560, 40, 640, 420), (70, 15
 add("05-indonesia-gamble", bg(glow(outline_path({"IDN"}, (40, 50, 1200, 320), minpts=30))) + label("INDONESIA", 140, 36) +
     person("prabowo", 660, 170, 600) + text("INDONESIA'S", "BIG GAMBLE", maxw=600))
 # 06 South Korea: the 2023 proposal to allow up to 69-hour work weeks (verified, see PLAYBOOK)
-add("06-69-hours", bg(glow(outline_path({"KOR"}, (420, 40, 300, 400), minpts=20))) + label("SOUTH KOREA", 440, 30, 34) +
+add("06-69-hours", bg(glow(outline_path({"KOR"}, (440, 80, 260, 320), minpts=20))) + label("SOUTH KOREA", 430, 26, 34) +
     person("yoon", 760, 60, 700) + text("69 HOURS", "A WEEK?"))
 # 07 GDP
 la = (f'<img src="file://{S}/photo-dl/la.jpg" style="position:absolute;left:260px;top:30px;width:1120px;filter:grayscale(1) contrast(1.4) brightness(.95);'
@@ -116,14 +116,14 @@ add("11-why", bg(glow(outline_path({"USA"}, (520, 40, 460, 250), US48), col="#22
 # 12 Midterms: face left, map right, text right
 add("12-didnt-see-it", bg(glow(USA_R)) + person("trump12", -60, 20, 760) + '<div style="position:absolute;left:0;bottom:0;width:520px;height:380px;background:radial-gradient(ellipse at 0% 100%,#15120f 0,#15120f 30%,rgba(21,18,15,0) 70%)"></div>' + text("HE DIDN'T", "SEE IT COMING", side="right", maxw=620))
 # 13 Blue tsunami
-add("13-blue-tsunami", bg(glow(USA_L, col=BLUE, line="#BFD0FF", fill_op=.25)) + person("trump", 700, 10, 760) +
+add("13-blue-tsunami", bg(glow(USA_L, col=BLUE, line="#BFD0FF", fill_op=.25)) + person("trump13", 680, 20, 760) +
     text("A BLUE", "TSUNAMI?", color_bar=BLUE, bar_text="#fff"))
 # 14 AOC
 add("14-what-can-they-do", bg(glow(USA_L)) + person("aoc2", 700, 40, 720) + text("WHAT CAN", "THEY DO?"))
 # 15 Haiti
 add("15-haiti-next", bg(glow(outline_path({"HTI"}, (60, 50, 620, 400), minpts=20))) + label("HAITI", 300, 30) + person("bukele5", 520, -40, 880) + text("HAITI", "NEXT?"))
 # 16 Popular vote: face left
-add("16-system-broken", bg(glow(USA_R)) + person("trump", -120, 30, 760, flip=True) + text("THE SYSTEM IS", "BROKEN?", side="right"))
+add("16-system-broken", bg(glow(USA_R)) + person("trump16", 0, 90, 700) + text("THE SYSTEM IS", "BROKEN?", side="right"))
 # 17 New Zealand
 nz = f'<img src="file://{S}/photo-dl/nz.jpg" style="position:absolute;left:0;top:0;width:1280px;filter:grayscale(1) contrast(1.3) brightness(.7)">'
 add("17-why-here", bg("") + nz + overlay(glow(outline_path({"NZL"}, (780, 40, 420, 600), (165, -48, 179, -34), minpts=20), fill_op=.15)) + text("WHY THE RICH", "CHOSE HERE"))

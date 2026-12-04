@@ -36,11 +36,11 @@ The titles below are starting points. Change them to match what your video actua
 | 09 | THIS TIME IT'S YOU | The Next Crash Won't Hit Who You Think | remakes/09 | 1929 and 2008 are real dates; the "?" means future, not a prediction | No in v2 (no CC faces used) |
 | 10 | IRAN'S LAST CARD (Khamenei) | Iran's Last Economic Weapon | remakes/10 | The "card" must be real (Strait of Hormuz, oil, etc.) | **Yes**: Khamenei photo |
 | 11 | SAME START. WHY? | Why the USA Got Rich and Latin America Didn't | remakes/11 | Both regions became independent around the same era; say that carefully | No |
-| 12 | HE DIDN'T SEE IT COMING | (match to a real event) | remakes/12 | The surprise must be real and shown in the video | see CREDITS |
-| 13 | A BLUE TSUNAMI? | Could Democrats Sweep the Next Election? | remakes/13 | The "?" keeps it honest; use real polling | see CREDITS |
+| 12 | HE DIDN'T SEE IT COMING | (match to a real event) | remakes/12 | The surprise must be real and shown in the video | No (public domain) |
+| 13 | A BLUE TSUNAMI? | Could Democrats Sweep the Next Election? | remakes/13 | The "?" keeps it honest; use real polling | **Yes**: Trump photo (share-alike) |
 | 14 | WHAT CAN THEY DO? (AOC) | What Can Democrats Actually Do Now? | remakes/14 | Fine as a question | **Yes**: AOC photo (share-alike) |
 | 15 | HAITI NEXT? (Bukele) | Could Bukele's Crackdown Work in Haiti? | remakes/15 | Only use if Haiti–El Salvador security cooperation is really in the news | No (public domain) |
-| 16 | THE SYSTEM IS BROKEN? | Is the Electoral College Broken? | remakes/16 | Use the real compact/swing-state facts | see CREDITS |
+| 16 | THE SYSTEM IS BROKEN? | Is the Electoral College Broken? | remakes/16 | Use the real compact/swing-state facts | **Yes**: Trump photo (share-alike) |
 | 17 | WHY THE RICH CHOSE HERE | Why Billionaires Are Buying Bunkers in New Zealand | remakes/17 | Use named, reported cases | No (CC0) |
 | 18 | IT'S NOT ABOUT ICE | Why Trump Really Wants Greenland | remakes/18 | Cover minerals, shipping routes and defence with sources | No |
 
@@ -52,7 +52,8 @@ Paste the line for **every** CC-licensed photo the thumbnail uses, at the bottom
 - **Xi (#04):** `Thumbnail photo: Roman Kubanskiy / Press Service of the President of Russia (kremlin.ru), CC BY 4.0, via Wikimedia Commons.`
 - **Khamenei (#10):** `Thumbnail photo: khamenei.ir, CC BY 4.0, via Wikimedia Commons.`
 - **AOC (#14):** `Thumbnail photo: Caassemblyedits, CC BY-SA 4.0, via Wikimedia Commons. Thumbnail licensed CC BY-SA 4.0.`
-- **Yoon (#06), Trump (#13, #16):** see `thumbnails/silent-stare-v2/CREDITS.md` for the exact line.
+- **Yoon (#06):** `Thumbnail photo: Office of the President of South Korea, CC BY 3.0, via Wikimedia Commons.`
+- **Trump (#13, #16):** `Thumbnail photo: Gage Skidmore, CC BY-SA 2.0, via Wikimedia Commons. Thumbnail licensed CC BY-SA 2.0.`
 
 Public domain and CC0 photos need no credit, but crediting them anyway never hurts.
 
@@ -95,7 +96,7 @@ What numbers mean (rough YouTube averages, impressions CTR):
 
 ## 5. Publishing order (so the channel page looks varied)
 
-Don't post two Trump thumbnails in a row, and alternate face / map / symbol.
+Trump now appears with 4 different photos (#01/#18 official portrait, #12, #13, #16), but still don't post two Trump thumbnails in a row, and alternate face / map / symbol.
 Suggested first ten: **18 → 04 → 11 → 08 → 03 → 15 → 06 → 10 → 01 → 17**.
 Greenland goes first because it is your signature style.
 
@@ -143,3 +144,13 @@ Works in Photopea (free), Canva or Photoshop. Canvas **1280 x 720**.
 2. Never edit a person's expression or put words in their mouth. No fake quotes.
 3. Numbers must come from a named source you show in the video and description.
 4. The video must deliver what the thumbnail promises within the first 60 seconds. That is how you keep viewers watching, and YouTube rewards it.
+
+---
+
+## 8. Sources checked for the thumbnail claims
+
+- #06, South Korea's 69-hour week proposal (March 2023) and its withdrawal:
+  - [NBC News](https://www.nbcnews.com/news/world/south-korea-69-hour-workweek-rcna75854)
+  - [SHRM](https://www.shrm.org/topics-tools/news/proposal-to-raise-workweek-south-korea-to-69-hours-rejected)
+  - [Fortune](https://fortune.com/2023/03/10/south-korea-69-hour-workweek-overtime/)
+- The old "16 HOURS A DAY" text was dropped: no source supports it. OECD data puts Korea at about 1,865 hours a year in 2024, roughly 36 hours a week.
