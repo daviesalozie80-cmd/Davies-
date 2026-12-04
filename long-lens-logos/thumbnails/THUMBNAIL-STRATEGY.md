@@ -190,3 +190,8 @@ Study of "GDP IS STUPID", "INDONESIA'S DOWNFALL", the Putin stare and the "YOU" 
 6. **Depth trick:** let the head overlap the bottom of the text slightly, so the subject looks like it's in front.
 7. **Binocular icon** top-left; nothing important bottom-right. Export 1280×720 JPG, under 2 MB.
 8. **Phone test** at ~300px wide.
+
+---
+
+## Photo credits
+- `thumb-6-greenland.png`: Official Presidential Portrait of President Donald J. Trump (2025), photo by Daniel Torok / The White House. Public domain (US government work), via Wikimedia Commons.
