@@ -77,18 +77,19 @@ wheat = '<path d="M0,110 L0,-80"/>' + "".join(
 wh = (f'<g transform="translate(940,330) scale(2.7)"><circle r="120" fill="{Y}" fill-opacity=".14"/><g filter="url(#gl)" stroke="{Y}" stroke-width="9" fill="none">{wheat}</g>'
       f'<g stroke="#FFE9A8" stroke-width="3.2" fill="none">{wheat}</g><path d="M-100,100 L100,-100" stroke="{R}" stroke-width="13" stroke-linecap="round"/></g>')
 add("02-isnt-normal", bg(wh) + text("THIS ISN'T", "NORMAL"))
-# 03 pyramid
-pyr = "M1030,80 L1250,620 L810,620Z M908,350 L1152,350 M960,220 L1100,220 M858,490 L1202,490"
-nodes = "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="{Y}"/>' for x, y in [(1030, 80), (960, 220), (1100, 220), (908, 350), (1152, 350), (858, 490), (1202, 490), (810, 620), (1250, 620)])
-add("03-pyramid-scheme", bg(glow(pyr, fill_op=.12) + nodes) + text("GLOBAL PYRAMID", "SCHEME", maxw=700))
+# 03 pyramid: Ponzi (the man who gave the scheme its name) right, pyramid above text
+pyr = "M420,40 L640,400 L200,400Z M298,200 L542,200 M335,120 L505,120 M248,300 L592,300"
+nodes = "".join(f'<circle cx="{x}" cy="{y}" r="10" fill="{Y}"/>' for x, y in [(420, 40), (335, 120), (505, 120), (298, 200), (542, 200), (248, 300), (592, 300), (200, 400), (640, 400)])
+add("03-pyramid-scheme", bg(glow(pyr, fill_op=.12) + nodes) + person("ponzi", 690, -30, 1000) + text("GLOBAL PYRAMID", "SCHEME", maxw=660))
 # 04 Xi, face left, China right, text right
 add("04-whos-buying", bg(glow(outline_path({"CHN"}, (560, 40, 640, 420), (70, 15, 140, 55))) + "") + label("CHINA", 860, 30) +
     person("xi", -40, 90, 700) + text("WHO'S BUYING", "EVERYTHING?", side="right", maxw=640))
 # 05 Indonesia
 add("05-indonesia-gamble", bg(glow(outline_path({"IDN"}, (40, 50, 1200, 320), minpts=30))) + label("INDONESIA", 140, 36) +
     person("prabowo", 660, 170, 600) + text("INDONESIA'S", "BIG GAMBLE", maxw=600))
-# 06 South Korea
-add("06-16-hours", bg(glow(outline_path({"KOR"}, (760, 60, 420, 560), minpts=20))) + label("SOUTH KOREA", 830, 30) + text("16 HOURS", "A DAY"))
+# 06 South Korea: the 2023 proposal to allow up to 69-hour work weeks (verified, see PLAYBOOK)
+add("06-69-hours", bg(glow(outline_path({"KOR"}, (420, 40, 300, 400), minpts=20))) + label("SOUTH KOREA", 440, 30, 34) +
+    person("yoon", 760, 60, 700) + text("69 HOURS", "A WEEK?"))
 # 07 GDP
 la = (f'<img src="file://{S}/photo-dl/la.jpg" style="position:absolute;left:260px;top:30px;width:1120px;filter:grayscale(1) contrast(1.4) brightness(.95);'
       '-webkit-mask-image:radial-gradient(ellipse 62% 75% at 60% 60%,#000 45%,transparent 100%)">')
@@ -113,14 +114,14 @@ add("11-why", bg(glow(outline_path({"USA"}, (520, 40, 460, 250), US48), col="#22
                glow(outline_path(latam, (880, 110, 370, 590), (-120, -60, -30, 33)), col="#9a9a9a", line="#e0e0e0", fill_op=.1)) +
     label("USA", 690, 120) + label("LATIN AMERICA", 1000, 330, 28) + text("SAME START.", "WHY?"))
 # 12 Midterms: face left, map right, text right
-add("12-didnt-see-it", bg(glow(USA_R)) + person("trump", -80, -40, 860, flip=True) + text("HE DIDN'T", "SEE IT COMING", side="right", maxw=620))
+add("12-didnt-see-it", bg(glow(USA_R)) + person("trump12", -60, 20, 760) + '<div style="position:absolute;left:0;bottom:0;width:520px;height:380px;background:radial-gradient(ellipse at 0% 100%,#15120f 0,#15120f 30%,rgba(21,18,15,0) 70%)"></div>' + text("HE DIDN'T", "SEE IT COMING", side="right", maxw=620))
 # 13 Blue tsunami
 add("13-blue-tsunami", bg(glow(USA_L, col=BLUE, line="#BFD0FF", fill_op=.25)) + person("trump", 700, 10, 760) +
     text("A BLUE", "TSUNAMI?", color_bar=BLUE, bar_text="#fff"))
 # 14 AOC
 add("14-what-can-they-do", bg(glow(USA_L)) + person("aoc2", 700, 40, 720) + text("WHAT CAN", "THEY DO?"))
 # 15 Haiti
-add("15-haiti-next", bg(glow(outline_path({"HTI"}, (60, 50, 620, 400), minpts=20))) + label("HAITI", 300, 30) + person("bukele", 720, 20, 1500) + text("HAITI", "NEXT?"))
+add("15-haiti-next", bg(glow(outline_path({"HTI"}, (60, 50, 620, 400), minpts=20))) + label("HAITI", 300, 30) + person("bukele5", 520, -40, 880) + text("HAITI", "NEXT?"))
 # 16 Popular vote: face left
 add("16-system-broken", bg(glow(USA_R)) + person("trump", -120, 30, 760, flip=True) + text("THE SYSTEM IS", "BROKEN?", side="right"))
 # 17 New Zealand
