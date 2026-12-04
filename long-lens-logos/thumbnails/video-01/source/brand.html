@@ -1,0 +1,13 @@
+<html><head><meta charset="utf-8"><style>body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;background:#000}</style></head><body>
+<img src="scale-flow-original.jpg" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
+<!-- gold divider replacing the white line -->
+<div style="position:absolute;left:635px;top:0;width:10px;height:720px;background:#F5B700;filter:blur(7px);opacity:.9;-webkit-mask-image:linear-gradient(#000 0,#000 95px,transparent 125px,transparent 640px,#000 680px)"></div>
+<div style="position:absolute;left:638px;top:0;width:4px;height:720px;background:linear-gradient(#FFE9A8,#F5B700)"></div>
+<!-- soft vignette + grain like the Silent Stare series -->
+<svg width="1280" height="720" style="position:absolute;inset:0"><defs>
+<radialGradient id="vg" cx="50%" cy="48%" r="80%"><stop offset=".65" stop-opacity="0"/><stop offset="1" stop-opacity=".35"/></radialGradient>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0"/></filter></defs>
+<rect width="1280" height="720" fill="url(#vg)"/><rect width="1280" height="720" filter="url(#n)"/></svg>
+<!-- Long Lens binoculars, top-left -->
+<svg style="position:absolute;left:38px;top:26px;width:62px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))" viewBox="0 0 200 172"><g fill="#F5B700"><rect x="32" y="4" width="40" height="34" rx="7"/><rect x="128" y="4" width="40" height="34" rx="7"/><rect x="22" y="30" width="60" height="96" rx="14"/><rect x="118" y="30" width="60" height="96" rx="14"/><circle cx="52" cy="124" r="46"/><circle cx="148" cy="124" r="46"/><rect x="76" y="46" width="48" height="52" rx="8"/></g><g fill="none" stroke="#0B0B0C" stroke-width="10"><circle cx="52" cy="124" r="28"/><circle cx="148" cy="124" r="28"/></g></svg>
+</body></html>
