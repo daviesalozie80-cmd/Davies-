@@ -143,3 +143,50 @@ Text formula: `NO WAY OUT`, `GAME OVER`, `HE LOST`.
 - [ ] Binocular icon top-left, nothing important bottom-right
 - [ ] Real photos only, B&W treatment
 - [ ] The video actually answers the question the thumbnail asks
+
+---
+
+## Part 6: Photo-based thumbnails (not just maps)
+
+Study of "GDP IS STUPID", "INDONESIA'S DOWNFALL", the Putin stare and the "YOU" timeline.
+
+### What they share
+- A **real photo with real emotion** does the work. The text only adds the verdict.
+- **Monochrome or muted photo + ONE accent colour** (they use red; we use **gold yellow**).
+- Dark grade, vignette, light grain, sharp eyes.
+- A story you get in one glance: irony, defeat, a threat, or "this is about YOU".
+
+### Template 5: The Irony Shot (from "GDP IS STUPID")
+- A real street/documentary photo that **contradicts** a big claim (richest country → man pushing a cart of cans).
+- Shot with a **telephoto (long) lens**: the road and cars are compressed behind the subject. This fits the Long Lens name perfectly, so make it a signature look.
+- Subject small and centred, back to camera (viewers imagine themselves). Empty sky/top area for text.
+- Text: 3 words, white, top. **Yellow brush underline** under the key words. A flag or landmark gives the country without words.
+- Example: busy Lagos road + "NIGERIA ISN'T POOR".
+
+### Template 6: The Verdict Portrait (from "INDONESIA'S DOWNFALL")
+- Leader centred, head down or hands clasped (defeat, worry). Use a real photo moment; never edit the expression.
+- Waving flag behind them, darkened. **Flags stay in their true colours** (never recolour a flag), but desaturate and darken them so the yellow still leads.
+- Black band across the top: `[COUNTRY]'S` in white + `[OUTCOME]` on the **yellow bar**.
+- Examples: "GHANA'S COMEBACK", "ARGENTINA'S GAMBLE", "CHINA'S PROBLEM".
+
+### Template 7: The Silent Stare (from the Putin thumbnail)
+- **No text.** Only works for faces the whole world knows.
+- Leader staring at the camera, hands clasped, dark textured background (paper or concrete).
+- Behind them, the **outline of the country they want/fear**, drawn as a glowing **yellow** line (stroke + outer glow + rough edges).
+- The title does the talking: "What Putin Plans After Ukraine".
+
+### Template 8: The Timeline (from "YOU")
+- Black-and-white/sepia collage of famous figures in vertical strips (past → present).
+- A **yellow timeline** with black-on-yellow event labels ("1929 CRASH", "2008").
+- Giant **"YOU"** in yellow, a yellow arrow to a small person facing the next disaster (debt wall, empty bank, burning chart).
+- Makes the viewer the main character. Use for the biggest "this affects your money" stories.
+
+### How to build them (Photopea is free and works like Photoshop)
+1. **Photo:** licensed editorial (Getty/Reuters/AP), US government photos (generally public domain), kremlin.ru (CC BY 4.0, credit required), Wikimedia Commons, or your own footage. Always check the licence.
+2. **Cut out** the person: Photoshop "Select Subject", remove.bg, or Photopea's Magic Cut.
+3. **Grade:** Black & White → S-curve for contrast → noise 3-5% → sharpen the eyes → darken the edges (vignette).
+4. **Background:** dark texture, darkened flag, or a country outline traced from a map (yellow stroke 6-8px + yellow outer glow).
+5. **Text:** Anton, white, soft black glow behind it; one word on the yellow bar or a yellow brush underline.
+6. **Depth trick:** let the head overlap the bottom of the text slightly, so the subject looks like it's in front.
+7. **Binocular icon** top-left; nothing important bottom-right. Export 1280×720 JPG, under 2 MB.
+8. **Phone test** at ~300px wide.
