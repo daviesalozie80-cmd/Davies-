@@ -197,14 +197,123 @@ def scene(t0, t1):
         SC.append([t0, t1, fn]); return fn
     return deco
 
-# S1 New York aerial
+# S1 NEW: news-headline slam montage -> pile -> collapse into a gold flash
+NEWS = [  # file, highlight rect (crop coords), final offset from centre (x,y), rotation deg, slam time, tag
+    ('00-00a_cnbc-dollar-dips-risk-appetite_20dec2026.png', (6, 40, 352, 112), (-95, -205), -3.0, 0.45, 'CNBC / REUTERS · 20 DEC 2026'),
+    ('00-00b_kitco-reuters-dollar-falls-awaits-inflation-data_21dec2026.png', (298, 38, 526, 96), (85, -95), 2.4, 1.55, 'KITCO NEWS / REUTERS · 21 DEC 2026'),
+    ('00-00c_cnbc-dollar-retreats-pound-falls_17dec2026.png', (6, 10, 490, 80), (-65, 85), -1.8, 2.55, 'CNBC / REUTERS · 17 DEC 2026'),
+    ('00-00d_forexfactory-chipping-away-us-dollar-dominance_10dec2026.png', (404, 26, 826, 78), (55, 215), 1.6, 3.50, 'FOREX FACTORY (BOND VIGILANTES) · 10 DEC 2026'),
+]
+CARD_W = 1180
+
+@functools.lru_cache(None)
+def news_src(i):
+    name = NEWS[i][0]
+    im = Image.open(A + name).convert('RGB')
+    return im
+
+def news_card(i, hp):
+    """paper card with highlighter progress hp (0..1); returns RGBA incl. soft shadow margin"""
+    src = news_src(i).copy()
+    x0, y0, x1, y1 = NEWS[i][1]
+    if hp > 0:
+        hl = Image.new('RGB', src.size, (255, 255, 255))
+        ImageDraw.Draw(hl).rectangle((x0, y0, x0 + (x1 - x0) * eout(hp), y1), fill=HL)
+        src = Image.fromarray((np.asarray(src).astype(np.uint16) * np.asarray(hl) // 255).astype(np.uint8))
+    return src
+
+@functools.lru_cache(None)
+def shadow_for(w, h):
+    m = 70
+    sh = Image.new('RGBA', (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle((m, m + 18, w + m, h + m + 18), fill=(0, 0, 0, 200))
+    return sh.filter(ImageFilter.GaussianBlur(26)), m
+
+def blit_card(frame, img, cx, cy, scale, rot, op=1.0, dim=0.0):
+    w, h = max(2, int(img.width * scale)), max(2, int(img.height * scale))
+    im = img.resize((w, h), Image.BICUBIC)
+    if dim > 0: im = ImageEnhance.Brightness(im).enhance(1 - dim)
+    sh, m = shadow_for(w, h)
+    lay = sh.copy(); lay.paste(im, (m, m))
+    lay = lay.rotate(rot, Image.BICUBIC, expand=True)
+    put(frame, lay, cx, cy, op)
+
+def s1_bg(st):
+    if 'v' not in st: st['v'] = Video(A + '07-04_dollar-macro-in-god-we-trust_pexels-4145893.mp4', 1, 160)
+    f = st['v'].next().resize((480, 270), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
+    return grade(f, dark=0.72, sat=0.55, vig=0.75, warm=0.06)
+
 @scene(0.0, 5.0)
 def s1(t, st):
-    if 'v' not in st: st['v'] = Video(A + '00-07a_new-york_pexels-2985410.mp4', 4, 160)
-    f = grade(st['v'].next(), dark=0.25, sat=0.75, vig=0.6)
-    op = ramp(t, 0, 0.8)
-    if op < 1: f = Image.blend(Image.new('RGB', (W, H), (0, 0, 0)), f, op)
+    f = s1_bg(st)
+    f = Image.blend(Image.new('RGB', (W, H)), f, ease(ramp(t, 0, 0.5)))
+    # camera: follows newest card, slow push; pull back at 4.05; collapse at 4.62
+    k = sum(1 for n in NEWS if t >= n[4]) - 1
+    def tgt(j): return NEWS[j][2] if j >= 0 else (0, 0)
+    if k >= 0:
+        pa = ease(ramp(t, NEWS[k][4], NEWS[k][4] + 0.35))
+        fa, fb = tgt(k - 1), tgt(k)
+        fx, fy = fa[0] + (fb[0] - fa[0]) * pa, fa[1] + (fb[1] - fa[1]) * pa
+    else:
+        fx, fy = 0, 0
+    zoom = 1.06 + 0.06 * t / 4.0
+    pb = ease(ramp(t, 4.05, 4.6))
+    fx, fy = fx * (1 - pb), (fy * (1 - pb)) + 0 * pb
+    zoom = zoom * (1 - pb) + 0.78 * pb
+    col = ramp(t, 4.62, 4.98) ** 2.2
+    zoom *= (1 - 0.97 * col)
+    # shake after each slam
+    sx = sy = 0.0
+    for n in NEWS:
+        dt = t - n[4]
+        if 0 <= dt < 0.35:
+            a = 16 * math.exp(-dt * 14)
+            sx += a * math.sin(dt * 90); sy += a * math.cos(dt * 77)
+    for i, (name, hr, (ox, oy), rot, ts, tag) in enumerate(NEWS):
+        if t < ts: break
+        dt = t - ts
+        e = eout(ramp(dt, 0, 0.22))
+        sl = 1.45 - 0.45 * e          # slams down from 1.45x
+        op = ramp(dt, 0, 0.07)
+        dim = 0.0
+        if i < k: dim = 0.5 * ease(ramp(t, NEWS[i + 1][4], NEWS[i + 1][4] + 0.25)) + 0.12 * (k - i - 1)
+        if t > 4.05 and i == len(NEWS) - 1: dim = 0.15 * pb
+        hp = ramp(dt, 0.28, 0.7)
+        img = news_card(i, hp)
+        base = CARD_W / img.width
+        cx = W / 2 + (ox - fx) * zoom + sx
+        cy = H / 2 + (oy - fy) * zoom + sy
+        blit_card(f, img, cx, cy, base * sl * zoom, rot * (1 + (1 - e) * 2), op, min(dim, 0.75))
+    # impact flash
+    a = np.asarray(f).astype(np.float32)
+    fl = 0.0
+    for n in NEWS:
+        dt = t - n[4]
+        if 0 <= dt < 0.18: fl = max(fl, (1 - dt / 0.18) ** 2 * 0.22)
+    # collapse bloom (gold) peaking at the cut
+    bl = math.exp(-((t - 4.97) / 0.09) ** 2) if t > 4.6 else 0
+    if fl > 0: a = a + (255 - a) * fl
+    if bl > 0.01:
+        a = a + bl * 255 * gold_bloom()
+    # film grain
+    a = a + np.random.normal(0, 5, (H, W, 1)).astype(np.float32)
+    f = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    # source tag for current card
+    if k >= 0 and t < 4.05:
+        op_ = min(ramp(t, NEWS[k][4] + 0.1, NEWS[k][4] + 0.3), 1 - ramp(t, 3.9, 4.05))
+        if op_ > 0:
+            tl = 'SOURCE: ' + NEWS[k][5]; tw = font('Inter-Medium.otf', 22).getlength(tl)
+            ImageDraw.Draw(f, 'RGBA').rounded_rectangle((44, 30, 76 + tw, 70), 8, fill=(0, 0, 0, int(190 * op_)))
+            source_tag(f, tl, op_)
     return f
+
+@functools.lru_cache(None)
+def gold_bloom():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H / 2) / W) ** 2)
+    m = np.exp(-(r / 0.09) ** 2) + 0.35 * np.exp(-(r / 0.35) ** 2)
+    return m[..., None] * (np.array(GOLD, np.float32) / 255)
+
 
 # S2 Morningstar card: headline then the 27% vs 22% line
 MS = '00-01_gold-overtakes-treasuries_top.png'
