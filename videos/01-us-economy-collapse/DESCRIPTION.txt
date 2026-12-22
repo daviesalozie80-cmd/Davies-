@@ -4,70 +4,27 @@ TITLE: What Actually Happens to Your Money If the US Economy Collapses
 
 If America's economy broke, would your money vanish? History says no. Something quieter happens to it. We follow one dollar, your dollar, through a bank run, a rescue, inflation and a global currency shock to see where it really ends up.
 
-We don't have to guess, because pieces of it have already happened. In 2023, customers tried to pull $42 billion out of Silicon Valley Bank in a single day. Ten days later Credit Suisse, 167 years old, was gone. In 2022 American prices rose 9.1% while a surging dollar sank currencies from London to Accra. And in 1933 the US closed every bank in the country. Here's what each did to ordinary people's money, and what a real US collapse would most likely do to yours.
-
 ⏱ CHAPTERS
 0:00 Something strange is happening to the dollar
-1:43 The Run: the $42 billion bank run that happened on phones
-4:50 The Rescue: who really paid to save the depositors
-6:43 The Contagion: a bank for £1, and Credit Suisse falls
-8:04 The Quiet Thief: how inflation takes your money without touching it
-9:55 The Flood: why panic makes the dollar stronger, and poorer countries pay
-11:55 The Last Time America Broke: 1929 to 1933
+1:43 The Run
+4:50 The Rescue
+6:43 The Contagion
+8:04 The Quiet Thief
+9:55 The Flood
+11:55 The Last Time America Broke
 14:00 So where does your dollar end up?
 
-📚 SOURCES
-Every number in this video comes from these, so you can check it yourself.
+📚 KEY SOURCES
+Intro: IMF COFER reserve data; World Gold Council Central Bank Survey 2026
+The Run: Federal Reserve review of Silicon Valley Bank, April 2023
+The Rescue: Joint Statement by Treasury, Fed and FDIC, 12 March 2023
+The Contagion: HSBC (SVB UK) and FINMA (Credit Suisse), March 2023
+The Quiet Thief: US Bureau of Labor Statistics (CPI); FDIC special assessment, Nov 2023
+The Flood: IMF; CNBC, WSJ and DW currency reporting, 2022–23
+1929–1933: Library of Congress; FDIC history; FDR's Fireside Chat, 12 March 1933
 
-The dollar today
-• CNBC / Reuters, dollar market reports, 17 & 20 Dec 2026: https://www.cnbc.com/2026/12/17/dollar-price-today-federal-reserve-euro.html
-• Kitco News / Reuters, 21 Dec 2026
-• Forex Factory (from Bond Vigilantes), "Chipping Away at US Dollar Dominance", 10 Dec 2026
-• MarketWatch / Morningstar on ECB data, gold vs US Treasuries in central bank reserves, 2 Jun 2026
-• IMF COFER data, the dollar's share of world reserves, 1999 to 2026
-• World Gold Council, Central Bank Gold Reserves Survey, Jun 2026
-• Euronews, French borrowing costs, 1 Oct 2026
+📷 Photos via Wikimedia Commons (CC BY / CC BY-SA): Fred Romero, Thomas Wolf (foto-tw.de), Minh Nguyen, mattbuck, Ank Kumar, Sealy j, David Shankbone, G. Edward Johnson, Shadowssette, Xmetov. Archive photos: Library of Congress, US National Archives. Footage: Pexels. Music: original.
 
-SVB and the 2023 bank crisis
-• Federal Reserve, Review of the Supervision and Regulation of Silicon Valley Bank, Apr 2023: https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf
-• California DFPI closing order, 10 Mar 2023
-• FDIC press release, 10 Mar 2023
-• American Banker, 9 Mar 2023
-• CNBC, 10 & 14 Mar 2023
-• Reuters (via Investing.com), 10 Mar 2023
-• TechCrunch, Roku's SVB exposure, 11 Mar 2023
-• Joint Statement by Treasury, Federal Reserve and FDIC, 12 Mar 2023: https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm
-• White House, Remarks by President Biden, 13 Mar 2023
-• HSBC media release, SVB UK bought for £1, 13 Mar 2023
-• FINMA press release, Credit Suisse and UBS, 19 Mar 2023
-• Fortune / Bloomberg, Credit Suisse AT1 bonds wiped out, 19 Mar 2023
-
-Inflation and who pays
-• US Bureau of Labor Statistics, CPI up 9.1% in June 2022: https://www.bls.gov/opub/ted/2022/consumer-prices-up-9-1-percent-over-the-year-ended-june-2022-largest-increase-in-40-years.htm
-• US Bureau of Labor Statistics, CPI release, 14 Oct 2026
-• FDIC, special assessment of $16.3 billion, 16 Nov 2023: https://www.fdic.gov/news/press-releases/2023/pr23092.html
-
-The dollar shock abroad
-• International Banker, euro at parity with the dollar, 15 Jul 2022
-• The Wall Street Journal, pound at record low, 26 Sep 2022
-• CNBC, the yen near a 32-year low, 25 Oct 2022
-• TheCable, Ghana's cedi the world's worst performer, 17 Oct 2022
-• CNBC, Egypt's pound, 4 Apr 2023
-• DW, Kenya's dollar shortage, 17 Mar 2023
-• IMF Data Brief, 30 Sep 2026
-
-The Great Depression
-• Franklin D. Roosevelt, Fireside Chat on the Banking Crisis, 12 Mar 1933 (public domain audio)
-• FDIC, history of deposit insurance
-• Dow Jones Industrial Average, historical data
-
-The ending
-• The Telegraph, "The Queen asks why no one saw the credit crunch coming", 5 Nov 2008
-
-📷 IMAGE CREDITS (required by the photos' Creative Commons licences)
-Wikimedia Commons: Fred Romero (CC BY 2.0); Thomas Wolf, foto-tw.de (CC BY-SA 3.0 DE); Minh Nguyen (CC BY-SA 4.0); mattbuck (CC BY-SA 4.0); Ank Kumar, Infosys (CC BY-SA 4.0); Sealy j (CC BY-SA 4.0); David Shankbone (CC BY-SA 3.0); G. Edward Johnson (CC BY 4.0); Shadowssette (CC BY-SA 4.0); Xmetov (CC BY-SA 3.0). Historical photos: Library of Congress, US National Archives, Federal Reserve (public domain). Stock footage: Pexels.
-Music and sound design: original, made for this channel.
-
-⚠️ This video is for education, not financial advice. Facts are correct as of December 2026.
+⚠️ For education, not financial advice. Facts as of December 2026.
 
 #Economics #USDollar #BankRun
