@@ -59,8 +59,8 @@ Never generate images or video with AI. All animation is done in code over real 
   `GREEN (80,200,120)` for safe/insured/survived, `WHITE (242,242,242)`, `GREY (140,146,158)` for secondary text.
 - **Fonts:** Inter (`/usr/share/fonts/opentype/inter/`): `InterDisplay-Black` for big statements,
   `Inter-Black` / `Inter-Bold` with letter-spacing for small caps labels, `Inter-Medium` for captions.
-- **No burned-in subtitles** (the owner asked for them removed). Render the opening with `--nocap`; viewers use YouTube CC.
   The glyphs ₵ € £ ¥ ↑ → ✓ all render.
+- **No burned-in subtitles** (the owner asked for them removed). Render the opening with `--nocap`; viewers use YouTube CC.
 - **Text:** big, bold, uppercase key phrases that appear **on the word** the narrator says them (eased fade+rise
   via `r(o,a,b)`), glow on the main line; colour carries meaning (red = bad, green = safe, gold = key).
 - **Structure of every chapter:** 3-s **chapter card** (`card_ch`: "CHAPTER N" in gold tracking, gold line,
