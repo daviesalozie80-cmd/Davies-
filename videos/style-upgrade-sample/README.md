@@ -17,3 +17,5 @@ Upgrades shown:
 10. Dollar Tracker
 
 Loudness: -14 LUFS.
+
+v2 colours follow the channel brand (The Long Lens): yellow #F5B700 on near-black, a warm dark world map with dotted yellow routes like the banner, black-on-yellow title blocks, and the LL logo end sting.

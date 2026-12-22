@@ -7,10 +7,15 @@ from render import (W, H, FPS, A, BG, GOLD, HL, RED, WHITE, GREY, font, clamp, e
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+GOLD = (245, 183, 0)      # The Long Lens brand yellow
+HL = (255, 206, 46)
+INK = (10, 10, 10)        # brand black
 MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf'
 MONOR = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf'
-NAVY = (12, 17, 28)
-LINE = (70, 92, 128)
+NAVY = (13, 12, 10)
+LINE = (78, 70, 52)
+PANEL = (24, 22, 18)
+PANEL2 = (19, 18, 15)
 @functools.lru_cache(None)
 def mfont(p, s): return ImageFont.truetype(p, s)
 def mtxt(f, s, x, y, size, col=GOLD, op=1.0, anchor='lm', path=MONO):
@@ -42,13 +47,13 @@ def w2s(c, x, y): cx, cy, z = c; return (x - cx) * z + W / 2, (y - cy) * z + H /
 def blueprint():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     rr = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H * .45) / H) ** 2)
-    arr = np.array(NAVY, np.float32) + np.clip(1 - rr * 1.5, 0, 1)[..., None] * np.array([12, 16, 26], np.float32)
+    arr = np.array(NAVY, np.float32) + np.clip(1 - rr * 1.5, 0, 1)[..., None] * np.array([16, 14, 9], np.float32)
     return arr
 def canvas_bg(c):
     """dark blueprint grid that moves with the camera"""
     arr = blueprint().copy()
     cx, cy, z = c
-    for step, add in ((120, 7), (600, 12)):
+    for step, add in ((120, 6), (600, 11)):
         s = step * z
         if s < 14: continue
         ox = (W / 2 - cx * z) % s; oy = (H / 2 - cy * z) % s
@@ -80,7 +85,7 @@ def brackets(f, box, op=1.0, col=GOLD, L=26):
     x, y, w, h = box; d = ImageDraw.Draw(f, 'RGBA'); a = col + (int(255 * op),); g = 10
     for (px, py, dx, dy) in ((x - g, y - g, 1, 1), (x + w + g, y - g, -1, 1), (x - g, y + h + g, 1, -1), (x + w + g, y + h + g, -1, -1)):
         d.line((px, py, px + dx * L, py), fill=a, width=3); d.line((px, py, px, py + dy * L), fill=a, width=3)
-def pill(f, s, x, y, size=24, col=WHITE, bg=(20, 28, 44), op=1.0, accent=GOLD, anchor='l'):
+def pill(f, s, x, y, size=24, col=WHITE, bg=PANEL, op=1.0, accent=GOLD, anchor='l'):
     if op <= 0: return
     fo = mfont(MONO, size); tw = fo.getlength(s); h = size * 1.7
     x0 = x if anchor == 'l' else x - tw / 2 - 18
@@ -88,6 +93,13 @@ def pill(f, s, x, y, size=24, col=WHITE, bg=(20, 28, 44), op=1.0, accent=GOLD, a
     d.rectangle((x0, y - h / 2, x0 + tw + 36, y + h / 2), fill=bg + (int(235 * op),), outline=LINE + (int(255 * op),))
     d.rectangle((x0, y - h / 2, x0 + 5, y + h / 2), fill=accent + (int(255 * op),))
     d.text((x0 + 20, y), s, font=fo, fill=col + (int(255 * op),), anchor='lm')
+def yblock(f, s, x, y, size=40, op=1.0, anchor='c', fname='InterDisplay-Black.otf'):
+    if op <= 0: return
+    fo = font(fname, size); tw = fo.getlength(s); h = size * 1.45
+    x0 = x - tw / 2 - size * .45 if anchor == 'c' else x
+    d = ImageDraw.Draw(f, 'RGBA')
+    d.rectangle((x0, y - h / 2, x0 + tw + size * .9, y + h / 2), fill=GOLD + (int(255 * op),))
+    d.text((x0 + size * .45, y + size * .04), s, font=fo, fill=INK + (int(255 * op),), anchor='lm')
 def source_tag(f, s, op=1.0): mtxt(f, s, 60, 1030, 20, GREY, op, path=MONOR)
 def credit(f, s, op=1.0): mtxt(f, s, W - 50, 48, 20, GREY, op, 'rm', MONOR)
 def magnifier(f, cx, cy, rad=120, k=1.9, op=1.0):
@@ -119,7 +131,7 @@ def cine(img, dark=.15):
     a = np.asarray(img).astype(np.float32) / 255
     l = (a[..., :1] * .3 + a[..., 1:2] * .59 + a[..., 2:3] * .11)
     a = l + (a - l) * .8
-    a = a + (1 - l) * np.array([-.035, .01, .045]) * 1.2 + l * np.array([.05, .015, -.04])
+    a = a + (1 - l) * np.array([.0, -.005, -.02]) + l * np.array([.05, .03, -.045])
     a = np.clip(a, 0, 1) ** 1.12 * (1 - dark)
     return Image.fromarray(np.clip(a * 255 * vignette(.75), 0, 255).astype(np.uint8))
 
@@ -150,7 +162,7 @@ def route_map(f, c, t):
     if a <= 0: return
     d = ImageDraw.Draw(f, 'RGBA')
     hx, hy = w2s(c, 960, 360); z = c[2]
-    mtxt(f, 'PART ONE  ·  THE ROUTE', hx, hy, int(30 * z), GOLD, r(t, 4.5, 5.0) * a, 'mm')
+    yblock(f, 'PART ONE  ·  THE ROUTE', hx, hy, int(34 * z), r(t, 4.5, 5.0) * a)
     xs = [560, 960, 1360]; names = ['THE RUN', 'THE RESCUE', 'THE CONTAGION']
     p = ease(ramp(t, 4.7, 6.0))
     x0, y0 = w2s(c, 420, 560); x1, _ = w2s(c, 1500, 560)
@@ -163,9 +175,9 @@ def route_map(f, c, t):
         if act:
             pr = R + 14 * z + 18 * z * ((t - 6.4) % 1.0)
             d.ellipse((sx - pr, sy - pr, sx + pr, sy + pr), outline=HL + (int(160 * a * (1 - (t - 6.4) % 1.0)),), width=3)
-        d.ellipse((sx - R, sy - R, sx + R, sy + R), fill=(GOLD if act else (20, 28, 44)) + (int(255 * a * on),),
+        d.ellipse((sx - R, sy - R, sx + R, sy + R), fill=(GOLD if act else PANEL) + (int(255 * a * on),),
                   outline=(GOLD + (int(255 * a * on * dim),)), width=max(2, int(4 * z)))
-        mtxt(f, str(i + 1), sx, sy, int(34 * z), (NAVY if act else GOLD), a * on * dim, 'mm')
+        mtxt(f, str(i + 1), sx, sy, int(34 * z), (INK if act else GOLD), a * on * dim, 'mm')
         txt(f, nm, sx, sy + 92 * z, int(44 * z), 'InterDisplay-Black.otf', WHITE, a * on * dim)
 
 FLAP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$'
@@ -173,7 +185,7 @@ ROWS = [('DATE', '9 MARCH 2023', 8.9), ('BANK', 'SILICON VALLEY BANK', 9.45), ('
 def flipboard(t):
     cw, chh, n = 46, 66, 19
     bw, bh = 290 + n * (cw + 6) + 40, 120 + len(ROWS) * (chh + 22)
-    B = Image.new('RGB', (bw, bh), (16, 22, 36)); d = ImageDraw.Draw(B)
+    B = Image.new('RGB', (bw, bh), PANEL); d = ImageDraw.Draw(B)
     d.rectangle((0, 0, bw - 1, bh - 1), outline=LINE, width=2)
     d.text((30, 50), 'DEPARTURES FROM THE BANK', font=mfont(MONO, 26), fill=GOLD, anchor='lm')
     d.text((bw - 30, 50), 'SOURCE: FEDERAL RESERVE', font=mfont(MONOR, 18), fill=GREY, anchor='rm')
@@ -190,7 +202,7 @@ def flipboard(t):
                 hsh = int(hashlib.md5(f'{k}{i}{int(t * 15)}'.encode()).hexdigest()[:4], 16)
                 show = FLAP[hsh % len(FLAP)] if ch != ' ' or t < settle - .15 else ' '
             else: show = ch
-            d.rounded_rectangle((x, y, x + cw, y + chh), 5, fill=(9, 12, 20))
+            d.rounded_rectangle((x, y, x + cw, y + chh), 5, fill=(8, 8, 7))
             col = HL if (k == 2 and t >= settle) else WHITE
             if show != ' ': d.text((x + cw / 2, y + chh / 2 + 2), show, font=fo, fill=col, anchor='mm')
             d.line((x, y + chh / 2, x + cw, y + chh / 2), fill=(0, 0, 0), width=2)
@@ -211,7 +223,7 @@ def hq_frame(k):
     out = Image.new('RGB', im.size, NAVY); out.paste(im, (0, 0), m); return out
 
 def stamp_box(t):
-    B = Image.new('RGB', (760, 420), (14, 19, 31)); d = ImageDraw.Draw(B)
+    B = Image.new('RGB', (760, 420), PANEL); d = ImageDraw.Draw(B)
     d.rectangle((0, 0, 759, 419), outline=LINE, width=2); d.rectangle((0, 0, 14, 419), fill=RED)
     v = round(94 * ease(ramp(t, 21.6, 22.8)))
     d.text((60, 165), f'{v}%', font=font('InterDisplay-Black.otf', 210), fill=WHITE, anchor='lm')
@@ -234,7 +246,7 @@ def timeline(f, c, t):
     a = r(t, 24.6, 25.4)
     x0, y0 = w2s(c, TL0, TLY); x1, _ = w2s(c, TL0 + 12 * DAYW, TLY)
     hh = 70 * z
-    d.rectangle((x0, y0 - hh / 2, x1, y0 + hh / 2), fill=(18, 26, 42, int(240 * a)), outline=LINE + (int(255 * a),), width=2)
+    d.rectangle((x0, y0 - hh / 2, x1, y0 + hh / 2), fill=PANEL + (int(240 * a),), outline=LINE + (int(255 * a),), width=2)
     prog = clamp((c[0] - TL0) / (12 * DAYW))
     d.rectangle((x0, y0 - hh / 2, x0 + (x1 - x0) * prog, y0 + hh / 2), fill=GOLD + (int(70 * a),))
     for k in range(12 * 5 + 1):
@@ -267,12 +279,12 @@ def tl_hud(f, t, c):
     day = int(clamp((c[0] - TL0) / DAYW, 0, 11.99)) + 8
     oc = a * (1 - ramp(t, 32.7, 33.1))
     if oc > 0:
-        d.rectangle((W / 2 - 190, 60, W / 2 + 190, 150), fill=(14, 19, 31, int(235 * oc)), outline=LINE + (int(255 * oc),))
+        d.rectangle((W / 2 - 190, 60, W / 2 + 190, 150), fill=PANEL + (int(235 * oc),), outline=LINE + (int(255 * oc),))
         mtxt(f, 'MARCH 2023', W / 2, 84, 22, GREY, oc, 'mm', MONOR)
         mtxt(f, f'DAY {day - 7:02d}  ·  {day} MAR', W / 2, 122, 34, HL, oc, 'mm')
     ob = ramp(t, 33.4, 33.9)
     if ob > 0:
-        txt(f, '12 DAYS. THREE BANKS. THREE COUNTRIES.', W / 2, 140, 54, 'InterDisplay-Black.otf', WHITE, ob, glow=6)
+        yblock(f, '12 DAYS. THREE BANKS. THREE COUNTRIES.', W / 2, 140, 52, ob)
 
 # ---------------- world map ----------------
 LON0, LON1, LAT0, LAT1 = -165.0, 55.0, 0.0, 78.0
@@ -282,16 +294,16 @@ def proj(lon, lat): return (lon - LON0) / (LON1 - LON0) * MW, (LAT1 - lat) / (LA
 def world_img():
     im = Image.new('RGB', (MW, MH), NAVY); d = ImageDraw.Draw(im)
     for lon in range(-180, 181, 10):
-        x, _ = proj(lon, 0); d.line((x, 0, x, MH), fill=(20, 28, 44), width=2)
+        x, _ = proj(lon, 0); d.line((x, 0, x, MH), fill=(24, 22, 18), width=2)
     for lat in range(0, 91, 10):
-        _, y = proj(0, lat); d.line((0, y, MW, y), fill=(20, 28, 44), width=2)
+        _, y = proj(0, lat); d.line((0, y, MW, y), fill=(24, 22, 18), width=2)
     gj = json.load(open('/tmp/claude-0/s/015275511889/scratchpad/sample/ne/ne_50m_admin_0_countries.geojson'))
     for ft in gj['features']:
         g = ft['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
         for poly in polys:
             for k, ring in enumerate(poly):
                 pts = [proj(x, y) for x, y in ring]
-                if k == 0: d.polygon(pts, fill=(30, 40, 60), outline=(62, 80, 112))
+                if k == 0: d.polygon(pts, fill=(36, 34, 29), outline=(74, 68, 54))
     return im
 PLACES = {'sc': (-121.95, 37.35), 'ldn': (-0.128, 51.507), 'zur': (8.54, 47.37)}
 MCAM = [(34.0, 3350, 1500, .40), (36.0, 3450, 1480, .43), (37.4, 4600, 1300, .6), (39.4, 5520, 1270, 1.2), (41.5, 5560, 1280, 1.3)]
@@ -304,8 +316,8 @@ def arc_pts(c, a, b, q, lift=.25):
     (x0, y0), (x1, y1) = proj(*PLACES[a]), proj(*PLACES[b])
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2 - math.hypot(x1 - x0, y1 - y0) * lift
     out = []
-    for i in range(int(60 * q) + 1):
-        s = i / 60
+    for i in range(int(140 * q) + 1):
+        s = i / 140
         x = (1 - s) ** 2 * x0 + 2 * (1 - s) * s * mx + s * s * x1; y = (1 - s) ** 2 * y0 + 2 * (1 - s) * s * my + s * s * y1
         out.append(w2s(c, x, y))
     return out
@@ -327,12 +339,14 @@ def map_scene(t):
         q = ease(ramp(t, t0, t1))
         if q > 0:
             p = arc_pts(c, a, b, q, .22 if k == 0 else .5)
-            d.line(p, fill=GOLD + (70,), width=10, joint='curve'); d.line(p, fill=GOLD + (255,), width=4, joint='curve')
+            for j in range(0, len(p) - 1, 2):
+                d.line((p[j], p[j + 1]), fill=GOLD + (255,), width=4)
+            hx, hy = p[-1]; d.ellipse((hx - 7, hy - 7, hx + 7, hy + 7), fill=HL + (255,))
     x, y = dot('sc', r(t, 34.3, 34.7)); pill(f, 'SANTA CLARA  ·  10 MAR  ·  SVB CLOSED', x + 26, y + 46, 22, op=r(t, 34.4, 34.9))
     x, y = dot('ldn', r(t, 36.5, 36.8)); pill(f, 'LONDON  ·  13 MAR  ·  SVB UK SOLD FOR £1', x - 300, y - 60, 22, op=r(t, 36.6, 37.1) * (1 - ramp(t, 38.0, 38.4)))
     pill(f, 'LONDON  ·  13 MAR', x - 330, y - 50, 22, op=ramp(t, 38.2, 38.6))
     x, y = dot('zur', r(t, 39.7, 40.0)); pill(f, 'ZURICH  ·  19 MAR  ·  UBS TAKES OVER CREDIT SUISSE', x + 26, y + 56, 22, op=r(t, 39.8, 40.3))
-    txt(f, 'THE PANIC CROSSED THE ATLANTIC', W / 2, 110, 54, 'InterDisplay-Black.otf', WHITE, r(t, 34.2, 34.8) * (1 - ramp(t, 37.2, 37.6)), glow=6)
+    yblock(f, 'THE PANIC CROSSED THE ATLANTIC', W / 2, 110, 52, r(t, 34.2, 34.8) * (1 - ramp(t, 37.2, 37.6)))
     source_tag(f, 'SOURCES: FDIC 10 MAR 2023 · HSBC 13 MAR 2023 · FINMA 19 MAR 2023   |   MAP: NATURAL EARTH (PUBLIC DOMAIN)', r(t, 34.3, 34.8))
     return f
 
@@ -342,17 +356,17 @@ def tracker(f, t, x=1290, y=640):
     if a <= 0: return
     ww, hh = 560, 330
     P = Image.new('RGBA', (ww, hh), (0, 0, 0, 0)); d = ImageDraw.Draw(P)
-    d.rectangle((0, 0, ww - 1, hh - 1), fill=(12, 17, 28, 235), outline=LINE + (255,), width=2)
-    d.rectangle((0, 0, ww - 1, 52), fill=(20, 28, 44, 255))
-    d.text((22, 27), 'DOLLAR TRACKER', font=mfont(MONO, 24), fill=GOLD, anchor='lm')
-    d.ellipse((ww - 40, 19, ww - 24, 35), fill=RED if int(t * 2) % 2 else (90, 30, 34))
+    d.rectangle((0, 0, ww - 1, hh - 1), fill=PANEL2 + (240,), outline=LINE + (255,), width=2)
+    d.rectangle((0, 0, ww - 1, 52), fill=GOLD + (255,))
+    d.text((22, 27), 'DOLLAR TRACKER', font=mfont(MONO, 24), fill=INK, anchor='lm')
+    d.ellipse((ww - 40, 19, ww - 24, 35), fill=RED if int(t * 2) % 2 else (120, 40, 30))
     v = 100 - 8.34 * ease(ramp(t, 43.3, 45.3))
     col = WHITE if v > 99.9 else RED
     d.text((22, 118), f'${v:.2f}', font=font('InterDisplay-Black.otf', 104), fill=col, anchor='lm')
     d.text((ww - 22, 100), 'YOUR $100', font=mfont(MONOR, 20), fill=GREY, anchor='rm')
     d.text((ww - 22, 130), 'BUYS NOW', font=mfont(MONOR, 20), fill=GREY, anchor='rm')
     bx0, bx1, by = 22, ww - 22, 205
-    d.rectangle((bx0, by, bx1, by + 20), fill=(26, 34, 52))
+    d.rectangle((bx0, by, bx1, by + 20), fill=(40, 37, 30))
     d.rectangle((bx0, by, bx0 + (bx1 - bx0) * v / 100, by + 20), fill=GOLD)
     if v < 99.9: d.rectangle((bx0 + (bx1 - bx0) * v / 100, by, bx1, by + 20), fill=RED)
     d.text((22, 262), 'PRICES  +9.1%  IN ONE YEAR', font=mfont(MONO, 24), fill=WHITE, anchor='lm')
@@ -452,10 +466,17 @@ def frame_at(t, st):
     f = cine(v.next(), .3)
     f = Image.fromarray((np.asarray(f) * (1 - .25 * ramp(t, 42.0, 42.6))).astype(np.uint8))
     if t < 41.8: f = Image.blend(Image.new('RGB', (W, H), (255, 250, 240)), f, ramp(t, 41.5, 41.8))
-    txt(f, 'NEW: THE DOLLAR TRACKER', 120, 130, 30, 'Inter-Bold.otf', GOLD, r(t, 41.9, 42.4) * (1 - ramp(t, 47.6, 48.0)), anchor='l', tracking=6)
+    yblock(f, 'NEW: THE DOLLAR TRACKER', 120, 130, 36, r(t, 41.9, 42.4) * (1 - ramp(t, 47.6, 48.0)), 'l')
     tracker(f, t)
     source_tag(f, 'SOURCE: US BUREAU OF LABOR STATISTICS, CPI 12-MONTH CHANGE TO JUNE 2022 (9.1%).  $100 ÷ 1.091 = $91.66', r(t, 43.0, 43.5))
-    f = Image.fromarray((np.asarray(f) * (1 - ramp(t, 49.3, END - .8))).astype(np.uint8))
+    f = Image.fromarray((np.asarray(f) * (1 - .95 * ramp(t, 48.3, 48.9))).astype(np.uint8))
+    e = eout(ramp(t, 48.6, 49.1)); out = 1 - ramp(t, 50.0, END - .8)
+    if e > 0:
+        d = ImageDraw.Draw(f, 'RGBA'); R = 150 * (.7 + .3 * e); cx, cy = W / 2, 470
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=GOLD + (int(255 * e * out),))
+        d.text((cx, cy + 6), 'LL', font=font('InterDisplay-Black.otf', int(150 * (.7 + .3 * e))), fill=INK + (int(255 * e * out),), anchor='mm')
+        yblock(f, 'THE LONG LENS', W / 2, 720, 64, eout(ramp(t, 48.9, 49.3)) * out)
+        mtxt(f, 'GLOBAL ECONOMICS, SEEN THROUGH A LONGER LENS.', W / 2, 810, 26, WHITE, eout(ramp(t, 49.2, 49.6)) * out, 'mm', MONOR)
     return grain(f, 7)
 
 if __name__ == '__main__':
