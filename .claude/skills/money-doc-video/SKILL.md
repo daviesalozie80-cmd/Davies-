@@ -35,8 +35,8 @@ Never generate images or video with AI. All animation is done in code over real 
 4. **Build each part as its own video** (`chN.py` renderer + voice track + score), send it, get feedback, fix.
 5. **Sound design** with `scripts/sound.py` + a cue sheet in `scripts/score.py` (see §4).
 6. **Join** all parts with `scripts/join.sh` (stereo, **about -14 LUFS** from Video 2), give YouTube chapter timestamps.
-7. **Description**: summary, chapters, full credits list from `CREDITS.txt` (all CC attributions with
-   licence links, public-domain sources, Pexels creators, news sources). The owner may want to research competitors first: wait for them.
+7. **Publishing package** (after the video is approved, always in this order): **description → tags →
+   thumbnail → YouTube Studio tags/settings**. See §7. The owner may want to research competitors first: wait for them.
 
 ## 2. Editorial rules (non-negotiable)
 
@@ -176,3 +176,50 @@ their patterns** for new chapters (helpers: `txt`, `put`, `grade`, `still`, `ken
 Network: archive.org is blocked in the cloud sandbox; use Wikimedia Commons / LOC instead.
 
 Large media stays out of git (GitHub limit 100 MB per file); send finished videos to the owner directly.
+
+## 7. Publishing package (LOCKED: approved on Video 1)
+
+Save each file in `videos/<NN-slug>/`. Video 1's files are the model to copy:
+`videos/01-us-economy-collapse/DESCRIPTION.txt` and `TAGS.txt`.
+
+### Description (`DESCRIPTION.txt`)
+1. `TITLE:` line, then `----- DESCRIPTION (paste everything below this line) -----`.
+2. **Two hook paragraphs:**
+   - the question;
+   - then 3–4 real, sourced facts from the video and the promise of the answer.
+3. `⏱ CHAPTERS`: `0:00` first, one line each with the chapter name and a short hook. Take the times from the
+   joined video.
+4. `📚 SOURCES`, starting with "Every number in this video comes from these, so you can check it yourself."
+   - **Group by topic/chapter**, one `•` line each: publisher, title or what it shows, date, and a URL where we
+     have one.
+   - List **only sources we actually collected or showed**. No unsourced items.
+5. `📷 IMAGE CREDITS (required by the photos' Creative Commons licences)`:
+   - CC photographers with their licences;
+   - the public-domain archives;
+   - "Stock footage: Pexels.";
+   - "Music and sound design: original, made for this channel."
+6. `⚠️ This video is for education, not financial advice. Facts are correct as of <Month Year>.`
+7. Three hashtags.
+8. **Do not add:**
+   - a "short answer" line;
+   - a "Next:" line;
+   - credits to competitor channels.
+9. Must be **≤ 5,000 characters** (count UTF-16).
+10. Owner's preference: the **full** version, not a shortened one.
+
+### Tags (`TAGS.txt`)
+- About 20 tags, **≤ 500 characters** by YouTube's count: each tag with a space adds 2 (quotes), plus commas.
+- Mix the main search phrase, its variations, the key events and names in the video, a timely year tag, and the
+  genre ("economics documentary").
+
+### Thumbnail
+- **Waiting for the owner's thumbnail style:** they will send examples. Record the locked rules here once
+  approved.
+- Until then: Long Lens brand, bold yellow (#F5B700) and black, few words, one strong real image.
+- No unsourced numbers. No fake or AI images.
+
+### YouTube Studio
+- Answer **No** to "altered or synthetic content" (real media, the owner's own voice, sound made in code).
+- Add the chapters (from the description).
+- Add an end screen on the right half (left half is our end card).
+- Keep licence screenshots in case of false Content ID claims.
