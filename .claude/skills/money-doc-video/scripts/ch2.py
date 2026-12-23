@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 2: The Rescue. Scenes are defined in ORIGINAL voiceover time (seconds in the full recording)."""
-import os
-import sys, math, subprocess
+import os, sys, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
@@ -10,9 +9,6 @@ from render import (W, H, FPS, BG, GOLD, HL, RED, WHITE, GREY, txt, put, grade, 
 from ch1 import credit, framed, coin, GREEN, CHAP
 
 def source_tag(f, text, op=1.0):
-    if op <= 0: return
-    w = font('Inter-Medium.otf', 22).getlength(text)
-    ImageDraw.Draw(f, 'RGBA').rounded_rectangle((44, 30, 76 + w, 70), 8, fill=(8, 10, 14, int(215 * op)))
     R.source_tag(f, text, op)
 
 C = os.environ.get('VIDWORK', '/tmp/vidwork/') + 'collected/'
@@ -53,15 +49,8 @@ def dc(f, name, box, hls, t, hlt, zoom=None, focus=None, drift=.025):
     fc = focus or (lambda t: (w / 2, h / 2))
     doc_card(f, name, box, hls, t, fc, lambda t: z0 * (1 + drift * t), hlt)
 
-def card_ch(o, t0, num, title):
-    t = o - t0
-    f = bg_glow().copy(); d = ImageDraw.Draw(f, 'RGBA')
-    a = r(t, .1, .6) * (1 - ramp(t, 2.7, 3.05))
-    txt(f, f'CHAPTER {num}', W / 2, 420, 40, 'Inter-Bold.otf', GOLD, a, tracking=12)
-    p = r(t, .4, 1.2)
-    d.line((W / 2 - 300 * p, 475, W / 2 + 300 * p, 475), fill=GOLD + (int(220 * a),), width=3)
-    txt(f, title, W / 2, 570, 150, 'InterDisplay-Black.otf', WHITE, r(t, .6, 1.2) * a, glow=8, tracking=10)
-    return f
+def card_ch(o, t0, num, title, lines=None, cols=None, dur=3.05):
+    return R.route_card(o - t0, num, lines or [title], cols, dur)
 
 # ================= SCENES =================
 @scene(274.7, 277.75)

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 4: The Quiet Thief. Scenes are defined in ORIGINAL voiceover time."""
-import os
-import sys, math, subprocess
+import os, sys, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
@@ -118,9 +117,11 @@ def shrink(o, st):
     ci = coin_img(st, 300)
     s = 1 - .35 * ease(ramp(o, 487.6, 488.4))
     cs = ci.resize((int(ci.width * s), int(ci.height * s)), Image.LANCZOS)
-    put(f, cs, W / 2, 440, r(o, 485.75, 486.1))
-    txt(f, 'OUR DOLLAR SURVIVED IT.', W / 2, 760, 66, DBLACK, GREEN, r(o, 486.0, 486.4))
-    txt(f, 'IT JUST GOT SMALLER.', W / 2, 870, 66, DBLACK, RED, r(o, 487.6, 487.9), glow=6)
+    put(f, cs, 700, 440, r(o, 485.75, 486.1))
+    txt(f, 'OUR DOLLAR SURVIVED IT.', 700, 760, 66, DBLACK, GREEN, r(o, 486.0, 486.4))
+    txt(f, 'IT JUST GOT SMALLER.', 700, 870, 66, DBLACK, RED, r(o, 487.6, 487.9), glow=6)
+    R.dollar_tracker(f, 1300, 250, r(o, 485.9, 486.4), 100 - 8.34 * ease(ramp(o, 486.5, 488.0)), 'PRICES  +9.1%  IN ONE YEAR', 'JUNE 2021 \u2192 JUNE 2022', o)
+    source_tag(f, 'SOURCE: US BLS, CPI 12-MONTH CHANGE TO JUNE 2022 (9.1%).  $100 \u00f7 1.091 = $91.66', r(o, 486.0, 486.4))
     return f
 
 @scene(488.5, 493.35)

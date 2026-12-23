@@ -9,9 +9,14 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
 W, H, FPS = 1920, 1080, 30
 A = os.environ.get('VIDWORK', '/tmp/vidwork/') + 'collected/'
 FD = '/usr/share/fonts/opentype/inter/'
-BG = (11, 13, 18)
-GOLD = (232, 176, 75)
-HL = (255, 213, 74)
+BG = (13, 12, 10)          # The Long Lens: near-black
+GOLD = (245, 183, 0)       # The Long Lens brand yellow
+HL = (255, 206, 46)
+INK = (10, 10, 10)
+PANEL = (24, 22, 18)
+LINE = (78, 70, 52)
+MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf'
+MONOR = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf'
 RED = (229, 72, 77)
 WHITE = (242, 242, 242)
 GREY = (140, 146, 158)
@@ -90,12 +95,13 @@ def bg_glow():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H * 0.45) / H) ** 2)
     base = np.array(BG, np.float32)
-    lift = np.clip(1 - r * 1.6, 0, 1)[..., None] * np.array([14, 16, 24], np.float32)
-    arr = np.clip(base + lift, 0, 255).astype(np.uint8)
-    # faint grid
-    arr[::60, :, :] = np.clip(arr[::60, :, :].astype(int) + 6, 0, 255)
-    arr[:, ::60, :] = np.clip(arr[:, ::60, :].astype(int) + 6, 0, 255)
-    return Image.fromarray(arr)
+    lift = np.clip(1 - r * 1.5, 0, 1)[..., None] * np.array([16, 14, 9], np.float32)
+    arr = base + lift
+    # Long Lens canvas: fine + coarse warm grid, vignette
+    arr[::60, :, :] += 6; arr[:, ::60, :] += 6
+    arr[::300, :, :] += 8; arr[:, ::300, :] += 8
+    arr = arr * vignette(.45)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
 def grade(img, dark=0.0, sat=1.0, vig=0.55, bw=False, grain=0, warm=0.0):
     a = np.asarray(img).astype(np.float32)
@@ -104,6 +110,9 @@ def grade(img, dark=0.0, sat=1.0, vig=0.55, bw=False, grain=0, warm=0.0):
         s = 0.0 if bw else sat
         a = g + (a - g) * s
     if warm: a = a * np.array([1 + warm, 1 + warm * 0.4, 1 - warm], np.float32)
+    if not bw:   # Long Lens look: warm highlights, neutral-warm shadows
+        l = (a[..., :1] * 0.3 + a[..., 1:2] * 0.59 + a[..., 2:3] * 0.11) / 255
+        a = a + 255 * (l * np.array([.045, .025, -.04], np.float32) + (1 - l) * np.array([.0, -.004, -.018], np.float32))
     a = a * (1 - dark) * vignette(vig)
     if grain:
         a = a + np.random.normal(0, grain, (H, W, 1)).astype(np.float32)
@@ -174,21 +183,105 @@ def doc_card(frame, name, box, hls, t, focus, zoom, hl_times, enter=0.0, tilt=Tr
     put(frame, sh, ox - 60, oy - 60, e, 'tl')
     m = Image.new('L', (cw, ch), int(255 * e))
     frame.paste(sc, (int(ox), int(oy)), m)
+    bx0, by0 = max(ox, 30), max(oy, 30); bx1, by1 = min(ox + cw, W - 30), min(oy + ch, H - 30)
+    if bx1 - bx0 > 200 and by1 - by0 > 100: brackets(frame, (bx0, by0, bx1 - bx0, by1 - by0), e)
+
+@functools.lru_cache(None)
+def mfont(p, s): return ImageFont.truetype(p, s)
 
 def source_tag(frame, text, op=1.0):
-    txt(frame, text, 60, 50, 22, 'Inter-Medium.otf', GREY, op, anchor='l')
+    if op <= 0: return
+    fo = mfont(MONOR, 19); w = fo.getlength(text)
+    d = ImageDraw.Draw(frame, 'RGBA')
+    d.rectangle((44, 32, 84 + w, 68), fill=(10, 10, 9, int(225 * op)), outline=LINE + (int(255 * op),))
+    d.rectangle((44, 32, 49, 68), fill=GOLD + (int(255 * op),))
+    d.text((64, 50), text, font=fo, fill=(196, 190, 176, int(255 * op)), anchor='lm')
+
+def brackets(frame, box, op=1.0, col=None, L=28, g=12):
+    if op <= 0: return
+    x, y, w, h = box; d = ImageDraw.Draw(frame, 'RGBA'); a = (col or GOLD) + (int(255 * op),)
+    for (px, py, dx, dy) in ((x - g, y - g, 1, 1), (x + w + g, y - g, -1, 1), (x - g, y + h + g, 1, -1), (x + w + g, y + h + g, -1, -1)):
+        d.line((px, py, px + dx * L, py), fill=a, width=3); d.line((px, py, px, py + dy * L), fill=a, width=3)
+
+def yblock(frame, s, x, y, size=40, op=1.0, anchor='c', fname='InterDisplay-Black.otf'):
+    """black text on a solid brand-yellow block (logo style)"""
+    if op <= 0: return
+    fo = font(fname, size); tw = fo.getlength(s); h = size * 1.45
+    x0 = x - tw / 2 - size * .45 if anchor == 'c' else x
+    d = ImageDraw.Draw(frame, 'RGBA')
+    d.rectangle((x0, y - h / 2, x0 + tw + size * .9, y + h / 2), fill=GOLD + (int(255 * op),))
+    d.text((x0 + size * .45, y + size * .04), s, font=fo, fill=INK + (int(255 * op),), anchor='lm')
+
+def dollar_tracker(frame, x, y, a, v, l1, l2, t=0.0):
+    """Long Lens signature device: what your $100 buys"""
+    if a <= 0: return
+    ww, hh = 560, 330
+    P = Image.new('RGBA', (ww, hh), (0, 0, 0, 0)); d = ImageDraw.Draw(P)
+    d.rectangle((0, 0, ww - 1, hh - 1), fill=(19, 18, 15, 240), outline=LINE + (255,), width=2)
+    d.rectangle((0, 0, ww - 1, 52), fill=GOLD + (255,))
+    d.text((22, 27), 'DOLLAR TRACKER', font=mfont(MONO, 24), fill=INK, anchor='lm')
+    d.ellipse((ww - 40, 19, ww - 24, 35), fill=RED if int(t * 2) % 2 else (120, 40, 30))
+    col = WHITE if v > 99.9 else RED
+    d.text((22, 118), f'${v:.2f}', font=font('InterDisplay-Black.otf', 104), fill=col, anchor='lm')
+    d.text((ww - 22, 100), 'YOUR $100', font=mfont(MONOR, 20), fill=GREY, anchor='rm')
+    d.text((ww - 22, 130), 'BUYS NOW', font=mfont(MONOR, 20), fill=GREY, anchor='rm')
+    bx0, bx1, by = 22, ww - 22, 205
+    d.rectangle((bx0, by, bx1, by + 20), fill=(40, 37, 30))
+    d.rectangle((bx0, by, bx0 + (bx1 - bx0) * v / 100, by + 20), fill=GOLD)
+    if v < 99.9: d.rectangle((bx0 + (bx1 - bx0) * v / 100, by, bx1, by + 20), fill=RED)
+    d.text((22, 262), l1, font=mfont(MONO, 24), fill=WHITE, anchor='lm')
+    d.text((22, 298), l2, font=mfont(MONOR, 20), fill=GREY, anchor='lm')
+    if a < 1: P.putalpha(P.getchannel('A').point(lambda q: int(q * a)))
+    yy = y + (1 - a) * 60
+    frame.paste(P, (int(x), int(yy)), P)
+    brackets(frame, (x, yy, ww, hh), a)
+
+ROUTE = ['THE RUN', 'THE RESCUE', 'THE CONTAGION', 'THE QUIET THIEF', 'THE FLOOD', 'THE LAST TIME']
+def route_card(t, num, lines, cols=None, dur=3.0):
+    """Long Lens chapter card: yellow CHAPTER block, big title, and the 6-stop route with this stop lit"""
+    f = bg_glow().copy(); d = ImageDraw.Draw(f, 'RGBA')
+    a = eout(ramp(t, .05, .45)) * (1 - ramp(t, dur - .35, dur))
+    yblock(f, f'CHAPTER {num}', W / 2, 240, 40, a * eout(ramp(t, .1, .4)))
+    for k, ln in enumerate(lines):
+        sz = 150 if len(lines) == 1 else 112
+        y = 430 if len(lines) == 1 else 390 + k * 125
+        col = (cols[k] if cols else WHITE)
+        txt(frame=f, text=ln, x=W / 2, y=y + (1 - eout(ramp(t, .3 + .15 * k, .8 + .15 * k))) * 30, size=sz,
+            fname='InterDisplay-Black.otf', color=col, op=a * eout(ramp(t, .3 + .15 * k, .8 + .15 * k)), glow=6, tracking=6)
+    x0, x1, ry = 260, 1660, 790
+    step = (x1 - x0) / 5
+    cur_x = x0 + step * (num - 1)
+    p = ease(ramp(t, .4, 1.4))
+    d.line((x0 - 60, ry, x1 + 60, ry), fill=LINE + (int(255 * a),), width=4)
+    d.line((x0 - 60, ry, x0 - 60 + (cur_x - x0 + 60) * p, ry), fill=GOLD + (int(255 * a),), width=5)
+    for i, nm in enumerate(ROUTE):
+        x = x0 + step * i
+        done, cur = i < num - 1, i == num - 1
+        reach = p * (cur_x - x0 + 60) >= (x - x0 + 60) - 1
+        R_ = 30
+        if cur and reach:
+            ph = (t * 1.1) % 1
+            pr = R_ + 10 + 26 * ph
+            d.ellipse((x - pr, ry - pr, x + pr, ry + pr), outline=HL + (int(170 * a * (1 - ph)),), width=3)
+        fill = GOLD if (cur and reach) else (GOLD if done else PANEL)
+        d.ellipse((x - R_, ry - R_, x + R_, ry + R_), fill=fill + (int(255 * a),), outline=GOLD + (int(255 * a * (1 if (done or cur) else .45)),), width=4)
+        d.text((x, ry + 1), str(i + 1), font=mfont(MONO, 28), fill=(INK if (done or (cur and reach)) else GOLD) + (int(255 * a * (1 if cur or done else .55)),), anchor='mm')
+        d.text((x, ry + 66), nm, font=mfont(MONO, 24), fill=(WHITE if cur else (150, 144, 130)) + (int(255 * a * (1 if cur else .7)),), anchor='mm')
+    return f
 
 def label(frame, text, x, y, op=1.0, size=34, color=GOLD):
-    txt(frame, text, x, y, size, 'Inter-Bold.otf', color, op, anchor='l', tracking=4)
+    if op <= 0: return
+    ImageDraw.Draw(frame, 'RGBA').text((x, y), text, font=mfont(MONO, int(size * .9)), fill=color + (int(255 * op),), anchor='lm')
 
 def lower_third(frame, title, sub, t, t0):
     e = eout(ramp(t, t0, t0 + 0.5))
     if e <= 0: return
     x = 90 - (1 - e) * 60
-    d = ImageDraw.Draw(frame, 'RGBA')
-    d.rectangle((x - 20, 700, x - 14, 785), fill=GOLD + (int(255 * e),))
-    txt(frame, title, x, 725, 52, 'InterDisplay-Bold.otf', WHITE, e, anchor='l')
-    if sub: txt(frame, sub, x, 772, 28, 'Inter-Medium.otf', GOLD, e, anchor='l', tracking=3)
+    yblock(frame, title, x - 20, 725, 46, e, 'l')
+    if sub:
+        d = ImageDraw.Draw(frame, 'RGBA'); fo = mfont(MONO, 24); w = fo.getlength(sub)
+        d.rectangle((x - 20, 760, x + 18 + w, 800), fill=(10, 10, 9, int(225 * e)))
+        d.text((x - 2, 780), sub, font=fo, fill=WHITE + (int(255 * e),), anchor='lm')
 
 # ---------- scenes ----------
 SC = []  # (start, end, fn, setup)

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Ending. Scenes are defined in ORIGINAL voiceover time."""
-import os
-import sys, math, subprocess
+import os, sys, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
@@ -224,9 +223,11 @@ def nextvid(o, st):
     # end screen: left side only, right side left empty for YouTube end-screen elements
     f = bg_glow().copy()
     a = r(o, VEND + .3, VEND + .9)
-    coin(f, st, 420, 420, a, size=240)
-    txt(f, 'WHERE\u2019S YOUR DOLLAR?', 420, 640, 40, BOLD, GOLD, a, tracking=5)
-    txt(f, 'Thanks for watching.', 420, 710, 36, MED, WHITE, r(o, VEND + .8, VEND + 1.3))
+    d = ImageDraw.Draw(f, 'RGBA'); Rr = 150 * (.7 + .3 * a); cx, cy = 420, 400
+    d.ellipse((cx - Rr, cy - Rr, cx + Rr, cy + Rr), fill=GOLD + (int(255 * a),))
+    d.text((cx, cy + 6), 'LL', font=font('InterDisplay-Black.otf', int(150 * (.7 + .3 * a))), fill=R.INK + (int(255 * a),), anchor='mm')
+    R.yblock(f, 'THE LONG LENS', 420, 640, 56, r(o, VEND + .5, VEND + 1.0))
+    txt(f, 'Thanks for watching.', 420, 730, 36, MED, WHITE, r(o, VEND + .8, VEND + 1.3))
     e = 1 - ramp(o, VEND + TAIL - 1.0, VEND + TAIL - 0.1)
     if e < 1: f = Image.blend(Image.new('RGB', (W, H)), f, e)
     return f

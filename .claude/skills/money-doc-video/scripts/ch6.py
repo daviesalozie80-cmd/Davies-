@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 6: The Last Time America Broke. Scenes are defined in ORIGINAL voiceover time."""
-import os
-import sys, math, subprocess, json, wave
+import os, sys, math, subprocess, json, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
@@ -82,15 +81,7 @@ def shield(d, x, y, s, col, a, dashed=False, width=8):
 # ================= SCENES =================
 @scene(663.95, 666.95)
 def card(o, st):
-    t = o - 663.95
-    f = bg_glow().copy(); d = ImageDraw.Draw(f, 'RGBA')
-    a = r(t, .1, .6) * (1 - ramp(t, 2.7, 3.05))
-    txt(f, 'CHAPTER 6', W / 2, 360, 40, BOLD, GOLD, a, tracking=12)
-    p = r(t, .4, 1.2)
-    d.line((W / 2 - 300 * p, 415, W / 2 + 300 * p, 415), fill=GOLD + (int(220 * a),), width=3)
-    txt(f, 'THE LAST TIME', W / 2, 520, 120, DBLACK, WHITE, r(t, .6, 1.2) * a, glow=8, tracking=8)
-    txt(f, 'AMERICA BROKE', W / 2, 660, 120, DBLACK, RED, r(t, .9, 1.5) * a, glow=8, tracking=8)
-    return f
+    return R.route_card(o - 663.95, 6, ['THE LAST TIME', 'AMERICA BROKE'], [WHITE, RED], 3.05)
 
 NYSE = '06-01_crowd-outside-nyse-29oct1929_public-domain.jpg'
 @scene(666.95, 671.1)
@@ -291,10 +282,7 @@ def radio(o, st):
     return f
 
 # FDR's real voice: animated waveform + word captions, in real time
-try:
-    FW = json.load(open(os.environ.get('VIDWORK', '/tmp/vidwork/') + 'asr/fdrclip.json'))
-except OSError:
-    FW = []   # only needed to render Chapter 6 of the first video
+FW = json.load(open(os.environ.get('VIDWORK', '/tmp/vidwork/') + 'asr/fdrclip.json'))
 def _env():
     with wave.open(C + '06-08_FDR-voice-epidemic-of-bank-failures.wav') as w:
         x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, w.getnchannels())[:, 0]
@@ -302,10 +290,7 @@ def _env():
     hop = sr // 60
     e = np.array([np.sqrt((x[i:i + hop] ** 2).mean()) for i in range(0, len(x) - hop, hop)])
     return e / e.max()
-try:
-    FENV = _env()
-except Exception:
-    FENV = np.zeros(1)
+FENV = _env()
 @scene(FQ, 748.3)
 def voice(o, st):
     t = CUR['T'] - FQ_T0; tc = CUR['T'] - FDR_AT

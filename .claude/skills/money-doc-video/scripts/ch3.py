@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 3: The Contagion. Scenes are defined in ORIGINAL voiceover time."""
-import os
-import sys, math, subprocess
+import os, sys, math, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
@@ -62,7 +61,7 @@ def mapbg(f, a):
     d = ImageDraw.Draw(f, 'RGBA')
     for x in range(120, 1820, 40):
         for y in range(200, 900, 40):
-            d.ellipse((x - 1.5, y - 1.5, x + 1.5, y + 1.5), fill=(90, 96, 110, int(90 * a)))
+            d.ellipse((x - 1.5, y - 1.5, x + 1.5, y + 1.5), fill=(110, 100, 78, int(95 * a)))
     return d
 
 def place(f, d, k, a, col=WHITE, sub=None, pulse=0.0):

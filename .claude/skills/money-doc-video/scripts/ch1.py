@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Chapter 1: The Run. Scenes are defined in ORIGINAL voiceover time (seconds in the full recording)."""
-import os
-import sys, math, subprocess
+import os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
 from render import (W, H, FPS, A, BG, GOLD, HL, RED, WHITE, GREY, txt, put, grade, Video, still, kenburns,
@@ -42,7 +41,7 @@ def vid(st, key, name, start, secs):
     return st[key].next()
 
 def credit(f, s):
-    txt(f, s, 1860, 50, 20, 'Inter-Medium.otf', GREY, .8, anchor='r')
+    ImageDraw.Draw(f, 'RGBA').text((1870, 50), s.upper(), font=R.mfont(R.MONOR, 18), fill=(200, 194, 180, 210), anchor='rm')
 
 def bubble(f, text, x, y, op, mine=False):
     if op <= 0: return
@@ -70,14 +69,7 @@ def framed(f, name, cx, cy, h, op, caption=None, sub=None, bw=False):
 # ================= SCENES =================
 @scene(94.8, 97.9)
 def card(o, st):
-    t = o - 94.8
-    f = bg_glow().copy(); d = ImageDraw.Draw(f, 'RGBA')
-    a = r(t, .1, .6) * (1 - ramp(t, 2.7, 3.1))
-    txt(f, 'CHAPTER 1', W / 2, 420, 40, 'Inter-Bold.otf', GOLD, a, tracking=12)
-    p = r(t, .4, 1.2)
-    d.line((W / 2 - 300 * p, 475, W / 2 + 300 * p, 475), fill=GOLD + (int(220 * a),), width=3)
-    txt(f, 'THE RUN', W / 2, 570, 150, 'InterDisplay-Black.otf', WHITE, r(t, .6, 1.2) * a, glow=8, tracking=10)
-    return f
+    return R.route_card(o - 94.8, 1, ['THE RUN'], None, 3.1)
 
 @scene(97.9, 100.9)
 def atm(o, st):

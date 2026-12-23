@@ -7,7 +7,9 @@ description: The channel's locked-in house style for making faceless economics /
 
 The owner runs a **faceless YouTube channel about economics and geopolitics**. This style was approved on the first
 video ("What Actually Happens to Your Money If the US Economy Collapses", Dec 2026) and is now the channel's
-style. **Do not change the look, the sound or the rules below unless the owner asks.** Reuse the toolkit in
+style. **From Video 2 on, the look is the "Long Lens" style** (approved Dec 2026, §3). Video 1 was published
+in the original gold-on-navy style; its renderers are kept in `scripts/v1_original_style/`.
+**Do not change the look, the sound or the rules below unless the owner asks.** Reuse the toolkit in
 `scripts/`; don't rebuild it from scratch.
 
 The owner's top priority is **no AI slop**: real images, real footage, real documents, real sources.
@@ -32,7 +34,7 @@ Never generate images or video with AI. All animation is done in code over real 
    - If the owner can't film something, prefer **real free stock (Pexels)** over AI prompts.
 4. **Build each part as its own video** (`chN.py` renderer + voice track + score), send it, get feedback, fix.
 5. **Sound design** with `scripts/sound.py` + a cue sheet in `scripts/score.py` (see §4).
-6. **Join** all parts with `scripts/join.sh` (stereo, ~-15 LUFS), give YouTube chapter timestamps.
+6. **Join** all parts with `scripts/join.sh` (stereo, **about -14 LUFS** from Video 2), give YouTube chapter timestamps.
 7. **Description**: summary, chapters, full credits list from `CREDITS.txt` (all CC attributions with
    licence links, public-domain sources, Pexels creators, news sources). The owner may want to research competitors first: wait for them.
 
@@ -51,34 +53,72 @@ Never generate images or video with AI. All animation is done in code over real 
 - Public-domain material can get false Content ID claims: keep licence screenshots so the owner can dispute.
 - Tell the owner they can answer **No** to YouTube's "altered/synthetic content" question (real media, own voice, procedural audio).
 
-## 3. Visual style
+## 3. Visual style: "Long Lens" (LOCKED from Video 2)
 
-- **Format:** 1920×1080, 30 fps, H.264. Frames are drawn with PIL/numpy and piped to ffmpeg (rawvideo rgb24 → libx264 crf 18 for parts).
-- **Palette** (`render.py`): dark navy background with soft glow `bg_glow()`; `GOLD (232,176,75)` for
-  labels and accents, `HL (255,213,74)` for highlights and key phrases, `RED (229,72,77)` for danger/loss,
-  `GREEN (80,200,120)` for safe/insured/survived, `WHITE (242,242,242)`, `GREY (140,146,158)` for secondary text.
-- **Fonts:** Inter (`/usr/share/fonts/opentype/inter/`): `InterDisplay-Black` for big statements,
-  `Inter-Black` / `Inter-Bold` with letter-spacing for small caps labels, `Inter-Medium` for captions.
-  The glyphs ₵ € £ ¥ ↑ → ✓ all render.
-- **No burned-in subtitles** (the owner asked for them removed). Render the opening with `--nocap`; viewers use YouTube CC.
-- **Text:** big, bold, uppercase key phrases that appear **on the word** the narrator says them (eased fade+rise
-  via `r(o,a,b)`), glow on the main line; colour carries meaning (red = bad, green = safe, gold = key).
-- **Structure of every chapter:** 3-s **chapter card** (`card_ch`: "CHAPTER N" in gold tracking, gold line,
-  huge white title; a two-line red/white card for dramatic titles) → scenes → **series tracker** at the end
-  ("WHERE'S YOUR DOLLAR?" + coin + chapter list with status colours and a one-line verdict). For a new
-  video, keep the tracker idea but adapt its question to the new topic.
-- **Photos:** Ken Burns (`kenburns`) with `grade()` (darken, desaturate, vignette); historical photos in
-  black and white; small/portrait photos as a **framed print** (`photo_card` over `blurbg`); `lower_third()`
-  for place/person + gold sub-line with date and source.
-- **Documents/articles:** `dc()` / `doc_card()` cards with **highlighter that sweeps across** the exact
-  sentence as it is spoken; `dark_dc()` for dark-theme sites; zoom/focus on the relevant part; `source_tag()` top-left.
-- **Data:** animated counters, rings, bars, simple line charts drawn from real data, icon grids
-  (`bank_icon`), stylised dotted world map with arcs (`mapbg`, `place`, `arc`), account panel (`acct`),
-  coin (`coin`), shields, stamps ("EVERY BANK CLOSED"), strikethroughs.
-- **Footage:** `Video(...)` reader; mute original audio; crop pillarboxed 4:3 newsreels to fill (`Clip` in ch6.py).
-- **Real voices from history** (e.g. FDR): replace the narrator's reading of the quote with the real clip;
-  show a gold animated waveform with word-by-word captions and "HIS REAL VOICE" + date.
-- Ending: 12-s end screen, left side only (coin + "Thanks for watching."), right side empty for YouTube end-screen elements.
+The channel is **The Long Lens** ("Global economics, seen through a longer lens."). The logo is a yellow circle
+with black "LL". The banner is a dark world map with dotted yellow routes and glowing yellow dots. Every video
+must look like this brand.
+This style came from studying 4 competitor videos; see `videos/STYLE-UPGRADE-PLAN.md`.
+
+- **Format:** 1920×1080, 30 fps, H.264, light film grain (added by `ll_render.py`).
+- **Palette** (`render.py`):
+  - near-black canvas `BG (13,12,10)` with a warm two-level grid and vignette (`bg_glow()`);
+  - **brand yellow `GOLD (245,183,0)`** for accents, lines and brackets, `HL (255,206,46)` for highlights;
+  - `INK (10,10,10)` for black-on-yellow text;
+  - panels `PANEL (24,22,18)`, outlines `LINE (78,70,52)`;
+  - `RED` = danger or loss, `GREEN` = safe, `WHITE`/`GREY` for text.
+  - Never a navy/blue background (that is The Marrow's look).
+  - Never a full yellow background; yellow is the accent.
+- **Fonts:**
+  - `InterDisplay-Black` for big statements;
+  - **JetBrains Mono** (`MONO`/`MONOR`, `mfont()`) for labels, source tags, captions and data panels;
+  - Inter for body text.
+- **No burned-in subtitles.** Viewers use YouTube CC.
+- **Brand devices (use them in every video):**
+  - `yblock()`: black text on a solid yellow block (logo style), for names, places and headline cards.
+  - `lower_third()`: a yellow-block name with a mono sub-line underneath.
+  - `route_card(t, n, lines)`: the chapter card. It shows a yellow "CHAPTER N" block, a huge title, and the
+    route of all chapters (done = filled yellow, current = pulsing). Set `ROUTE` to the new video's chapter
+    names (short).
+  - `dollar_tracker(...)`: the channel's signature panel showing what "your $100" buys or is worth. It needs
+    a source tag and the sum shown, e.g. `$100 ÷ 1.091 = $91.66`. Use it at least once per video, where the
+    money changes.
+  - `brackets()`: yellow corner brackets around documents, photos and panels (`doc_card` draws them
+    automatically).
+  - `source_tag()`: a mono tag on a dark pill with a yellow bar, top-left.
+  - `credit()`: mono, upper-case, top-right.
+  - **Camera glides** (`ll_render.py`): between two canvas scenes the camera slides across the grid with a
+    yellow line bridging the gap. Cuts to or from footage stay hard cuts.
+  - Ending: the yellow **LL** logo, a "THE LONG LENS" block and "Thanks for watching.", left side only.
+- **Bigger devices** (built in `scripts/longlens_devices.py`, which is the 51-s approved sample; copy from it):
+  - one continuous canvas with keyframed camera (`CAM`, `cam()`, `w2s()`, `place_img`);
+  - a self-drawing yellow thread linking items (`THREAD`, `thread()`);
+  - a split-flap board (`flipboard`);
+  - a magnifying glass on a document line (`magnifier`);
+  - a framed photo with a date + place caption;
+  - a stat stamp with its source document underneath;
+  - a day-by-day timeline ruler with the real documents pinned on their dates and a day counter;
+  - a Natural Earth map with dotted yellow arcs that zoom in (`world_img`, `map_scene`; data from `setup.sh`);
+  - the cinematic cold open (`cine()` grade, 1-s cuts with flash frames).
+
+  **For Video 2, build chapters as continuous canvases** with these devices, not as separate screens.
+  Cut to real footage or photos about every 20–30 s so it never feels cold.
+- **Text:** key phrases appear **on the word** the narrator says them (`r(o,a,b)`). Colour carries meaning.
+- **Photos and footage:**
+  - Ken Burns + `grade()` (now with a warm Long Lens tone); historical photos in black and white;
+  - photos framed in yellow with a caption of the real date and place;
+  - `Video(...)` reader, original audio muted.
+- **Documents:** `doc_card()` / `dc()` with the highlighter sweeping across the exact sentence as it is spoken.
+- **Data:** counters, bars, line charts with callouts, icon grids, maps with arcs. Always from real, cited data.
+- **Real voices from history:** as before (ch6 waveform scene).
+
+### Render pipeline
+- Render each part with `python3 ll_render.py <part> out.mp4`. It wraps the part's `frame_at`, adds the
+  glides and the grain, and keeps the exact length.
+- Run at most 2 parts at once: 3 in parallel ran out of memory.
+- Join with concat plus the stereo mix.
+- Files over 400 MB can't be sent in chat: split with
+  `ffmpeg -f segment -segment_times ... -c copy` (no quality loss).
 
 ## 4. Timing and voice
 
@@ -117,7 +157,7 @@ Events: `whoosh` on every scene change (alternating pan), `impact` / `braam` on 
 
 Mix (`mix2.sh`): music bed EQ'd out of the voice range (high-pass 55 Hz, dip 180–1500 Hz) and reverb;
 score at volume 0.42, sidechain-ducked by the voice (threshold 0.05, ratio 3); limiter 0.89; **stereo**;
-each part and the full video at **about -15 LUFS**.
+each part and the full video at **about -14 LUFS** (Video 1 was -15; the best competitors sit at -14).
 
 ## 6. Setup in a new session
 
@@ -125,7 +165,7 @@ each part and the full video at **about -15 LUFS**.
 export VIDWORK=/path/to/work/   # holds collected/, asr/, op/ … (default /tmp/vidwork/)
 bash .claude/skills/money-doc-video/scripts/setup.sh
 ```
-Copy `scripts/*.py` into `$VIDWORK/op/` and work there. `render.py` (core helpers + the first video's
+Copy `scripts/*.py` into `$VIDWORK/op/` and work there. `render.py` (core helpers incl. the Long Lens brand devices + the first video's
 Opening), `ch1.py`…`ch6.py`, `end.py` are the first video's renderers: **reuse their helpers and copy
 their patterns** for new chapters (helpers: `txt`, `put`, `grade`, `still`, `kenburns`, `Video`,
 `doc_card`, `lower_third`, `bg_glow`, `ramp`, `ease`, `eout`, `font`, `bank_icon` in render.py;
