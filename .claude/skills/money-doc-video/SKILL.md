@@ -233,6 +233,15 @@ Every thumbnail follows the same recipe, so the channel page looks like one seri
   - fake-looking AI images (garbled text on banknotes, warped hands);
   - mirrored or backwards metaphors (on a scale, the heavier side sits lower).
 - Readable at phone size: check it at 320×180 before delivering.
+- **Build it in code** with `scripts/thumbnail.py "LINE 1" "LINE 2" out.png`:
+  - Anton font for the text, Oswald for tags;
+  - Natural Earth map and outlines (Great Lakes cut out for the USA);
+  - neon glow in 3 layers;
+  - the photo fades into the background on the left.
+  - Change the country, photo and crop for each video. Video 1's is
+    `videos/01-us-economy-collapse/THUMBNAIL-if-america-collapses.png` (1933 LOC photo, no known restrictions).
+- Deliver 2 text options (e.g. "IF AMERICA / COLLAPSES?" and "WHERE DOES / YOUR MONEY GO?") so the owner can use
+  YouTube's Test & Compare.
 
 ### YouTube Studio
 - Answer **No** to "altered or synthetic content" (real media, the owner's own voice, sound made in code).
