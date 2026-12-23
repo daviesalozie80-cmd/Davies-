@@ -212,11 +212,27 @@ Save each file in `videos/<NN-slug>/`. Video 1's files are the model to copy:
 - Mix the main search phrase, its variations, the key events and names in the video, a timely year tag, and the
   genre ("economics documentary").
 
-### Thumbnail
-- **Waiting for the owner's thumbnail style:** they will send examples. Record the locked rules here once
-  approved.
-- Until then: Long Lens brand, bold yellow (#F5B700) and black, few words, one strong real image.
-- No unsourced numbers. No fake or AI images.
+### Thumbnail (LOCKED: the owner's style, Dec 2026)
+Every thumbnail follows the same recipe, so the channel page looks like one series:
+- **Background:** dark warm charcoal (about #1C1A16) with a faint world map, like the banner.
+- **Hero shape:** the country or region the video is about, as a **glowing neon outline in brand yellow**
+  (#F5B700) with a slightly lighter fill. Add a small black-on-yellow name tag when it helps ("CHINA", "HAITI").
+  - Other colours only when they mean something: blue for "blue wave", green vs white for a comparison.
+  - A red slash means "not / broken".
+- **One person or object:** the central figure as a **black-and-white cut-out** on the opposite side,
+  big, from the chest up. Or one strong object (a scale, a pyramid, a crop) outlined in yellow glow.
+  - Use a licensed photo: official government portraits (public domain) or CC.
+- **Text:** 2–4 words in **two lines** of tall condensed bold type, bottom-left (or bottom-right when the figure
+  is on the left).
+  - Line 1 is white. Line 2 is **black on a solid yellow block**.
+  - Write it as a question or a punchy claim ("WHO'S BUYING EVERYTHING?", "HE DIDN'T SEE IT COMING").
+- **Small yellow binoculars logo** top-left on every thumbnail.
+- **Never:**
+  - an unsourced number;
+  - a claim the video doesn't answer;
+  - fake-looking AI images (garbled text on banknotes, warped hands);
+  - mirrored or backwards metaphors (on a scale, the heavier side sits lower).
+- Readable at phone size: check it at 320×180 before delivering.
 
 ### YouTube Studio
 - Answer **No** to "altered or synthetic content" (real media, the owner's own voice, sound made in code).
