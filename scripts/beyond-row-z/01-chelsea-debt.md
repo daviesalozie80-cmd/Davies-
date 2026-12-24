@@ -10,7 +10,7 @@ Lines starting with `>` are visuals, not narration.
 
 ## Cold open
 
-If one point six billion pounds isn't paid back, there's a list of things the lenders can come for. And the shares in Chelsea Football Club are on it. [1] [2]
+If one point six billion pounds isn't paid back, there's a list of things the lenders can come for. And the shares that control Chelsea Football Club are on it. [1] [2]
 
 But Chelsea didn't borrow that money. The companies above it did. And at last year's rate, since you pressed play, it's already cost more than seventy pounds in interest. [3]
 
@@ -56,15 +56,15 @@ Now put that next to what comes in. Tickets, television, shirts, sponsors, every
 
 ## Chapter 3: What's on the list
 
-Now, you might be thinking, fine, that's the owners' problem. And that's a fair point. The loans aren't in the club's name. When the Glazers bought Manchester United, debt from that deal was put on the club itself. This is not the same thing. [7]
+Now, you might be thinking, fine, that's the owners' problem. And that's a fair point. The loans aren't in the club's name. And on the official register, no lender has a live claim against the club itself. [20] When the Glazers bought Manchester United, debt from that deal was put on the club itself. This is not the same thing. [7]
 
 So why should a Chelsea fan care?
 
 Because of one sentence. It's on page forty four of the accounts. And it says what the lenders get as security. [1]
 
-Shares in the club holdings. Bank accounts. And a claim over all of its assets.
+Shares in the club holdings. Bank accounts. And a claim over everything those companies own.
 
-In plain English? Miss the payments, and the lenders have a claim on the shares in Chelsea.
+In plain English? Miss the payments, and the lenders have a claim on the shares that control Chelsea.
 
 I want to be careful here. That doesn't mean a bank is about to pick the team. Lenders usually don't want a football club. They want their money. And the directors say they're confident the bills will be paid.
 
@@ -114,21 +114,21 @@ You might think, so what? One lender swaps for another. But Apollo isn't only a 
 
 So picture it. A Champions League night at Stamford Bridge. Chelsea against Atlético. And if this deal happens, the company that owns the away team is owed one point six billion pounds by the people who own the home team.
 
-Who would you want to win that one, if it was your money?
+It would be a strange night, wouldn't it?
 
-Nobody is saying anybody would cheat. But Bloomberg says Apollo has already been in touch with UEFA about exactly that situation. [2]
+To be clear, there's no suggestion that anybody has done anything wrong. But Bloomberg says Apollo has already been in touch with UEFA about exactly that situation. [2]
 
 And it won't be this season anyway. Because Chelsea aren't in the Champions League. [2] And while they wait to get back in, look at the corner of your screen.
 
 Oh, and the man who was the face of all this? In September, Todd Boehly agreed to sell. He and his partner Mark Walter are set to get a reported nine hundred and fifty million pounds. [5] He's leaving. The loans are staying.
 
-So, a change at the top. A new lender at the door. And a list with Chelsea's name on it. Now let's find the one thing that isn't there.
+So, a change at the top. A new lender at the door. And a list that leads to Chelsea. Now let's find the one thing that isn't there.
 
 > Calendar tears to 23 December. Real headline, highlighter. Two drawn shirts, blue against red and white stripes, and one hand holding a string to each. Corner counter grows large for two seconds. An empty chairman's seat.
 
 ## Chapter 6: The one thing they can't take
 
-So the shares are on the list. The bank accounts are on the list. What isn't?
+So the shares are on the list. And whoever controls those shares, controls the club. So what couldn't they take?
 
 Go back to the early nineties. Chelsea nearly lost Stamford Bridge. Property developers had bought the ground. What saved it was a crash in the property market, which wiped the developers out. [14]
 
@@ -205,6 +205,8 @@ I opened and read every source marked ✅. The accounts are scanned documents th
 | 18 | No lender claims registered against the fans' company | Companies House, "0 charges registered": https://find-and-update.company-information.service.gov.uk/company/02800546/charges | ✅ on 24 Dec 2026 |
 | 18b | Claim over all of 22 Holdco's property | Companies House charge 1407 5518 0001: https://find-and-update.company-information.service.gov.uk/company/14075518/charges | ✅ |
 | 19 | Maximum 400 votes per member | Chelsea Pitch Owners plc articles adopted 23 January 2026, article 7.1: https://find-and-update.company-information.service.gov.uk/company/02800546/filing-history | ✅ |
+| 20 | No outstanding lender claims against the club's own companies (old ones all marked satisfied) | Companies House: https://find-and-update.company-information.service.gov.uk/company/01965149/charges and https://find-and-update.company-information.service.gov.uk/company/02536231/charges | ✅ on 24 Dec 2026 |
+| 21 | Exact shares pledged by BlueCo 22: shares in Blueco 22 Midco Limited, not in the football club directly | Charge document 1394 9552 0001, schedule: https://find-and-update.company-information.service.gov.uk/company/13949552/charges | ✅ |
 
 Note: Wikipedia says the limit is 100 votes. That is out of date. The current rulebook gives 4 votes per Class A share, up to 400.
 
@@ -230,3 +232,11 @@ Note: Wikipedia says the limit is 100 votes. That is out of date. The current ru
 7. Bank towers in London and New York, money counting machine (Pexels)
 8. A single empty stadium seat (Pexels, or film it)
 9. The accounts pages and news pages above: I can prepare the accounts pages myself
+
+## Safety rules for this video
+
+1. Keep these exact words when recording: "close to", "reported", "if this deal happens", "to be clear, there's no suggestion that anybody has done anything wrong". Do not improvise stronger claims.
+2. Never say in the video, title, thumbnail or comments: bankrupt, illegal, fraud, cheating, "the bank owns Chelsea".
+3. No TV match clips and no agency photos. Note where every photo and clip came from.
+4. Paste the source list in the description, with: "Based on public documents as of the recording date. Opinions are my own. Not affiliated with Chelsea FC. Spot a mistake? Tell me and I will correct it."
+5. If somebody points out a real mistake, correct it quickly in the description and a pinned comment.
