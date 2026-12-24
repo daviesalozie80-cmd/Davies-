@@ -1,3 +1,4 @@
 # Photo credits (goes in the YouTube description)
 
 1. Todd Boehly at SXSW London, 3 June 2026. Photo: DavidPMaynard, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Todd_Boehly_at_2026_SXSW_London_01.jpg
+2. Roman Abramovich at Stamford Bridge, 17 August 2008. Photo: John Dobson, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/), cropped. https://commons.wikimedia.org/wiki/File:Roman_Abramovich_Chelsea.jpg
