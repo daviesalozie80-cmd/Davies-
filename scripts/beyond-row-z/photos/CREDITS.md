@@ -3,3 +3,4 @@
 1. Todd Boehly at SXSW London, 3 June 2026. Photo: DavidPMaynard, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Todd_Boehly_at_2026_SXSW_London_01.jpg
 2. Roman Abramovich at Stamford Bridge, 17 August 2008. Photo: John Dobson, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/), cropped. https://commons.wikimedia.org/wiki/File:Roman_Abramovich_Chelsea.jpg
 3. Mark Walter, March 2025. Photo: 首相官邸 (Prime Minister's Office of Japan), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Mark_Walter_in_2025.jpg
+4. Stamford Bridge from a balloon, 7 November 1909. Photo: Norman Lockyer (as credited on Wikimedia Commons), marked public domain in the United States; status elsewhere not confirmed on the page. https://commons.wikimedia.org/wiki/File:Bird_Eye_Pictures_of_Chelsea%27s_Stamford_Bridge_stadium_1909.jpg
