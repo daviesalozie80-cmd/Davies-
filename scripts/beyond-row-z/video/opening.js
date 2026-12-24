@@ -2,9 +2,12 @@
 // Uses the brand drawing kit in brand/beyond-row-z/video-style/scene.js. Times are word times of the owner's voice.
 const I={};let CLIP={};
 const RATE=136404000/525600/60; // last year's interest, pounds per second
-const need=t=>{const n=[];if(t<3.8)n.push(['money',1+Math.min(119,Math.floor(t*30))]);if(t>24.2&&t<26.7)n.push(['fans',1+Math.min(FANS-1,Math.floor((t-24.2)*30))]);return n};
+const needOpening=t=>{const n=[];if(t<3.8)n.push(['money',1+Math.min(119,Math.floor(t*30))]);if(t>24.2&&t<26.7)n.push(['fans',1+Math.min(FANS-1,Math.floor((t-24.2)*30))]);return n};
 const cover=(im,x,y,w,h,z=1,px=0,py=0)=>{const s=Math.max(w/im.width,h/im.height)*z,iw=im.width*s,ih=im.height*s;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(im,x+(w-iw)/2+px*(iw-w)/2,y+(h-ih)/2+py*(ih-h)/2,iw,ih);g.restore()};
 const shadow=(b,o,a=.42)=>{g.shadowColor=`rgba(50,15,0,${a})`;g.shadowBlur=b;g.shadowOffsetY=o};
+// headline that never runs off the screen
+const fit=(s,f,z,w)=>{g.font=`${z}px ${f}`;const m=g.measureText(s).width;return m>w?z*w/m:z};
+const hd=(s,y,z,c,t,t0,o={})=>rise(s,o.x||960,y,fit(s,o.f||BEV,z,o.w||1700),o.f||BEV,c,t,t0,o.al||'center');
 const paper=()=>g.drawImage(paperCv,0,0);
 function money(t){cover(CLIP.money,0,0,W,H,1.04+.05*t/3.5);g.fillStyle='rgba(60,4,12,.45)';g.fillRect(0,0,W,H);
   g.save();shadow(30,8,.7);rise('£1.6 BILLION',960,620,232,BEV,'#fff',t,1.05,'center');g.restore()}
@@ -29,9 +32,9 @@ function rich(t){paper();const gr=p(t,23.95,24.2);card(I.abram,390,-.035,t,22.85
 function fans(t){cover(CLIP.fans,0,0,W,H,(1.05+.05*p(t,24.4,26.5))*1.45,.1,-1);const v=g.createLinearGradient(0,0,0,700);v.addColorStop(0,'rgba(60,4,12,.72)');v.addColorStop(1,'rgba(60,4,12,.05)');g.fillStyle=v;g.fillRect(0,0,W,H);g.save();shadow(26,8,.7);rise('THE FANS DO.',960,430,200,BEV,'#fff',t,24.62,'center');g.restore()}
 function open(t){g.drawImage(redCv,0,0);const a=p(t,26.15,26.65),dy=(1-out(a))*-900,z=io(p(t,28.1,28.85));
   g.save();g.translate(960,540);g.scale(1+z*1.3,1+z*1.3);g.translate(-960-z*465,-540+z*10);ticket(960,540+dy,-.045-(1-out(a))*.35,1.16+.03*p(t,26.65,28.2),0,['CHELSEA','£1.6 BILLION','THE DEBT']);g.restore()}
-function chapter(t){paper();g.globalAlpha=p(t,30.0,30.25);T('CHAPTER 1',960,360,50,ARC,R,'center',10);g.globalAlpha=1;rise('A SALE',960,560,170,BEV,K,t,30.3,'center');rise('NOBODY PLANNED',960,740,145,BEV,R,t,30.55,'center')}
+function chapter(t,a,n,l1,l2){paper();g.globalAlpha=p(t,a+.25,a+.5);T(n,960,360,50,ARC,R,'center',10);g.globalAlpha=1;hd(l1,560,165,K,t,a+.5);hd(l2,740,145,R,t,a+.7)}
 const wipe=(t,a,d,f,dir)=>{const e=io(p(t,a,a+d));if(e<=0)return;g.save();g.translate(dir=='x'?(1-e)*W:0,dir=='y'?(1-e)*H:dir=='-y'?-(1-e)*H:0);f();g.restore()};
-draw=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';
+const drawOpening=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';
   if(t<3.8)money(t);
   if(t>=3.4&&t<7.1)wipe(t,3.4,.35,()=>list(t),'y');
   if(t>=6.9&&t<11.8)sign(t);
@@ -41,5 +44,4 @@ draw=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';
   if(t>=22.62&&t<24.5)wipe(t,22.62,.3,()=>rich(t),'x');
   if(t>=24.5&&t<26.5)fans(t);
   if(t>=25.95&&t<30.2)wipe(t,25.95,.3,()=>open(t),'-y');
-  if(t>=29.75)wipe(t,29.75,.4,()=>chapter(t),'y');
-  const f=p(t,32,32.4);if(f>0){g.fillStyle=`rgba(20,0,4,${f})`;g.fillRect(0,0,W,H)}};
+  if(t>=29.75)wipe(t,29.75,.4,()=>chapter(t,29.75,'CHAPTER 1','A SALE','NOBODY PLANNED'),'y');};
