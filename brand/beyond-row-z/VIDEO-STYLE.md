@@ -88,3 +88,8 @@ final**, and needs Premier League clearance. Reported borrowers are BlueCo 22 Lt
 
 `video-style/scene.js` draws every frame of the sample, `render.js` exports it (fonts are
 in `fonts/`), `score.py` makes the sound with the Long Lens `sound.py`.
+
+## Sound
+
+Voice only. The owner rejected two sound designs (Long Lens style, and a football band with crowd). Do not add music or
+effects unless the owner asks or sends a sound.
