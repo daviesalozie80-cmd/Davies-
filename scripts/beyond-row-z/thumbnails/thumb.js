@@ -1,14 +1,20 @@
 // three thumbnails, drawn at 1920x1080. draw(1), draw(2), draw(3)
-const line=(s,x,y,z,c,o=26,al='left')=>{g.font=`${z}px ${BEV}`;g.save();g.textAlign=al;g.lineJoin='round';g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=26;g.shadowOffsetY=12;g.strokeStyle='#1d0708';g.lineWidth=o;g.strokeText(s,x,y);g.shadowColor='transparent';g.fillStyle=c;g.fillText(s,x,y);g.restore()};
-const rays=(x,y,a,b)=>{g.fillStyle=a;g.fillRect(0,0,W,H);g.fillStyle=b;for(let i=0;i<24;i+=2){g.beginPath();g.moveTo(x,y);g.arc(x,y,2400,i*Math.PI/12,(i+1)*Math.PI/12);g.fill()}};
-const vig=(a=.55)=>{const v=g.createRadialGradient(960,500,500,960,540,1250);v.addColorStop(0,'rgba(20,0,4,0)');v.addColorStop(1,`rgba(20,0,4,${a})`);g.fillStyle=v;g.fillRect(0,0,W,H)};
-function tag(x,y,r,s){at(x,y,r,s,()=>{g.save();shadow(30,14);g.fillStyle=C;g.beginPath();g.roundRect(-430,-125,860,250,16);g.fill();g.restore();g.strokeStyle=R;g.lineWidth=7;g.strokeRect(-405,-100,810,200);T('£1.6 BILLION',0,42,112,ARC,R,'center')})}
+const line=(s,x,y,z,c,o=30,al='left')=>{g.font=`${z}px ${BEV}`;g.save();g.textAlign=al;g.lineJoin='round';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=30;g.shadowOffsetY=12;g.strokeStyle='#0b0d1c';g.lineWidth=o;g.strokeText(s,x,y);g.shadowColor='transparent';g.fillStyle=c;g.fillText(s,x,y);g.restore()};
+const Y='#FFD21F',BLT='#1447C0';
+const grad=(y0,y1,c0,c1)=>{const v=g.createLinearGradient(0,y0,0,y1);v.addColorStop(0,c0);v.addColorStop(1,c1);g.fillStyle=v;g.fillRect(0,0,W,H)};
+// person with a light edge so the head stands out
+const who=(im,x,y,h,col='#fff')=>{const w=h*im.width/im.height;g.save();g.shadowColor=col;g.shadowBlur=46;g.drawImage(im,x,y,w,h);g.shadowBlur=22;g.drawImage(im,x,y,w,h);g.restore();g.drawImage(im,x,y,w,h)};
+const signBg=(x,y,w)=>{g.fillStyle='#0E3FA8';g.fillRect(0,0,W,H);const im=I.signbig;g.save();g.filter='hue-rotate(-14deg) saturate(1.35) brightness(1.18) contrast(1.08)';g.drawImage(im,x,y,w,w*im.height/im.width);g.restore()};
 draw=n=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';
- if(n==1){rays(1540,480,'#A3212F','#B52C3B');vig(.6);const im=I.bcut,h=1190,w=h*im.width/im.height;g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=60;g.shadowOffsetX=-16;g.drawImage(im,985,-10,w,h);g.restore();
-  line("HE'S LEAVING.",60,265,134,'#fff');line("THE DEBT",60,515,196,'#FFC93C');line("ISN'T.",60,735,196,'#FFC93C');tag(450,920,-.03,.86)}
- if(n==2){const v=g.createRadialGradient(960,640,80,960,640,1150);v.addColorStop(0,'#B52C3B');v.addColorStop(1,'#4A0A14');g.fillStyle=v;g.fillRect(0,0,W,H);g.filter='hue-rotate(222deg) saturate(1.5)';at(960,745,0,2.3,()=>ground(0,0));g.filter='none';g.save();g.beginPath();g.moveTo(715,628);g.lineTo(1205,628);g.lineTo(1268,862);g.lineTo(652,862);g.closePath();g.clip();at(960,745,0,2.3,()=>ground(0,0));g.restore();g.save();g.globalCompositeOperation='lighter';const q=g.createRadialGradient(960,690,20,960,690,430);q.addColorStop(0,'rgba(120,255,150,.55)');q.addColorStop(1,'rgba(120,255,150,0)');g.fillStyle=q;g.fillRect(400,300,1120,760);g.restore();
-  line("THEY CAN'T",960,185,185,'#fff',28,'center');line("TAKE THIS",960,370,185,'#FFC93C',28,'center');
-  g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=20;g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=30;g.lineCap='round';g.beginPath();g.moveTo(1690,480);g.quadraticCurveTo(1600,700,1290,705);g.stroke();g.beginPath();g.moveTo(1180,708);g.lineTo(1310,640);g.lineTo(1310,772);g.closePath();g.fill();g.restore()}
- if(n==3){cover(I.sign,0,0,W,H,1.0,1,0);const v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(10,25,70,.55)');v.addColorStop(.6,'rgba(10,25,70,0)');g.fillStyle=v;g.fillRect(0,0,W,H);line('£1.6 BILLION',960,250,225,'#fff',30,'center');stamp("NOT CHELSEA'S DEBT",960,450,132,-.045,R,9,0)}
+ if(n==1){signBg(-350,-395,2600);grad(400,638,'rgba(9,22,74,0)','rgba(9,18,60,.97)');who(I.bcut,930,20,1370);
+  line("HE'S LEAVING",50,760,142,'#fff');line("£1.6BN ISN'T",50,975,176,Y,34)}
+ if(n==2){const im=I.aer,z=2.55,dx=-330,dy=-215;g.save();g.filter='contrast(1.15) brightness(.75)';g.drawImage(im,dx,dy,im.width*z,im.height*z);g.restore();
+  const cx=965,cy=630,el=(a,b)=>{g.beginPath();g.ellipse(cx,cy,a,b,.13,0,7)};g.save();g.globalCompositeOperation='overlay';g.fillStyle='#19E05A';el(415,152);g.fill();g.restore();g.save();g.globalAlpha=.5;g.fillStyle='#12B84A';el(415,152);g.fill();g.restore();
+  g.save();g.shadowColor=Y;g.shadowBlur=60;g.strokeStyle=Y;g.lineWidth=20;el(470,192);g.stroke();g.stroke();g.restore();
+  grad(0,560,'rgba(9,18,60,.95)','rgba(9,18,60,0)');line("THEY CAN'T",960,175,180,'#fff',34,'center');line('TAKE THIS',960,375,196,Y,34,'center');
+  g.save();g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=24;g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=34;g.lineCap='round';g.beginPath();g.moveTo(1780,360);g.quadraticCurveTo(1740,610,1400,640);g.stroke();g.beginPath();g.moveTo(1270,650);g.lineTo(1412,560);g.lineTo(1424,718);g.closePath();g.fill();g.restore();
+  at(400,965,-.03,1,()=>{g.save();shadow(30,14);g.fillStyle=BLT;g.fillRect(-330,-75,660,150);g.restore();T('STAMFORD BRIDGE',0,21,58,ARC,'#fff','center')})}
+ if(n==3){signBg(0,-330,2500);grad(430,664,'rgba(9,22,74,0)','rgba(9,18,60,.97)');who(I.bcut,-190,170,1050);who(I.wcut,1180,150,1020);
+  line('NEW FACE',960,820,150,'#fff',32,'center');line('SAME DEBT',960,1005,176,Y,34,'center')}
 };
 const need=()=>[];
