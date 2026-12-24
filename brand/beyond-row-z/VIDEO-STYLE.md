@@ -93,3 +93,7 @@ in `fonts/`), `score.py` makes the sound with the Long Lens `sound.py`.
 
 Voice only. The owner rejected two sound designs (Long Lens style, and a football band with crowd). Do not add music or
 effects unless the owner asks or sends a sound.
+
+## Thumbnails
+
+Always in the channel style: ticket red background, white Bevan headline, and the second line in red on a cream old ticket. One or two big real faces or one real photo, about four or five words. Club colours only as a small accent (for example the letters on a club sign), never as the main colour.
