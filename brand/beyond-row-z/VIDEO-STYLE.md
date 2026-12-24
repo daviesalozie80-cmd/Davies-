@@ -96,4 +96,4 @@ effects unless the owner asks or sends a sound.
 
 ## Thumbnails
 
-Always in the channel style: ticket red background, white Bevan headline, and the second line in red on a cream old ticket. One or two big real faces or one real photo, about four or five words. Club colours only as a small accent (for example the letters on a club sign), never as the main colour.
+Chosen by the owner on 24 December 2026: plain ticket red background, one black and white engraved portrait (scripts/beyond-row-z/thumbnails/engrave.py), and one huge word in white Bevan with a gold question mark. Nothing else on it. The word asks the question and the title gives the story. Never use a club's colour as the background.
