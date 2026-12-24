@@ -42,7 +42,7 @@ story, two men, split screen with years (7:53); the first quote returns at the e
 2. **Follow the money.** Notes travel along a dotted line and the camera travels with them, place to place.
 3. **Rising headline.** Letters come up one after another from behind a line. Dark words set up, red word pays off.
 4. **The ink stamp.** Lands on a verdict: WHO OWES IT?, NOT HERE, SOLD. Three to five per video, not more.
-5. **The stub in the corner.** A small ticket stub stays on screen with the video's question. Its answer changes.
+5. **The stub in the corner.** Not in use: the owner found the screen too busy. One main thing on screen at a time.
 6. **Ticket labels.** A colour block wipes in, then the name, date or price. Beside photos and cut-outs.
 7. **Everyday objects for hard ideas.** Iceberg, scales, taps, pothole. One per hard idea. Draw our own versions.
 8. **Taped photo.** A real photo dropped on the paper with tape, real date and place, and credit.
