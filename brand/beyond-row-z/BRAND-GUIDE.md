@@ -76,3 +76,8 @@ Take your ticket. Let's go beyond Row Z.
 - [ ] Upload the profile picture, banner and watermark
 - [ ] Paste the description and add your name
 - [ ] Finish three videos before publishing the first
+
+## Channel keywords (copy and paste)
+YouTube Studio > Settings > Channel > Basic info > Keywords
+
+Beyond Row Z, football stories, football documentary, football explained, football history, soccer stories, soccer documentary, football finance, football club owners, football transfers explained, football business, what happened to footballers, forgotten footballers, lost football clubs, football managers, Premier League stories, Premier League explained, Champions League history, African football, football mysteries, why football clubs collapse
