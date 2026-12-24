@@ -1,6 +1,6 @@
 # Beyond Row Z: video style
 
-**Status: draft, waiting for the owner's approval of `video-style/style-sample.mp4`.**
+**Status: in use since video 1. Sample: `video-style/style-sample.mp4`.**
 
 Base: the Long Lens method (`money-doc-video` skill): the owner's script and voice, word-timed animation in code,
 real sourced material, no AI images or video, no burned-in subtitles, about -14 LUFS.
