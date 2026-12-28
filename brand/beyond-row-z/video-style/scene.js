@@ -38,7 +38,7 @@ function ticket(x,y,rot,sc,d,lines){for(const b of[1,0])at(x,y,rot,sc,()=>{g.tra
   const w=TW/2,sx=w-SX;g.save();part(b,cl(d/8));g.clip();
   if(b){const cx=(-w+sx)/2+12;g.strokeStyle=R;g.lineWidth=6;g.strokeRect(-w+52,-TH/2+30,TW-SX-86,TH-60);g.lineWidth=2;g.strokeRect(-w+64,-TH/2+42,TW-SX-110,TH-84);
     T('BEYOND ROW Z',cx,-158,34,ARC,R,'center',9);T(lines[0],cx,-42,112,BEV,K,'center',2);g.fillStyle=R;g.fillRect(cx-320,-8,640,5);T(lines[1],cx,112,118,ARC,R,'center');T(lines[2],cx,184,34,ARC,K,'center',5)}
-  else{g.strokeStyle=R;g.lineWidth=5;g.setLineDash([13,13]);g.beginPath();g.moveTo(sx+16,-TH/2);g.lineTo(sx+16,TH/2);g.stroke();g.setLineDash([]);const cx=sx+SX/2+4;T('ADMIT ONE',cx,-158,32,ARC,K,'center',3);T('Z',cx,58,240,BEV,R,'center');T('ROW',cx,112,34,ARC,K,'center',8);T('No. 001',cx,184,32,ARC,K,'center',2)}
+  else{g.strokeStyle=R;g.lineWidth=5;g.setLineDash([13,13]);g.beginPath();g.moveTo(sx+16,-TH/2);g.lineTo(sx+16,TH/2);g.stroke();g.setLineDash([]);const cx=sx+SX/2+4;T('ADMIT ONE',cx,-158,32,ARC,K,'center',3);T('Z',cx,58,240,BEV,R,'center');T('ROW',cx,112,34,ARC,K,'center',8);T(window.TNO||'No. 001',cx,184,32,ARC,K,'center',2)}
   g.restore()})}
 function redSeats(t){[[930,110,RD],[1010,150,RD2]].forEach(([y,s,c],k)=>{for(let x=-90+k*50-(t*6)%0.001;x<W+s;x+=s*1.2)seat(x,y+s*.3,s,c)})}
 // the stub that stays on screen: the channel's tracker
