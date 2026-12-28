@@ -6,3 +6,5 @@
    Put the same line, with the licence link and www.arne-mueseler.com, in the YouTube description too. A Wikimedia link alone is not enough. Show the photo without drawing on it or recolouring it. Do not use it in the thumbnail.
 2. Inside Old Trafford, 15 December 2012 (stands filling up before a match). Photo: Stacey MacNaught, www.staceymacnaught.co.uk, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped and drawn on. https://commons.wikimedia.org/wiki/File:Old_Trafford_(interior),_Manchester_United.jpg
    The photographer asks for a credit to www.staceymacnaught.co.uk. Changes are allowed, so this is the photo to use for the rows and the red line. It is from 2012: do not present it as a picture of this season.
+3. Outside Old Trafford, 6 December 2023. Photo: Joris van Rooden, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Old_Trafford_december_2023.jpg
+   For the "bottom at Christmas" part: grey sky, empty road. It is from 2023: do not present it as this season. Keep the car's number plate (bottom left) out of the crop.
