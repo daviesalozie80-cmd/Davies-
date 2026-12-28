@@ -1,6 +1,6 @@
 # Video 2: Why Man United Can't Sell Their Way Out
 
-**Status:** first draft, 28 December 2026. Numbers like [1] match the source list and are not read aloud. Lines starting with `>` are visuals.
+**Status:** second draft, 28 December 2026. Numbers like [1] match the source list and are not read aloud. Lines starting with `>` are visuals.
 **Thumbnail:** "TRAPPED?"  **Series:** The Price of Admission
 
 **The one picture for the whole video:** a stand with numbered rows. One row is one million pounds. The lenders have painted a red line at row 125. United start at row 216. Every loss moves them down.
@@ -83,7 +83,13 @@ Not near the line. Not just under it. On the pitch.
 
 That's his estimate, not a fact. United could cut costs, and nobody has been relegated yet. But it shows you how far the drop is.
 
-> Three hits on the stand: TV, SHIRT, TICKETS. Each one knocks United down rows with a real page highlight for the adidas sentence. The fall passes the red line and keeps going to the grass. Label: ONE ANALYST'S ESTIMATE.
+And here's a bill that doesn't care which division you're in. When a club buys a player, it usually doesn't pay all the money at once. It pays in pieces, over years.
+
+At the end of June, Manchester United still owed three hundred and seventy five million pounds for players they'd already bought. [16] More than half of it was due within a year.
+
+So picture it. You're in the second division, playing on a cold Tuesday night. And you're still paying for the team that took you down.
+
+> Three hits on the stand: TV, SHIRT, TICKETS. Each one knocks United down rows with a real page highlight for the adidas sentence. The fall passes the red line and keeps going to the grass. Label: ONE ANALYST'S ESTIMATE. Then a long till receipt unrolls down the stand steps: STILL TO PAY £375M. Rain, one floodlight, small label TUESDAY NIGHT.
 
 ## The question (middle of the video)
 
@@ -194,6 +200,7 @@ Keep your ticket. I'll see you beyond Row Z.
 | 13 | Interest paid £38.845m in the year = £106,425 a day | 20-F p106, our sum | ✅ |
 | 14 | Glazer family trusts and entities: 67.91% of votes | 20-F p25 | ✅ |
 | 15 | 1974/75: champions of the Second Division, average 47,781, highest in England | https://en.wikipedia.org/wiki/1974%E2%80%9375_Manchester_United_F.C._season | ✅ |
+| 16 | £375.0m owed in transfer fees and related costs, £156.7m of it due after more than a year (so £218.4m within a year) | 20-F p138 | ✅ |
 
 ## Safety rules
 - Never say United have broken the promise, are bankrupt, will be relegated, or that a bank will take Old Trafford.
@@ -202,6 +209,7 @@ Keep your ticket. I'll see you beyond Row Z.
 - No real club badge, no match footage.
 - Check the league position and the news again before the final render, and before posting.
 - "More than a hundred thousand pounds a day" is interest paid on all the club's debt, not only the 2005 loans.
+- The £375m transfer bill is separate from the £689m of loans, and separate from the earnings (rows) sum. Do not add them on screen.
 
 ## What changed after video 1
 - No sources line in the voice; the story starts straight after a two-sentence ticket line.
