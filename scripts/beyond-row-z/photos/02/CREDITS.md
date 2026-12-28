@@ -10,3 +10,5 @@
    For the "bottom at Christmas" part: grey sky, empty road. It is from 2023: do not present it as this season. Keep the car's number plate (bottom left) out of the crop.
 4. "Love United Hate Glazer" sticker on a lamp post, Withy Grove, Manchester, 9 May 2010. Photo: Sunfox, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/), cropped. https://commons.wikimedia.org/wiki/File:Love_United_Hate_Glazer.jpg
    For the 2005 takeover part. Crop to the post and sticker so the passers-by are out of the picture. It shows what some fans felt: label it "Manchester, 2010", never as the channel's own opinion. Not for the thumbnail.
+5. Old Trafford, March 1992. Photo: Øyvind Vik, released into the public domain by the photographer ("for any purpose, without any conditions"); credit is a courtesy. https://commons.wikimedia.org/wiki/File:Old_Trafford_march_1992.JPG
+   Small file: show it as an old print on cream paper, not full screen. Label it "1992". For "Before that day, United hadn't been in debt since 1931". Not for the 1974 lines.
