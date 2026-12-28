@@ -14,3 +14,5 @@
    Small file: show it as an old print on cream paper, not full screen. Label it "1992". For "Before that day, United hadn't been in debt since 1931". Not for the 1974 lines.
 6. Bruno Fernandes, Croatia v Portugal, Toronto, 2 July 2026. Photo: Bryan Berlin / WikiPortraits, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_Croatia_v_Portugal_2_July_2026-128.jpg
    For the SELL or KEEP question. He is shown as an example only: never say or suggest that he is leaving or for sale. The page has a personality rights warning: fine for telling the news story, not for advertising a product. Crop out the adverts and other players where possible.
+7. Alejandro Garnacho, Manchester United v Brighton, Old Trafford, 7 August 2022. Photo: Ardfern, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Alejandro_Garnacho_7_August_2022_(cropped).jpg
+   Small file: show as a player card, not full screen. Crop to head and shoulders above the club badge. For "Last year, United sold Garnacho to Chelsea".
