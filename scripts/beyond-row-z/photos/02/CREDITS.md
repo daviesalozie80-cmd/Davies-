@@ -8,3 +8,5 @@
    The photographer asks for a credit to www.staceymacnaught.co.uk. Changes are allowed, so this is the photo to use for the rows and the red line. It is from 2012: do not present it as a picture of this season.
 3. Outside Old Trafford, 6 December 2023. Photo: Joris van Rooden, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:Old_Trafford_december_2023.jpg
    For the "bottom at Christmas" part: grey sky, empty road. It is from 2023: do not present it as this season. Keep the car's number plate (bottom left) out of the crop.
+4. "Love United Hate Glazer" sticker on a lamp post, Withy Grove, Manchester, 9 May 2010. Photo: Sunfox, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/), cropped. https://commons.wikimedia.org/wiki/File:Love_United_Hate_Glazer.jpg
+   For the 2005 takeover part. Crop to the post and sticker so the passers-by are out of the picture. It shows what some fans felt: label it "Manchester, 2010", never as the channel's own opinion. Not for the thumbnail.
