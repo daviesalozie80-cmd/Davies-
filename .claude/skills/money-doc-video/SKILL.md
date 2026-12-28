@@ -248,3 +248,28 @@ Every thumbnail follows the same recipe, so the channel page looks like one seri
 - Add the chapters (from the description).
 - Add an end screen on the right half (left half is our end card).
 - Keep licence screenshots in case of false Content ID claims.
+
+## 8. Lessons from published videos (apply to every new video)
+
+**Video 1** (first 4.5 days: 44 views, CTR 6.47%, average view duration 3:27 = 22%; about 15 viewers in the
+retention graph, so read it as a trend, not a verdict):
+- **The first 20 s lose the most viewers** (93% → 53% by 0:19, 40% by 0:56). The opening spent its first minute
+  on world stats (gold reserves, French borrowing) before the title's promise.
+  - **Rule:** within the first 15 s, say the viewer's own stake and what the video will show them, in the
+    title's words ("your money").
+  - Put the world stats after the hook, not before.
+  - Still use the cold-open visuals, but the narration must hit the promise first.
+- **Real events hold and lift viewers.** Retention rose at the FDIC rescue (5:27) and at the crisis spreading
+  to Britain and Switzerland (6:42).
+  - **Rule:** build each chapter around a real dated event with documents and photos, not abstract explanation.
+- **Viewers left around chapter changes** (3:35; 10:07, just after "The Flood", which was the least about the
+  viewer's own money).
+  - **Rule:** end each chapter with an open question that the next chapter answers.
+  - Tie every chapter back to "your money".
+  - Keep chapter cards short (about 3 s).
+- **Viewers who passed 10:07 stayed to the end**, so the ending works.
+- **No comments yet.**
+  - **Rule:** give the owner a pinned-comment question with every publishing package (e.g. "Where do you think
+    is the safest place to keep savings right now?").
+  - Ask one question in the narration near the end.
+- **CTR 6.47% is good:** the series thumbnail style works, so keep it.
