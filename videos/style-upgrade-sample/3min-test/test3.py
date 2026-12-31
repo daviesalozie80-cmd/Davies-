@@ -129,6 +129,15 @@ def tape(canvas, s, x, y, tt, rot=0, size=30, anchor='l'):
     xx = x - (L.width / 2 if anchor == 'c' else 0)
     canvas.alpha_composite(L, (int(xx), int(y - L.height / 2)))
 
+@functools.lru_cache(24)
+def hires(name, crop=None, tone='sepia'):
+    im = Image.open(A + name)
+    im = im.convert('L').convert('RGB') if im.mode in ('L', 'I;16', 'I') else im.convert('RGB')
+    if crop: im = im.crop(crop)
+    if max(im.size) > 2600: im.thumbnail((2600, 2600), Image.LANCZOS)
+    if tone == 'sepia': im = sepia(im)
+    elif tone == 'warm': im = ImageEnhance.Color(im).enhance(.88)
+    return im
 @functools.lru_cache(64)
 def load(name, crop=None, tone='sepia', w=600, kind='photo', seed=1):
     im = Image.open(A + name)
@@ -144,11 +153,15 @@ def load(name, crop=None, tone='sepia', w=600, kind='photo', seed=1):
 EL = []
 class Card:
     def __init__(self, wx, wy, o0, rot, img=None, w=600, kind='photo', tone='sepia', crop=None, label=None, clip=None, seed=1,
-                 hl=None, lsize=28):
+                 hl=None, lsize=28, focus=None, fit=False, fc=(.5, .5), ftext=()):
         self.wx, self.wy, self.rot, self.label, self.clip, self.hl, self.lsize = wx, wy, rot, label, clip, hl, lsize
+        self.focus, self.fit, self.fc, self.ftext, self.kind, self.seed = focus, fit, fc, ftext, kind, seed
+        self.sxy = None; self._tm = None; self._bg = None
         self.t0 = N(o0); self.dark = wx > ERA0 + 600
         self.args = (img, crop, tone, w, kind, seed)
-        if clip: self.w, self.h = w, int(w * clip['ar']); self.mask = rounded_mask(self.w, self.h, 16); self.reader = None
+        if clip:
+            self.w, self.h = w, int(w * clip['ar']); self.mask = rounded_mask(self.w, self.h, 16); self.reader = None
+            self.hw, self.hh = (int(1080 / clip['ar']) // 2 * 2, 1080) if fit else (1920, int(1920 * clip['ar']) // 2 * 2)
         else:
             im, self.mask = load(img, crop, tone, w, kind, seed); self.w, self.h = im.size; self.sprite = None
         EL.append(self)
@@ -156,21 +169,46 @@ class Card:
     def video_frame(self, t):
         c = self.clip
         if self.reader is None:
-            vf = (c['crop'] + ',' if c.get('crop') else '') + f'fps={FPS},scale={self.w}:{self.h}:force_original_aspect_ratio=increase,crop={self.w}:{self.h}'
+            vf = (c['crop'] + ',' if c.get('crop') else '') + f'fps={FPS},scale={self.hw}:{self.hh}:force_original_aspect_ratio=increase,crop={self.hw}:{self.hh}'
             n = int((c.get('secs', 12)) * FPS)
             self.reader = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(c['start']), '-i', A + c['path'], '-frames:v', str(n), '-an',
                                             '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-            self.last = Image.new('RGB', (self.w, self.h), (30, 30, 30)); self.fi = 0
+            self.last = Image.new('RGB', (self.hw, self.hh), (30, 30, 30)); self.fi = 0; self.outk = None
         want = int((t - self.t0) * FPS)
         while self.fi <= want:
-            b = self.reader.stdout.read(self.w * self.h * 3)
-            if len(b) == self.w * self.h * 3: self.last = Image.frombytes('RGB', (self.w, self.h), b)
+            b = self.reader.stdout.read(self.hw * self.hh * 3)
+            if len(b) == self.hw * self.hh * 3: self.last = Image.frombytes('RGB', (self.hw, self.hh), b)
             self.fi += 1
-        return sepia(self.last) if c.get('tone') == 'sepia' else self.last
+        if self.outk != self.fi:
+            self.out = sepia(self.last) if c.get('tone') == 'sepia' else self.last; self.outk = self.fi
+        return self.out
+    def fprog(self, t):
+        if not self.focus: return 0
+        a = N(self.focus[0]); p = ease(ramp(t, a, a + .5))
+        if self.focus[1] is not None:
+            b = N(self.focus[1]); p *= 1 - ease(ramp(t, b - .45, b))
+        return p
+    def focus_src(self, t):
+        if self.clip: return self.video_frame(max(t, self.t0))
+        img, crop, tone, w, kind, seed = self.args
+        im = hires(img, crop, tone)
+        if self.hl:
+            pv = [ease(ramp(t, N(ta), N(tb))) for (_, ta, tb) in self.hl]
+            if any(v > 0 for v in pv):
+                k = im.width / self.w; im = im.copy(); hlm = Image.new('RGB', im.size, (255, 255, 255)); d = ImageDraw.Draw(hlm)
+                for ((hx0, hy0, hx1, hy1), _, _), v in zip(self.hl, pv):
+                    if v > 0: d.rectangle((hx0 * k, hy0 * k, (hx0 + (hx1 - hx0) * v) * k, hy1 * k), fill=(255, 206, 46))
+                im = Image.fromarray((np.asarray(im).astype(np.uint16) * np.asarray(hlm) // 255).astype(np.uint8))
+        return im
     def draw(self, cv, x0, y0, t):
         a = r(t, self.t0, self.t0 + .55)
         if a <= 0: return
-        if self.clip: spr = frame_sprite(self.video_frame(max(t, self.t0)), self.mask, self.rot, self.dark)
+        cx, cy = self.wx - x0 + (1 - a) * 70, self.wy - y0 + (1 - a) * 40
+        self.scr = (cx, cy)
+        if self.fprog(t) > .001:
+            if self.clip: self.video_frame(max(t, self.t0))
+            return
+        if self.clip: spr = frame_sprite(self.video_frame(max(t, self.t0)).resize((self.w, self.h), Image.BILINEAR), self.mask, self.rot, self.dark)
         else:
             p = 0
             if self.hl:
@@ -233,18 +271,18 @@ Txt(960, 400, 664.3, 'CHAPTER 6   ·   1929 – 1933', 'mono', 26, (240, 230, 20
 Txt(960 - 330, 520, 664.6, 'The Last Time America Broke', 'tape', 62, anchor='l', rot=-1.5)
 # --- S1 crash
 X = 2900; station(666.95, X)
-Card(X - 420, 520, 667.0, -2.5, '06-01_crowd-outside-nyse-29oct1929_public-domain.jpg', 470, label='Wall Street, New York · 29 Oct 1929')
+Card(X - 420, 520, 667.0, -2.5, '06-01_crowd-outside-nyse-29oct1929_public-domain.jpg', 470, label='Wall Street, New York · 29 Oct 1929', focus=(667.15, 670.35), fit=True, ftext=[(667.3, 'October 1929', 'serif', 880)])
 Txt(X + 330, 380, 667.3, 'October 1929', 'serif', 110)
 Txt(X + 330, 560, 670.45, 'THE STOCK MARKET CRASHED', 'yblock', 52)
 # --- S2 total collapse
 X = 4800; station(671.1, X)
-Card(X - 330, 500, 671.15, 1.8, '06-03_breadline-nyc_NARA-195524_public-domain.jpg', 620, label='Breadline, New York · Great Depression')
+Card(X - 330, 500, 671.15, 1.8, '06-03_breadline-nyc_NARA-195524_public-domain.jpg', 620, label='Breadline, New York · Great Depression', focus=(671.3, 674.65), ftext=[(672.4, 'What followed was the closest America has ever come to', 'serif', 880)])
 Txt(X + 420, 400, 672.4, 'What followed was the closest', 'serif', 50)
 Txt(X + 420, 470, 673.5, 'America has ever come to', 'serif', 50)
 Txt(X + 420, 590, 674.75, 'TOTAL COLLAPSE', 'yblock', 76)
 # --- S3 1 in 4
 X = 6700; station(675.75, X)
-Card(X - 400, 500, 675.8, -2.0, '06-03_breadline-nyc-1932_NARA-196506_public-domain.jpg', 600, label='Breadline, New York · 1932')
+Card(X - 400, 500, 675.8, -2.0, '06-03_breadline-nyc-1932_NARA-196506_public-domain.jpg', 600, label='Breadline, New York · 1932', focus=(675.9, 677.35), ftext=[(676.1, '1932', 'serif', 880)])
 def workers(cv, x, y0, t):
     d = ImageDraw.Draw(cv, 'RGBA')
     for i in range(4):
@@ -260,12 +298,12 @@ Txt(X + 405, 700, 678.4, 'American workers had no job', 'serif', 44)
 # --- S4 Lange
 X = 8600; station(680.3, X)
 Card(X - 280, 500, 680.4, 2.0, '06-05_migrant-mother-with-baby-at-tent_Lange-1936_LOC-fsa-8b29523_public-domain.jpg', 760,
-     label='Pea pickers’ camp, California · 1936')
+     label='Pea pickers’ camp, California · 1936', focus=(680.55, 686.25), fc=(.5, .45), ftext=[(682.0, 'Photographer Dorothea Lange', 'serif', 880)])
 Txt(X + 470, 420, 682.0, 'Photographer', 'serif', 44)
 Txt(X + 470, 490, 682.5, 'Dorothea Lange', 'serif', 64)
 X = 10300; station(686.2, X)
 Card(X - 330, 540, 686.45, -1.5, '06-04_migrant-mother_Dorothea-Lange-1936_LOC-fsa-8b29516_public-domain.jpg', 560,
-     label='Florence Owens Thompson · March 1936')
+     label='Florence Owens Thompson · March 1936', focus=(686.6, 692.3), fc=(.5, .33), ftext=[(686.6, 'Florence Owens Thompson', 'serif', 840), (688.4, 'MOTHER OF SEVEN  ·  32 YEARS OLD', 'mono', 915)])
 Txt(X + 380, 360, 686.6, 'Florence Owens Thompson', 'serif', 58)
 Txt(X + 380, 450, 688.3, 'MOTHER OF SEVEN  ·  32 YEARS OLD', 'mono', 30)
 Txt(X + 380, 600, 692.4, 'THE FACE OF A WHOLE DECADE', 'yblock', 50)
@@ -291,9 +329,9 @@ Txt(X + 400, 470, 695.7, 'the deepest wound', 'serif', 50)
 Txt(X + 400, 600, 698.2, 'LOSING THEIR SAVINGS', 'yblock', 60)
 # --- S6 no promise
 X = 14100; station(699.65, X)
-Card(X - 470, 460, 699.8, -3.0, '00-08_michigan-bank-run-feb-1933_NARA_public-domain_SMALL.jpg', 520, label='Bank run, Michigan · Feb 1933')
-Card(X + 420, 640, 707.5, 2.5, '01-08_american-union-bank-run-1931_NARA_public-domain.jpg', 560, label='American Union Bank, New York · 1931')
-Txt(X + 300, 250, 701.6, 'NO GOVERNMENT PROMISE BEHIND YOUR BANK', 'yblock', 44)
+Card(X - 470, 460, 699.8, -3.0, '00-08_michigan-bank-run-feb-1933_NARA_public-domain_SMALL.jpg', 520, label='Bank run, Michigan · Feb 1933', focus=(699.9, 701.9), fit=True)
+Card(X + 420, 640, 707.5, 2.5, '01-08_american-union-bank-run-1931_NARA_public-domain.jpg', 560, label='American Union Bank, New York · 1931', focus=(707.6, 709.2), ftext=[(707.6, 'And banks were failing everywhere', 'serif', 880)])
+Txt(X + 300, 250, 702.0, 'NO GOVERNMENT PROMISE BEHIND YOUR BANK', 'yblock', 44)
 Txt(X - 470, 830, 704.3, 'If your bank failed, your money could simply be gone.', 'serif', 40)
 # --- S7 9,000 banks
 X = 16000; station(709.4, X)
@@ -312,7 +350,7 @@ Txt(X - 590, 790, 713.0, 'EACH SQUARE = 10 BANKS', 'mono', 22, anchor='l')
 # --- S8 rumor -> rush
 X = 17900; station(715.55, X)
 Card(X - 300, 500, 715.6, -1.5, '00-08_MAIN_loc-2002709319_policemen-announce-bank-closed_1933.tif', 760,
-     label='Police tell depositors their bank is closed · New York, 1933', lsize=26)
+     label='Police tell depositors their bank is closed · New York, 1933', lsize=26, focus=(715.75, 717.6), ftext=[(715.8, 'It always began the same way', 'serif', 880)])
 Txt(X + 430, 300, 715.7, 'It always began the same way', 'serif', 44)
 Txt(X + 300, 400, 717.9, 'A rumour', 'tape', 50, anchor='l', rot=-2)
 Txt(X + 360, 490, 718.8, 'A rush to withdraw', 'tape', 50, anchor='l', rot=1.5)
@@ -321,7 +359,7 @@ Txt(X + 470, 720, 722.0, 'destroyed banks that might have survived', 'serif', 36
 # --- S9 same fear, SVB
 X = 19800; station(724.0, X)
 Card(X - 380, 470, 724.1, -2.0, '00-09_svb-headquarters-13mar2023_MinhNguyen_CC-BY-SA-4.0.jpg', 620, tone='warm',
-     label='Silicon Valley Bank, Santa Clara · 13 March 2023', lsize=26)
+     label='Silicon Valley Bank, Santa Clara · 13 March 2023', lsize=26, focus=(724.2, 726.5), ftext=[(724.2, 'THE SAME FEAR', 'mono', 900)])
 Txt(X + 420, 300, 724.1, 'THE SAME FEAR', 'mono', 40)
 Txt(X + 200, 420, 726.7, '2023 · one day', 'tape', 56, anchor='l', rot=-1.5)
 Txt(X + 200, 520, 727.8, '1930s · months', 'tape', 56, anchor='l', rot=1.2)
@@ -330,27 +368,27 @@ Txt(X + 420, 680, 729.4, 'IT ENDED THE SAME WAY.', 'yblock', 56)
 X = 21700; station(730.62, X)
 Txt(X - 250, 440, 730.9, 'March 1933', 'serif', 150)
 Txt(X - 250, 600, 733.3, 'THE COUNTRY WAS ON THE EDGE', 'yblock', 56)
-Card(X + 560, 560, 731.6, 4.0, '06-06_crowd-at-closed-bank-gates-nyc_NYWT-LOC-cph-3c30861.jpg', 480, kind='clipping', seed=3,
-     label='Closed bank, New York · 1933', lsize=26)
+Card(X + 560, 560, 730.9, 4.0, '06-06_crowd-at-closed-bank-gates-nyc_NYWT-LOC-cph-3c30861.jpg', 480, kind='clipping', seed=3,
+     label='Closed bank, New York · 1933', lsize=26, focus=(731.15, 733.2), ftext=[(731.0, 'March 1933', 'serif', 880)])
 # --- S11 Roosevelt newsreel
 X = 23600; station(734.45, X)
 Card(X - 280, 500, 734.5, -1.2, w=800, clip=dict(path='06-02_newsreel-FDR-1932-DNC_universal-newsreel.webm', start=17.0, ar=.75,
-                                                 crop='crop=960:720:160:0', tone='sepia', secs=10), label='Newsreel · Chicago · July 1932')
+                                                 crop='crop=960:720:160:0', tone='sepia', secs=10), label='Newsreel · Chicago · July 1932', focus=(734.65, 739.4), fit=True, ftext=[(735.6, 'Franklin Roosevelt', 'serif', 870), (736.97, 'DID WHAT NO PRESIDENT HAD DONE', 'yblock', 950)])
 Txt(X + 470, 400, 735.0, 'The new president', 'serif', 46)
 Txt(X + 470, 480, 735.7, 'Franklin Roosevelt', 'serif', 66)
 Txt(X + 470, 620, 737.2, 'DID WHAT NO PRESIDENT HAD DONE', 'yblock', 40)
 # --- S12 closed every bank + radio + FDR voice
 X = 25500; station(739.55, X)
 Card(X - 420, 450, 739.6, -2.5, '06-07_FDR-at-desk-22mar1933_Underwood-NatPhotoCo-LOC-npcc-28331.jpg', 560,
-     label='Roosevelt at his desk · March 1933')
+     label='Roosevelt at his desk · March 1933', focus=(739.75, 741.55), fc=(.5, .45), ftext=[(739.75, 'HE CLOSED EVERY BANK IN AMERICA', 'yblock', 930)])
 Txt(X - 420, 860, 739.75, 'HE CLOSED EVERY BANK IN AMERICA', 'yblock', 40)
 Card(X + 400, 470, 741.7, 2.2, '06-09_FDR-fireside-chat-microphones-1937_Harris-Ewing-LOC-hec-47304_public-domain.jpg', 500,
-     label='At the microphones · a later fireside chat, 1937', lsize=24)
+     label='At the microphones · a later fireside chat, 1937', lsize=24, focus=(741.85, 748.45), fc=(.5, .45), ftext=[(742.0, 'Then he went on the radio', 'serif', 880, 744.3)])
 Txt(X + 400, 800, 742.1, 'Then he went on the radio', 'serif', 44)
 # --- S13 FDIC
 X = 27400; station(748.3, X)
 Card(X - 360, 520, 748.4, -2.0, '06-10_FDIC-sign-washington-dc_GEdwardJohnson_CC-BY-4.0.jpg', 620, tone='warm',
-     label='FDIC sign, Washington DC · 2025', lsize=26)
+     label='FDIC sign, Washington DC · 2025', lsize=26, focus=(748.55, 752.3), ftext=[(748.8, 'June 1933', 'serif', 840), (749.85, 'CONGRESS CREATES THE FDIC', 'yblock', 930)])
 Txt(X + 420, 360, 748.7, 'June 1933', 'serif', 100)
 Txt(X + 420, 500, 749.8, 'CONGRESS CREATES THE FDIC', 'yblock', 46)
 Txt(X + 420, 620, 752.4, 'If your bank fails, you’ll be paid back.', 'serif', 40)
@@ -409,7 +447,7 @@ Txt(X + 360, 150, 775.0, '25 YEARS. A WHOLE GENERATION.', 'yblock', 50)
 CAMK.append((N(777.0) - .1, N(794.2) + .6, 38300, 1.0))
 X = 38300
 Card(X - 330, 500, 794.0, -1.5, w=640, clip=dict(path='07-04_dollar-macro-in-god-we-trust_pexels-4145893.mp4', start=2.0, ar=.5625, secs=6),
-     label='Your dollar')
+     label='Your dollar', focus=(794.6, 797.95), ftext=[(794.6, 'If the next one came,', 'serif', 840), (795.6, 'WHERE WOULD YOUR DOLLAR END UP?', 'yblock', 930)])
 Txt(X + 420, 400, 794.3, 'If the next one came,', 'serif', 50)
 Txt(X + 420, 540, 795.6, 'WHERE WOULD YOUR DOLLAR END UP?', 'yblock', 40)
 # --- T2 protection
@@ -419,7 +457,7 @@ Txt(X - 400, 430, 801.0, '$250,000', 'yblock', 90)
 Card(X + 360, 620, 802.95, 1.5, '02-07_fed-joint-statement_no-losses-taxpayer_special-assessment.png', 760, kind='clipping', tone='none',
      crop=(220, 355, 1190, 700), seed=5, label='Joint statement · Treasury, Fed & FDIC · 12 March 2023', lsize=24,
      hl=[((407 * 760 / 970, 64 * 760 / 970, 800 * 760 / 970, 90 * 760 / 970), 803.5, 804.3),
-         ((16 * 760 / 970, 90 * 760 / 970, 562 * 760 / 970, 116 * 760 / 970), 804.5, 805.3)])
+         ((16 * 760 / 970, 90 * 760 / 970, 562 * 760 / 970, 116 * 760 / 970), 804.5, 805.3)], focus=(803.1, 806.1), fit=True)
 Txt(X - 400, 800, 803.6, 'In 2023 it protected every depositor at SVB', 'serif', 36)
 # --- T3 not frozen
 X = 42100; station(806.3, X)
@@ -430,7 +468,7 @@ Txt(X + 160, 640, 809.7, 'Vanished', 'tape', 80, anchor='c', rot=1.5)
 Strike(X - 30, 650, 380, 810.2)
 # --- T4 quieter + Dollar Tracker
 X = 44000; station(810.5, X)
-Card(X - 380, 470, 810.55, -2.0, w=640, clip=dict(path='07-04_dollars-paying-bill-table_pexels-7735915.mp4', start=3.0, ar=.5625, secs=7))
+Card(X - 380, 470, 810.55, -2.0, w=640, clip=dict(path='07-04_dollars-paying-bill-table_pexels-7735915.mp4', start=3.0, ar=.5625, secs=7), focus=(810.7, 812.75), ftext=[(810.7, 'What’s far more likely is quieter.', 'serif', 880)])
 Txt(X - 380, 800, 810.65, 'What’s far more likely is quieter.', 'serif', 44)
 def tracker(cv, x, y0, t):
     a = r(t, N(812.9), N(813.3))
@@ -451,7 +489,7 @@ Txt(X + 420, 700, 813.5, 'Your dollar would survive…', 'serif', 44)
 Txt(X + 420, 790, 814.85, 'AND BUY LESS.', 'yblock', 56)
 # --- T5 value moves
 X = 45900; station(815.45, X)
-Card(X - 470, 520, 815.5, -1.5, w=560, clip=dict(path='07-04_dollar-bills-on-table_pexels-3977225.mp4', start=1.0, ar=.5625, secs=7))
+Card(X - 470, 520, 815.5, -1.5, w=560, clip=dict(path='07-04_dollar-bills-on-table_pexels-3977225.mp4', start=1.0, ar=.5625, secs=7), focus=(815.6, 817.35), ftext=[(815.6, 'The value it lost would move to…', 'serif', 880)])
 Txt(X - 470, 230, 815.6, 'The value it lost would move to…', 'serif', 44)
 def threads(cv, x, y0, t):
     d = ImageDraw.Draw(cv, 'RGBA')
@@ -467,17 +505,15 @@ for i, (nm, ts) in enumerate([('Borrowers', 817.65), ('Governments', 818.65), ('
 # --- T6 outside America
 X = 47800; station(821.3, X)
 Txt(X, 190, 821.45, 'Outside America, the shock wouldn’t arrive through the banks', 'serif', 40)
-Card(X - 540, 500, 823.0, -3.0, '05-03_wsj-pound-record-low-vs-dollar_26sep2022.png', 600, kind='clipping', tone='none', crop=(0, 120, 820, 320), seed=7,
-     label='WSJ · 26 Sep 2022', lsize=24)
-Card(X + 60, 390, 823.5, 2.0, '05-04_cnbc-egypt-pound-worst-performing-lost-half-2022_4apr2023.png', 640, kind='clipping', tone='none',
-     crop=(0, 30, 1130, 290), seed=8, label='CNBC · 4 Apr 2023', lsize=24)
-Card(X + 560, 580, 824.0, -1.5, '05-04_thecable-ghana-cedi-worlds-worst-performing_17oct2022.png', 640, kind='clipping', tone='none', seed=9,
-     label='TheCable · 17 Oct 2022', lsize=24)
-Txt(X, 760, 825.6, 'IT WOULD ARRIVE THROUGH THE DOLLAR ITSELF', 'yblock', 46)
-Txt(X, 860, 827.5, 'in the price of everything people buy', 'serif', 46)
+Card(X - 540, 500, 822.2, -3.0, '05-03_wsj-pound-record-low-vs-dollar_26sep2022.png', 600, kind='clipping', tone='none', crop=(0, 120, 820, 320), seed=7,
+     label='WSJ · 26 Sep 2022', lsize=24, focus=(824.9, 826.55), fit=True, ftext=[(825.25, 'IT WOULD ARRIVE THROUGH THE DOLLAR ITSELF', 'yblock', 930)])
+Card(X + 60, 390, 822.8, 2.0, '05-04_cnbc-egypt-pound-worst-performing-lost-half-2022_4apr2023.png', 640, kind='clipping', tone='none',
+     crop=(0, 30, 1130, 290), seed=8, label='CNBC · 4 Apr 2023', lsize=24, focus=(826.55, 828.1), fit=True, ftext=[(827.5, 'in the price of everything people buy', 'serif', 900)])
+Card(X + 560, 580, 823.4, -1.5, '05-04_thecable-ghana-cedi-worlds-worst-performing_17oct2022.png', 640, kind='clipping', tone='none', seed=9,
+     label='TheCable · 17 Oct 2022', lsize=24, focus=(828.1, 829.65), fit=True)
 # --- T7 promise
 X = 49700; station(829.75, X)
-Card(X, 470, 829.8, -1.0, w=820, clip=dict(path='07-04_dollar-macro-in-god-we-trust_pexels-4145893.mp4', start=7.0, ar=.5625, secs=14))
+Card(X, 470, 829.8, -1.0, w=820, clip=dict(path='07-04_dollar-macro-in-god-we-trust_pexels-4145893.mp4', start=7.0, ar=.5625, secs=18), focus=(830.0, None), ftext=[(830.0, 'The money in your account was never really a pile of cash.', 'serif', 880, 834.3), (834.4, 'IT WAS ALWAYS A PROMISE.', 'yblock', 930, 835.4)])
 Txt(X, 130, 829.95, 'The money in your account was never really a pile of cash.', 'serif', 44, o1=835.3)
 Txt(X, 830, 834.4, 'IT WAS ALWAYS A PROMISE.', 'yblock', 70, o1=835.4)
 CAMK.append((N(835.0), N(842.0), X, 1.06))
@@ -503,9 +539,12 @@ def board_frame(t):
     ix0, iy0 = int(x0), int(y0)
     cv = BOARD.crop((ix0, iy0, ix0 + int(vw) + 2, iy0 + int(vh) + 2))
     for e in EL:
+        if isinstance(e, Card): e.scr = None
         w = getattr(e, 'w', 1600) or 1600
         if e.wx + w > x0 - 300 and e.wx - w < x0 + vw + 300: e.draw(cv, ix0, iy0, t)
     f = cv.convert('RGB').resize((W, H), Image.BICUBIC, box=(x0 - ix0, y0 - iy0, x0 - ix0 + vw, y0 - iy0 + vh))
+    for e in FOCUS:
+        e.sxy = None if getattr(e, 'scr', None) is None else ((e.scr[0] - (x0 - ix0)) * z, (e.scr[1] - (y0 - iy0)) * z); e.sz = z
     dx = abs(cam(t + .5 / FPS)[0] - cam(t - .5 / FPS)[0]) * z
     if dx > 3:
         a = np.asarray(f, np.float32); k = int(min(10, dx / 4)) + 2; acc = np.zeros_like(a)
@@ -558,6 +597,73 @@ def hook_frame(t, st):
     mtxt(f, 'Collapses don’t announce themselves.', W / 2, 860, 64, WHITE, r(t, N(792.2), N(792.5)), 'mm', SERIF)
     return f
 
+FOCUS = [e for e in EL if isinstance(e, Card) and e.focus]
+YG = np.clip((np.arange(H, dtype=np.float32) - 560) / 520, 0, 1)[:, None, None]
+def draw_focus(f, e, t, p):
+    S = e.focus_src(t); sw, sh = S.size
+    fa = N(e.focus[0]); fb = N(e.focus[1]) if e.focus[1] is not None else END
+    u = clamp((t - fa) / max(1, fb - fa), 0, 1)
+    if e.fit:
+        sc = min(1760 / sw, 960 / sh) * (1 + .035 * u); TW = sw * sc; C1 = (0, 0, sw, sh)
+    else:
+        cw, ch = sw, sw * 9 / 16
+        if ch > sh: ch, cw = sh, sh * 16 / 9
+        k = 1 - .07 * u; cw *= k; ch *= k
+        cx = clamp(e.fc[0] * sw, cw / 2, sw - cw / 2); cy = clamp(e.fc[1] * sh, ch / 2, sh - ch / 2)
+        C1 = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2); TW = W
+    C = tuple(a0 * (1 - p) + a1 * p for a0, a1 in zip((0, 0, sw, sh), C1))
+    z = e.sz; w0 = e.w * z; sx, sy = e.sxy
+    rw = w0 + (TW - w0) * p; rh = rw * (C[3] - C[1]) / (C[2] - C[0])
+    ox, oy = sx + (W / 2 - sx) * p, sy + (H / 2 - sy) * p
+    rot = e.rot * (1 - p)
+    base = np.asarray(f, np.float32)
+    if e.fit and e.kind != 'clipping':
+        if e.clip or e._bg is None:
+            bw = min(sw, sh * 16 / 9); bh = bw * 9 / 16
+            b = S.crop((int((sw - bw) / 2), int((sh - bh) / 2), int((sw + bw) / 2), int((sh + bh) / 2))).resize((240, 135), Image.BILINEAR)
+            e._bg = np.asarray(b.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC), np.float32) * .42
+        base = base * (1 - p) + e._bg * p
+    else:
+        base = base * (1 - (.6 if e.fit else .3) * p)
+    f = Image.fromarray(base.astype(np.uint8))
+    iw, ih = max(2, int(rw)), max(2, int(rh))
+    im = S.crop(tuple(int(v) for v in C)).resize((iw, ih), Image.BICUBIC if p > .95 else Image.BILINEAR)
+    if e.kind == 'clipping':
+        if e._tm is None: e._tm = torn_mask(int(TW), int(TW * sh / sw), e.seed)
+        m = e._tm.resize((iw, ih), Image.BILINEAR)
+    else:
+        rad = 14 if e.fit else 16 * z * (1 - p)
+        m = Image.new('L', (iw, ih), 255)
+        if rad >= 1:
+            m = Image.new('L', (iw, ih), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), rad, fill=255)
+    P = 40; L = Image.new('RGBA', (iw + 2 * P, ih + 2 * P), (0, 0, 0, 0))
+    if e.fit or p < .999:
+        sm = Image.new('L', (L.width // 4, L.height // 4), 0); sm.paste(m.resize((max(1, iw // 4), max(1, ih // 4))), ((P + 6) // 4, (P + 10) // 4))
+        sm = sm.filter(ImageFilter.GaussianBlur(4)).resize(L.size, Image.BILINEAR).point(lambda v: int(v * .65))
+        L.paste(Image.new('RGBA', L.size, (0, 0, 0, 255)), (0, 0), sm)
+    L.paste(im, (P, P), m)
+    if abs(rot) > .05: L = L.rotate(rot, Image.BICUBIC, expand=True)
+    f.paste(L, (int(ox - L.width / 2), int(oy - L.height / 2)), L)
+    q = clamp((p - .6) / .4, 0, 1)
+    if e.ftext and q > 0 and not e.fit:
+        f = Image.fromarray((np.asarray(f, np.float32) * (1 - .62 * q * YG)).astype(np.uint8))
+    if e.label:
+        lx0, ly0 = sx - w0 / 2 + 26, sy + e.h * z / 2 - 4
+        lx1, ly1 = (60, 1012) if not e.fit else (ox - rw / 2 + 26, oy + rh / 2 - 4)
+        fr = f.convert('RGBA')
+        tape(fr, e.label, lx0 + (lx1 - lx0) * p, ly0 + (ly1 - ly0) * p, 9, rot, e.lsize if p < .6 else 34)
+        f = fr.convert('RGB')
+    for it in e.ftext:
+        o, s_, kind, y = it[:4]
+        a = r(t, N(o), N(o) + .35) * q
+        if len(it) > 4: a *= 1 - ramp(t, N(it[4]) - .25, N(it[4]))
+        if a <= 0: continue
+        if kind == 'yblock': yblock(f, s_, W / 2, y, 54, a)
+        elif kind == 'mono': mtxt(f, s_, W / 2, y, 30, GOLD, a, 'mm', MONO)
+        else:
+            mtxt(f, s_, W / 2 + 3, y + 3, 52, (0, 0, 0), a * .7, 'mm', SERIF); mtxt(f, s_, W / 2, y, 52, WHITE, a, 'mm', SERIF)
+    return f
+
 def frame_at(t, st):
     if t < SLIDE0: f = hook_frame(t, st)
     elif t < SLIDE0 + .6:
@@ -567,6 +673,9 @@ def frame_at(t, st):
         f = Image.fromarray((sum(a[:, 42 - int(s):42 - int(s) + W] for s in np.linspace(-40, 40, 7)) / 7).astype(np.uint8))
     elif t < END - 4.6:
         f = board_frame(t)
+        for e in FOCUS:
+            pf = e.fprog(t)
+            if pf > .001 and e.sxy is not None: f = draw_focus(f, e, t, pf)
         for a, b, s in TAGS:
             if N(a) - .3 < t < N(b) + .3: source_tag(f, s, r(t, N(a), N(a) + .35) * (1 - ramp(t, N(b) - .3, N(b))))
         for a, b, s in CREDS:
