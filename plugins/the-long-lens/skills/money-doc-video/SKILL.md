@@ -273,3 +273,11 @@ retention graph, so read it as a trend, not a verdict):
     is the safest place to keep savings right now?").
   - Ask one question in the narration near the end.
 - **CTR 6.47% is good:** the series thumbnail style works, so keep it.
+
+## 9. Possible upgrade after Video 2 (NOT locked: Video 2 uses Long Lens, §3)
+The owner decided to make Video 2 in the Long Lens style and to judge an upgrade only after seeing how it performs.
+The candidate tested on Video 1 material is in `videos/style-upgrade-sample/3min-test/` (v3 = `test4.py`). It uses the reference
+"archive board" grammar: straight photos in clusters, a camera that is always moving (drift, glide-in until an item fills ~86% of the
+height, whip-pan with motion blur), film playing inside frames, and hard-edged background changes. The expert review favoured
+**combining** it with the Long Lens devices: the board for history and stories; big number reveals, the Dollar Tracker, charts and
+highlighted articles for data; and a real-archive cold open. Revisit after Video 2's analytics; don't switch without the owner's go-ahead.
