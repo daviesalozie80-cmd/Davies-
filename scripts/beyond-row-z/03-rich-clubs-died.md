@@ -1,6 +1,6 @@
 # Video 3: 3 Rich Football Clubs Died the Same Way
 
-Draft 1, 1 January 2027. 1665 words, about 9.8 minutes at our usual voice speed.
+Final script, chosen by the user on 1 January 2027. 1665 words, about 9.8 minutes at our usual voice speed.
 
 ## 1. The clash (0:00)
 
@@ -168,6 +168,8 @@ Keep your ticket. I'll see you beyond Row Z.
 | Evergrande over $300bn, life sentence, default 2021 | NPR: https://www.npr.org/2026/08/20/nx-s1-5939335/chinese-sentence-founder-evergrande (read in full) |
 | Main property unit bankrupt 31 December 2026 | Reuters: https://www.investing.com/news/stock-market-news/china-court-declares-evergrandes-main-property-unit-bankrupt-5109618 (summary) |
 | 112 clubs, 66%, 29%, Premier League about 30% | Regulator's draft report, chart 3.2.5: https://www.footballregulator.org.uk/posts/state-of-the-game-report-concludes-english-football-dangerously-exposed (read in the report) |
+
+Second check, 1 January 2027: pay delay (BBC, 18 February 2008), Innes and 22 players redundant (BBC, 25 and 26 March 2008), nearly £4m debt (BBC, 23 April 2008) and the SPL attendance page are the reports behind the Wikipedia facts; BBC pages refuse automated reading, so headlines only. RTE, 1 April 2008, also reports the job losses: https://www.rte.ie/sport/soccer/2008/0401/230026-gretna/ . 431 was the lowest league crowd; 342 came to a League Cup game, so always say "in the top league".
 
 Sums: 431 / 53 seats = 8.1 buses. €20m / 365 = about €54,800. $300bn / about 8.3bn people = about $36. Premier League: 70% said more than 90 days, so about 30% said less.
 

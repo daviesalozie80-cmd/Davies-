@@ -1,0 +1,18 @@
+# Video 3: free photos found (1 January 2027)
+Credit every one in the description (name, licence, link). CC BY-SA also asks that a changed version of the photo is shared under the same licence. Photos may contain club badges or sponsors: crop them out.
+
+| For | Photo | Licence | Size |
+|---|---|---|---|
+| Gretna | Cup final, Hearts v Gretna: https://commons.wikimedia.org/wiki/File:Hearts_vs._Gretna_Scottish_Cup_final.jpg | Public domain | 800 x 492 |
+| Gretna | Raydale Park, 2009: https://commons.wikimedia.org/wiki/File:Raydale_Park_-_geograph.org.uk_-_1157411.jpg | CC BY-SA 2.0 | 640 x 480 |
+| Gretna | Ground 1, 2, 3: https://commons.wikimedia.org/wiki/File:Gretna_Football_Club_ground_1.JPG | CC BY-SA 4.0 | 640 x 480 |
+| Anzhi | Eto'o, September 2011 (thumbnail too): https://commons.wikimedia.org/wiki/File:Samuel_Eto%27o_2011_September.jpg | CC BY-SA 3.0 | 738 x 659 |
+| Anzhi | Roberto Carlos, 2011: https://commons.wikimedia.org/wiki/File:Roberto_Carlos_2011.jpg | CC BY-SA 3.0 | 598 x 800 |
+| Anzhi | Kerimov, 2010: https://commons.wikimedia.org/wiki/File:Suleyman_Kerimov_(cropped).jpg | CC BY-SA 4.0 | 1878 x 2349 |
+| Anzhi | Anzhi Arena, 2014: https://commons.wikimedia.org/wiki/File:Anzhi-Arena-2014_(2).jpg | CC BY-SA 3.0 | 2560 x 1920 |
+| Guangzhou | Evergrande v FC Seoul: https://commons.wikimedia.org/wiki/File:Guangzhou_Evergrande_vs_FC_Seoul.jpg | CC BY-SA 3.0 | 1400 x 933 |
+| Guangzhou | New stadium from the air, 2024: https://commons.wikimedia.org/wiki/File:Aerial_View,_Guangzhou_Football_Park_20240331-A.jpg | CC BY-SA 4.0 | 3973 x 2649 |
+| Guangzhou | Evergrande Center tower: https://commons.wikimedia.org/wiki/File:Evergrande_Center.jpg | CC BY-SA 3.0 | 1836 x 3264 |
+
+Not found yet: a free photo of Brooks Mileson. Use the ground and the cup final instead.
+Gretna photos are small: use them as framed prints, not full screen.
