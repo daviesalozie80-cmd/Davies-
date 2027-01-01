@@ -32,7 +32,9 @@ add(34.85,t=>{red();['1','2','3'].forEach((n,i)=>{const q=pop(t,34.95+i*.5);if(q
 add(36.85,t=>{const X=map('uk',t,[[36.8,-3,54.4,105],[37.4,-1.8,52.6,190,1.2]],{England:R});if(t>39.5)big('COULD IT HAPPEN HERE?',600,120,t,39.7)});
 add(41.5,t=>{red();const a=p(t,41.5,42.0);ticket(960,540-(1-out(a))*900,-.045-(1-out(a))*.35,1.16,0,['3 CLUBS','DIED','THE SAME WAY'])});
 // ================= 4 the person
-add(43.05,t=>{clip('pitch',1.03,.22);big('BROOKS MILESON',600,190,t,44.5)},{c:'pitch',o:0});
+// if a LICENSED photo of Mileson is saved as img/mileson.jpg it is used here with MCR as its credit; until then, the Gretna ground
+const MCR='Photo: licensed';
+add(43.05,t=>{ph(I.mileson||I.raysign,t,43,2.9,{z:1.05,dz:.08,sh:I.mileson?.05:.3});if(I.mileson)bar(770,260,'24,6,8',.8*p(t,44.3,44.6));const y=I.mileson?890:770;big('BROOKS MILESON',y,I.mileson?130:180,t,44.4);say('OWNER OF GRETNA',y+(I.mileson?90:110),I.mileson?60:72,t,44.75,{sp:4});cr(I.mileson?MCR:'Photo, 2006: Officially Mr X, CC BY-SA 4.0',t,43.3)});
 add(45.75,t=>{const X=map('uk',t,[[45.7,-2.2,54.9,330],[46,-1.6,54.9,480,2]],{England:'#E6C79A'});pin(X(-1.38,54.906),'SUNDERLAND',t,46.4,{z:70,left:1});if(t>47.2)lit(()=>hd('1947',960,190,R,t,47.3,{x:1500}),16,6,.25)});
 add(48.65,t=>{paper();big('1982',330,170,t,48.75,{c:K});at(960,620,-.03,1.1*pop(t,49.3),()=>{g.save();shadow(34,16);g.fillStyle='#fff';g.fillRect(-430,-170,860,340);g.restore();g.fillStyle='#D9CDB8';for(let i=0;i<4;i++)g.fillRect(-370,-110+i*58,i==3?360:740,20)});stamp('JOB LOST',960,620,150,-.08,'#C2101F',t,50.1)});
 add(51.5,t=>{paper();const n=Math.floor(28*p(t,51.8,55.4));for(let i=0;i<n;i++){const r=Math.floor(i/7),q=out(p(t,51.8+i*.125,52.1+i*.125));g.fillStyle=(i*7+r)%3?R:RD;g.fillRect(230+(i%7)*212+(r%2?-60:0),830-r*104-(1-q)*260,200,92)}g.fillStyle=K;g.fillRect(150,924,1620,14);big('HIS OWN COMPANY',300,140,t,52.9,{c:K})});
