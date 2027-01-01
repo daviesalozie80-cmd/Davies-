@@ -25,4 +25,4 @@ Gretna photos are small: use them as framed prints, not full screen.
 5. Small Scottish town: https://www.pexels.com/search/videos/scotland%20village/
 6. Moscow: https://www.pexels.com/search/videos/moscow%20city/
 
-Already in footage/: crowd, empty seats, fans walking, money counter. Already have the Guangzhou v Seoul photo (photos/03-guangzhou-v-seoul.jpg).
+Already in footage/: crowd, empty seats, fans walking, money counter. Already have the Guangzhou v Seoul photo (photos/03/10-guangzhou-v-seoul.jpg).
