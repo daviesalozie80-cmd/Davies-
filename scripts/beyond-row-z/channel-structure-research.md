@@ -69,3 +69,24 @@ Facts in this script have not been checked by us. Check before using any.
 
 # In both scripts so far
 1. No greeting. 2. Rich, then broke, inside the first 50 seconds. 3. A promise of something at the end, and it is paid. 4. Clear steps in order. 5. Fans of any club can care. 6. A comment question with an easy answer.
+
+# Script 3 read: after ninety, "Why the Premier League Can't Afford to Relegate Man United (Or Man City)"
+Transcript pasted by the user on 1 January 2027. 204K views, 10:09. Our notes only; the script itself is not stored here.
+
+| Time | Job |
+|---|---|
+| 0:00 | How big the two clubs are, and that both could go |
+| 0:23 | The question: what happens to the league? |
+| 0:32 | Recap of an older video, then where both clubs stand |
+| 1:47 | How much of the league's TV money rests on them |
+| 3:39 | Why the league cannot simply protect them |
+| 5:18 | Where the league would lose money |
+| 7:19 | Past cases: Juventus, Rangers, Leeds, River Plate |
+| 8:30 | The twist: saving them would do more damage |
+| 9:47 | Older video, then a comment question |
+
+Take: a twist that turns the title around, parts that end on the viewer's next question, past cases as proof, two reasonable sides in the comment question, viewers outside England named.
+Fix: recap at 0:32, the same facts repeated, stacked metaphors that sound machine-written, no person followed, and it refers to a promise "at the start" that the opening did not clearly make.
+Evidence limits: the older video it points to (https://youtu.be/i2pjxSKvd5k) had 6.9K views when checked.
+Our opening: it only names Lagos. We can show real Nigerian fans, with permission.
+Facts in this script have not been checked by us. Check before using any.
