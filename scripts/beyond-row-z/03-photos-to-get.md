@@ -38,3 +38,5 @@ The user wants real footage of the real clubs and places, not stock clips of any
 
 A and B came up under YouTube's Creative Commons filter. The licence line still has to be seen on each video's own page (could not be read from here). Ask the uploader for the original file.
 Seen but not used: Epoch Times stadium clip and "Live 05" Anzhi Arena clip (not clear they filmed it themselves); club, league and TV match footage (owned by leagues and broadcasters).
+
+Update: on 1 January 2027 the user checked video A (Eto'o) on its own page and says it shows "reuse allowed". Screenshot still to come. The user sends the whole file; the cutting is done here.
