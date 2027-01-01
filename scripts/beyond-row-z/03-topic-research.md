@@ -59,3 +59,7 @@ Facts so far (Wikipedia and search summaries; each needs a second source):
 
 Wording: Mileson was ill, so never say he walked away. Be kind about his death. Check whether any of the three names has a new club today (Gretna 2008 exists) and say so.
 Free photos not checked: Wikimedia was limiting requests.
+
+## Decision, 1 January 2027
+The user chose the vanished clubs and the title "3 Rich Football Clubs Died the Same Way". Script: 03-rich-clubs-died.md.
+"The same way" holds: one owner pays, the money stops, the players leave, the club can't pay and loses its place. Anzhi's name came back in a regional league in 2025 and Gretna's fans started a new club in 2008; the script says both.
