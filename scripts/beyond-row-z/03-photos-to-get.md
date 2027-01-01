@@ -16,3 +16,13 @@ Credit every one in the description (name, licence, link). CC BY-SA also asks th
 
 Not found yet: a free photo of Brooks Mileson. Use the ground and the cup final instead.
 Gretna photos are small: use them as framed prints, not full screen.
+
+## Videos to get (the user picks one clip from each page; pages not opened by Claude, those sites are blocked here)
+1. Guangzhou at night: https://mixkit.co/free-stock-video/guangzhou/
+2. Plane: https://mixkit.co/free-stock-video/airplane/
+3. Buildings under construction: https://mixkit.co/free-stock-video/buildings-under-construction-aerial-view-4010
+4. Small football pitch: https://www.pexels.com/search/videos/small%20football%20pitch/
+5. Small Scottish town: https://www.pexels.com/search/videos/scotland%20village/
+6. Moscow: https://www.pexels.com/search/videos/moscow%20city/
+
+Already in footage/: crowd, empty seats, fans walking, money counter. Already have the Guangzhou v Seoul photo (photos/03-guangzhou-v-seoul.jpg).
