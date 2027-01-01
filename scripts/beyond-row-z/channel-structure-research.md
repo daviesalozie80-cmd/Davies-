@@ -44,3 +44,28 @@ Take: surprise first, one comparison for the whole video, numbered steps, past t
 Fix: too many figures close together, accounting words left unexplained, no fan or worker in the story, long subscribe ask, about 1:30 of talk after the last surprise.
 Evidence limits: views do not show retention. The follow-up it promised (Chelsea v Leeds, https://youtu.be/fri2LJ6WjXg) had 15K views when checked, so topic, title and YouTube's reach matter as well as script.
 Facts in his script have not been checked by us. Check before using any.
+
+# Script 2 read: Game Brain, "Where a £300,000 a Week Footballer's Money Really Goes"
+Transcript pasted by the user on 1 January 2027. 647K views, 6:12. Our notes only; the script itself is not stored here.
+
+| Time | Job |
+|---|---|
+| 0:01 | A famous player and one huge number |
+| 0:08 | Two rich players who went bankrupt |
+| 0:18 | The question: where does the money go? |
+| 0:32 | The path, and a promise of the full receipt at the end |
+| 0:43 | Payslip and tax: the number drops to £159,000 |
+| 1:45 | Agent |
+| 2:24 | Tax schemes (Rooney) |
+| 3:36 | Lifestyle, opened with a dated burglary scene |
+| 4:24 | Going broke: returns to the players from the opening |
+| 5:07 | The receipt: £144,000 left |
+| 5:38 | Like, comment question, older video |
+
+Take: one number followed all the way, a famous name in the first line, rich-to-broke contrast, a linking line at the end of most parts, a dated scene, a payoff the viewer can picture, a question anyone can answer.
+Fix: the tax part is heavy, the broke players are rushed, little is said about how going broke felt, and a disputed figure is used.
+Evidence limits: the older video it points to, "Where Does a £100m Transfer Fee Actually Go?" (https://youtu.be/ldTm0dHkNzo), had 1.7K views when checked, with a very similar title form.
+Facts in this script have not been checked by us. Check before using any.
+
+# In both scripts so far
+1. No greeting. 2. Rich, then broke, inside the first 50 seconds. 3. A promise of something at the end, and it is paid. 4. Clear steps in order. 5. Fans of any club can care. 6. A comment question with an easy answer.
