@@ -1,6 +1,6 @@
 # Video 3: 3 Rich Football Clubs Died the Same Way
 
-Draft 1, 1 January 2027. 1667 words, about 9.8 minutes at our usual voice speed.
+Draft 1, 1 January 2027. 1670 words, about 9.8 minutes at our usual voice speed.
 
 ## 1. The clash (0:00)
 
@@ -74,7 +74,7 @@ Then came August 2013. The club announced a new long term plan. In plain words, 
 
 The club talked about UEFA's spending rules. But Kerimov himself never explained exactly why.
 
-That season, Anzhi won three league games and finished bottom. They did climb back up. But Kerimov left completely in 2016, and by 2018 the players said they hadn't been paid for months. In June 2022, Anzhi were refused a licence. Their time as a professional club was over.
+That season, Anzhi won three league games and finished bottom. They did climb back up. But Kerimov left completely in 2016, and by 2018 the players' union said they hadn't been paid for months. In June 2022, Anzhi were refused a licence. Their time as a professional club was over.
 
 If you like seeing where the money in football really goes, take a season ticket. It's free. Just subscribe.
 
@@ -82,11 +82,11 @@ Kerimov was one man, and one man can change his mind. So what if the owner isn't
 
 *On screen: Cut out Eto'o with depth. A daily pay counter that keeps ticking. Plane line between Moscow and Makhachkala. Players leave the team sheet one by one.*
 
-## 6c. Step three: Guangzhou (5:18)
+## 6c. Step three: Guangzhou (5:19)
 
 In 2010, Guangzhou were in trouble. They'd been sent down a division because of a match fixing scandal. Then a property company called Evergrande bought the club for a hundred million yuan. That was about fifteen million dollars.
 
-Then the winning started. Eight league titles in nine years. Two Asian Champions Leagues. Their coach was Marcello Lippi, who had won the World Cup with Italy.
+Then the winning started. Eight league titles in nine years. Two Asian Champions Leagues. One of their coaches was Marcello Lippi, who had won the World Cup with Italy.
 
 In 2020, they began building a new stadium. It was shaped like a lotus flower, and it would hold a hundred thousand people.
 
@@ -100,7 +100,7 @@ Eight titles, and it still couldn't pass a money check.
 
 *On screen: Trophies line up, one for each title. The lotus stadium drawn in lines, then it stops. Court and news documents shown one at a time.*
 
-## 7. The other side (6:40)
+## 7. The other side (6:41)
 
 There's a fair argument against all of this. Without these owners, none of it would have happened. Gretna would never have played at Hampden. Anzhi would never have signed Eto'o. Guangzhou might never have been champions of Asia.
 
@@ -112,7 +112,7 @@ So a rich owner isn't the problem by itself. The problem is when the club spends
 
 *On screen: A weighing scale made from two tickets: the good days on one side, the bill on the other.*
 
-## 8. The payoff (7:38)
+## 8. The payoff (7:39)
 
 So here's how all three of them died. Put the tickets next to each other, and the same four things happen. One owner pays for nearly everything. The money stops. The best players leave. And then the club can't pay what it owes, and it loses its place.
 
@@ -130,7 +130,7 @@ Even in the Premier League, the richest league in the world, about three in ten 
 
 *On screen: Three tickets side by side, four punches in the same places. Then 112 small grounds on a map, and two thirds go dark. Hold for six seconds or more.*
 
-## 9. The twist (8:38)
+## 9. The twist (8:39)
 
 But there's one more thing about these dead clubs. Two of the names are playing again.
 
@@ -142,7 +142,7 @@ The rich owner gave Gretna its best three years. But when everything was gone, t
 
 *On screen: The torn ticket is taped back together. Raydale Park today, if a free photo exists.*
 
-## 10. The ending (9:22)
+## 10. The ending (9:23)
 
 So I'll leave you with the choice those fans never got. Your club can have ten amazing years, with cup finals and the best players in the world, but it might not exist in year eleven. Or it can stay small, and safe, for the rest of your life. Which one would you take? Tell me in the comments, and tell me your club.
 
