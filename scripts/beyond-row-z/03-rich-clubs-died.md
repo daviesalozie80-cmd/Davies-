@@ -1,6 +1,6 @@
 # Video 3: 3 Rich Football Clubs Died the Same Way
 
-Draft 1, 1 January 2027. 1670 words, about 9.8 minutes at our usual voice speed.
+Draft 1, 1 January 2027. 1665 words, about 9.8 minutes at our usual voice speed.
 
 ## 1. The clash (0:00)
 
@@ -46,7 +46,7 @@ One year later, they were in the top league, with Celtic and Rangers. Everything
 
 Then, in February 2008, Brooks Mileson was taken to hospital with a serious brain infection. He was too ill to carry on, and the money stopped.
 
-Look at how fast it went. In that same month, the players and staff weren't paid on time. In March, the club went into administration, which means outsiders come in to run it because it can't pay its bills. It owed nearly four million pounds. The captain lost his job. The next day, twenty two more players were told to go, many of them youngsters, and coaches went too.
+Look at how fast it went. In that same month, the players and staff weren't paid on time. In March, the club went into administration, which means outsiders come in to run it because it can't pay its bills. The captain lost his job. The next day, twenty two more players were told to go, many of them youngsters, and coaches went too.
 
 And the crowd went too. In April, Gretna played a home game in the top league of Scottish football. Four hundred and thirty one people came. You could have driven every one of them there in about eight buses.
 
@@ -60,7 +60,7 @@ So you might think this only happens to small clubs. Small town, one local busin
 
 *On screen: Calendar pages tear off: February, March, April. Stadium of 51,232 dots empties until 431 are left. Eight buses.*
 
-## 6b. Step two: Anzhi (3:46)
+## 6b. Step two: Anzhi (3:44)
 
 This is Makhachkala, a city by the Caspian Sea, in the south of Russia. In January 2011, a billionaire named Suleyman Kerimov took over its football club, Anzhi.
 
@@ -82,9 +82,9 @@ Kerimov was one man, and one man can change his mind. So what if the owner isn't
 
 *On screen: Cut out Eto'o with depth. A daily pay counter that keeps ticking. Plane line between Moscow and Makhachkala. Players leave the team sheet one by one.*
 
-## 6c. Step three: Guangzhou (5:19)
+## 6c. Step three: Guangzhou (5:16)
 
-In 2010, Guangzhou were in trouble. They'd been sent down a division because of a match fixing scandal. Then a property company called Evergrande bought the club for a hundred million yuan. That was about fifteen million dollars.
+In 2010, Guangzhou were in trouble. They'd been sent down a division because of a match fixing scandal. Then a property company called Evergrande bought the club.
 
 Then the winning started. Eight league titles in nine years. Two Asian Champions Leagues. One of their coaches was Marcello Lippi, who had won the World Cup with Italy.
 
@@ -92,15 +92,15 @@ In 2020, they began building a new stadium. It was shaped like a lotus flower, a
 
 But the company paying for it was living on borrowed money. In 2021, Evergrande couldn't pay its debts. It owed more than three hundred billion dollars. If you shared that between every person on earth, each of us would owe about thirty six dollars. You, me, every baby.
 
-So the stars left. The lotus stadium was never finished the way it was drawn. In 2022, Guangzhou went down. And on the sixth of January 2025, the club said it couldn't clear its debts in time. It said sorry to its fans, and it closed.
+So the stars left. The lotus stadium was never finished the way it was drawn. In 2022, Guangzhou went down. And in January 2025, the club said it couldn't clear its debts in time. It said sorry to its fans, and it closed.
 
 The story still isn't over. In August 2026, the man who built Evergrande was sentenced to life in prison for fraud and other crimes. And on the last day of that year, a court declared its main property company bankrupt.
 
-Eight titles, and it still couldn't pass a money check.
+Eight titles, and it still couldn't pass a money check. So should every club just stay away from rich owners?
 
 *On screen: Trophies line up, one for each title. The lotus stadium drawn in lines, then it stops. Court and news documents shown one at a time.*
 
-## 7. The other side (6:41)
+## 7. The other side (6:38)
 
 There's a fair argument against all of this. Without these owners, none of it would have happened. Gretna would never have played at Hampden. Anzhi would never have signed Eto'o. Guangzhou might never have been champions of Asia.
 
@@ -112,7 +112,7 @@ So a rich owner isn't the problem by itself. The problem is when the club spends
 
 *On screen: A weighing scale made from two tickets: the good days on one side, the bill on the other.*
 
-## 8. The payoff (7:39)
+## 8. The payoff (7:35)
 
 So here's how all three of them died. Put the tickets next to each other, and the same four things happen. One owner pays for nearly everything. The money stops. The best players leave. And then the club can't pay what it owes, and it loses its place.
 
@@ -130,7 +130,7 @@ Even in the Premier League, the richest league in the world, about three in ten 
 
 *On screen: Three tickets side by side, four punches in the same places. Then 112 small grounds on a map, and two thirds go dark. Hold for six seconds or more.*
 
-## 9. The twist (8:39)
+## 9. The twist (8:36)
 
 But there's one more thing about these dead clubs. Two of the names are playing again.
 
@@ -142,9 +142,9 @@ The rich owner gave Gretna its best three years. But when everything was gone, t
 
 *On screen: The torn ticket is taped back together. Raydale Park today, if a free photo exists.*
 
-## 10. The ending (9:23)
+## 10. The ending (9:20)
 
-So I'll leave you with the choice those fans never got. Your club can have ten amazing years, with cup finals and the best players in the world, but it might not exist in year eleven. Or it can stay small, and safe, for the rest of your life. Which one would you take? Tell me in the comments, and tell me your club.
+Brooks Mileson gave a town of three thousand people a cup final. And then their club was gone. So here's the choice those fans never got. Your club can have ten amazing years, but it might not exist in year eleven. Or it can stay small, and safe, for the rest of your life. Which one would you take? Tell me in the comments, and tell me your club.
 
 Keep your ticket. I'll see you beyond Row Z.
 
