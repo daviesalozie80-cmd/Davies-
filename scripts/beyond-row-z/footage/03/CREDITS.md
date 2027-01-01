@@ -6,3 +6,6 @@
 13b. 13b-pitch-and-town.mp4: pitches, trees and a town at sunrise, first 16 s. Likely Pixabay video 184484 (https://pixabay.com/videos/id-184484/). NOT confirmed.
 13c. 13c-pitch-by-water-spare.mp4: small pitch by the water, 8 s, spare. Likely Pexels video 12718610 (https://www.pexels.com/video/12718610/). NOT confirmed.
 None of these is Gretna: do not label them as Gretna.
+16a, 16b, 16c: Samuel Eto'o with Anzhi fans, cut from "Это'О раздает автографы болельщикам после встречи" by Наби Гитинов (GNabi), https://www.youtube.com/watch?v=pc5cSD8X6Xw , 720p. User checked: "reuse allowed" (Creative Commons Attribution, CC BY 3.0). Screenshot not received yet.
+17a, 17b, 17c: Anzhi fans at Anzhi v Lokomotiv, cut from "Dale cavese (амстердамка) на матче Анжи - Локомотив" by muhammadanji, https://www.youtube.com/watch?v=yGpSxNOp8yY , 640x480. Came up under the Creative Commons filter; user still to confirm the licence line. Screenshot not received yet.
+Credit both by name and say they were changed. Sound removed. Date of each not checked: do not put a date on screen.
