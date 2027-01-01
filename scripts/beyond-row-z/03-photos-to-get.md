@@ -26,3 +26,15 @@ Gretna photos are small: use them as framed prints, not full screen.
 6. Moscow: https://www.pexels.com/search/videos/moscow%20city/
 
 Already in footage/: crowd, empty seats, fans walking, money counter. Already have the Guangzhou v Seoul photo (photos/03/10-guangzhou-v-seoul.jpg).
+
+## Change, 1 January 2027: real places first
+The user wants real footage of the real clubs and places, not stock clips of any pitch. Stock is only a backup.
+
+- A. Eto'o signing autographs for Anzhi fans, filmed by a fan (Наби Гитинов / GNabi), 48 s, about 2012: https://www.youtube.com/watch?v=pc5cSD8X6Xw
+- B. Anzhi fans singing, Anzhi v Lokomotiv, filmed by muhammadanji, 43 s, about 2012: https://www.youtube.com/watch?v=yGpSxNOp8yY
+- C. Gretna's real main street, John M, 18 July 2015, CC BY-SA 2.0 to confirm, 1600x1200: https://commons.wikimedia.org/wiki/File:Central_Avenue_Shops_-_Gretna_Garden_City_-_geograph.org.uk_-_4615345.jpg (replaces stock video 14)
+- D. Tianhe Stadium, Guangzhou's real home, from the air, Tim Wu, 20 May 2023, CC BY-SA 4.0, 3920x2613: https://commons.wikimedia.org/wiki/File:Aerial_View,_Tianhe_Stadium_20230520-A.jpg
+- Spare: "In the news. Famous club.", Gretna, wfmillar, 25 September 2006, CC BY-SA 2.0, 640x480 (not seen yet): https://commons.wikimedia.org/wiki/File:In_the_news_-_geograph.org.uk_-_249375.jpg
+
+A and B came up under YouTube's Creative Commons filter. The licence line still has to be seen on each video's own page (could not be read from here). Ask the uploader for the original file.
+Seen but not used: Epoch Times stadium clip and "Live 05" Anzhi Arena clip (not clear they filmed it themselves); club, league and TV match footage (owned by leagues and broadcasters).
